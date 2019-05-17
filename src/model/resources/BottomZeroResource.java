@@ -1,40 +1,47 @@
-/**
- * 
- */
 package model.resources;
 
 /**
- * @author Matteo Lucchi - 00000830161 - matteo.lucchi11@studio.unibo.it
- * This class implements a type of resource with a value that can't go below zero
+ * This class implements a type of resource with a value that can't go below zero.
  */
 public class BottomZeroResource extends ImplResource {
 
-	/**
-	 * Full Constructor
-	 * @param name: the name of the BottomZero Resource
-	 * @param description: description of the BottomZero Resource
-	 * @param startValue: starting value of the BottomZero Resource
-	 */
-	public BottomZeroResource(final String name, final String description, final int startValue) {
-		super(name, description, startValue);
-	}
-	/**
-	 * Constructor with a default starting valueS
-	 * @param name: the name of the Bottomless Resource
-	 * @param description: description of the Bottomless Resource
-	 */
-	public BottomZeroResource(final String name, final String description) {
-		super(name, description, 0);
-	}
+     /**
+     * Full Constructor.
+     * @param name
+     * the name of the BottomZero Resource.
+     * @param description
+     * description of the BottomZero Resource.
+     * @param startValue
+     * starting value of the BottomZero Resource.
+     */
+     public BottomZeroResource(final String name, final String description, final int startValue) {
+         /*if (startValue >= 0) {*/
+             super(name, description, startValue);
+         /*} else {
+             throw new IllegalArgumentException("Name or Description are not valid");
+         }*/
+     }
 
-	/**
-	 * @Override
-	 * This kind of resource can't go below zero
-	 * @param quantity: the quantity to be decreased
-	 * @return	true: if you can afford to decrease this resource
-	 * 			false: if the resource if you can't afford to decrease
-	 */
-	public boolean canBeDecreased(int quantity) {
-		return super.value >= quantity;
-	}
+     /**
+     * Constructor with a default starting valueS.
+     * @param name
+     * the name of the Bottomless Resource.
+     * @param description
+     * description of the Bottomless Resource
+     */
+     public BottomZeroResource(final String name, final String description) {
+         this(name, description, 0);
+     }
+
+     /**
+     * @Override
+     * This kind of resource can't go below zero.
+     * @param quantity
+     * the quantity to be decreased.
+     * @return true if you can afford to decrease this resource. false if you can't.
+     */
+     public boolean canBeDecreased(final int quantity) {
+         return super.getValue() >= quantity;
+     }
+
 }
