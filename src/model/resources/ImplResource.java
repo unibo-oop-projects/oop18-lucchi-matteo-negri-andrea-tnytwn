@@ -7,44 +7,35 @@ public abstract class ImplResource implements Resource {
     /**
      *The name of the resource.
      */
-     private final String name;
+     private String name;
      /**
      * A simple description of the resource.
      */
-     private final String description;
+     private String description;
      /**
      * The current quantity of the resource.
      */
      private int value;
 
      /**
-     * ImplResource full constructor.
-     * @param name
-     * the name of the resource.
-     * @param description
-     * a simple description of the resource.
-     * @param startValue
-     * the initial quantity of the new Resource.
-     */
-     public ImplResource(final String name, final String description, final int startValue) {
-         if (!name.isEmpty() && !description.isEmpty()) {
+      * Full Constructor with controls on name and description.
+      * @param name
+      * The name of the Resource.
+      * @param description
+      * A description of the Resource.
+      * @param startValue
+      * The initial value of this Resource.
+      * @param bottom
+      * Indicates if the Resource is BottomlessResource or BottomZeroResource.
+      */
+     protected ImplResource(final String name, final String description, final int startValue, final boolean bottom) {
+         if (name.isEmpty() || description.isEmpty() || (bottom && startValue < 0)) {
+             throw new IllegalArgumentException("name, description or startValue aren't acceptable values");
+         } else {
              this.name = name;
              this.description = description;
-             this.setValue(startValue);
-         } else {
-             throw new IllegalArgumentException("Name or Description are not valid");
+             this.value = startValue;
          }
-     }
-
-     /**
-     * ImplResource constructor with a default startValue.
-     * @param name
-     * the name of the resource.
-     * @param description
-     * a simple description of the resource.
-     */
-     public ImplResource(final String name, final String description) {
-         this(name, description, 0);
      }
 
      /**
@@ -74,21 +65,21 @@ public abstract class ImplResource implements Resource {
      * @return the name
      */
      public String getName() {
-         return name;
+         return this.name;
      }
 
      /**
      * @return the description
      */
      public String getDescription() {
-         return description;
+         return this.description;
      }
 
      /**
      * @return the value
      */
      public int getValue() {
-         return value;
+         return this.value;
      }
 
      /**

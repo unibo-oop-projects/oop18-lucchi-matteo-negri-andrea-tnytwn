@@ -15,18 +15,7 @@ public class BottomlessResource extends ImplResource {
      * starting value of the Bottomless Resource.
      */
      public BottomlessResource(final String name, final String description, final int startValue) {
-         super(name, description, startValue);
-     }
-
-     /**
-     * Constructor with a default starting valueS.
-     * @param name
-     * the name of the Bottomless Resource
-     * @param description
-     * description of the Bottomless Resource
-     */
-     public BottomlessResource(final String name, final String description) {
-         super(name, description, 0);
+         super(name, description, startValue, false); /* superclass ImplResource Constructor will use the boolean for checking startValue*/
      }
 
      /**
@@ -39,5 +28,4 @@ public class BottomlessResource extends ImplResource {
      public boolean canBeDecreased(final int quantity) {
          return true;
      }
-
 }
