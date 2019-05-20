@@ -28,4 +28,3 @@ public class BottomZeroResource extends ImplResource {
          return super.getValue() >= quantity;
      }
 }
-
