@@ -3,7 +3,7 @@ package model.resources;
 /**
  * This class implements a type of resource with a value that can go below zero.
  */
-public class BottomlessResource extends ImplResource {
+public class BottomlessResource extends ResourceImpl {
 
      /**
      * Full Constructor.

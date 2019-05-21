@@ -3,7 +3,7 @@ package model.resources;
 /**
  *This Abstract Class implements the common methods for all kind of resources.
  */
-public abstract class ImplResource implements Resource {
+public abstract class ResourceImpl implements Resource {
     /**
      *The name of the resource.
      */
@@ -28,7 +28,7 @@ public abstract class ImplResource implements Resource {
       * @param bottom
       * Indicates if the Resource is BottomlessResource or BottomZeroResource.
       */
-     protected ImplResource(final String name, final String description, final int startValue, final boolean bottom) {
+     protected ResourceImpl(final String name, final String description, final int startValue, final boolean bottom) {
          if (name.isEmpty() || description.isEmpty() || (bottom && startValue < 0)) {
              throw new IllegalArgumentException("name, description or startValue aren't acceptable values");
          } else {
