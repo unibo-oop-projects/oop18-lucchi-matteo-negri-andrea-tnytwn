@@ -45,9 +45,9 @@ public interface Component {
     /**
      * Check if the component is unlocked, in case the player can build it.
      * 
-     * @return a boolean who represent the Component status (locked-unlocked).
+     * @return a Status Object who represent the Component status (locked-unlocked).
      */
-    boolean isUnlocked();
+    Status isUnlocked();
 
     /**
      * Setter for change the Component status (locked-unlocked).

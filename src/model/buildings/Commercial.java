@@ -21,7 +21,7 @@ public class Commercial extends Building {
      * @param income    is the q.ty of money produced by the Commercial Building.
      */
     public Commercial(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
-            final boolean status, final int energyUse, final int income) {
+            final Status status, final int energyUse, final int income) {
         super(name, cost, dimension, sprite, status);
         this.energyUse = energyUse;
         this.income = income;

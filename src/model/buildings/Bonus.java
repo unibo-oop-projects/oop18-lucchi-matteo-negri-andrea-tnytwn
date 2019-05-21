@@ -21,12 +21,12 @@ public class Bonus extends Building {
      * @param sprite    is a relative path to reference an image.
      * @param status    indicate if the Building is available to be built.
      * @param energyUse is the q.ty of energy used by the Building.
-     * @param waterUse  is the q.ty of energy used by the Building.
+     * @param waterUse  is the q.ty of water used by the Building.
      * @param income    is the q.ty of money produced by the Bonus Building.
      * @param wellness  is an area where the wellness will increase.
      */
     public Bonus(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
-            final boolean status, final int energyUse, final int waterUse, final int income,
+            final Status status, final int energyUse, final int waterUse, final int income,
             final Pair<Integer, Integer> wellness) {
         super(name, cost, dimension, sprite, status);
         this.energyUse = energyUse;

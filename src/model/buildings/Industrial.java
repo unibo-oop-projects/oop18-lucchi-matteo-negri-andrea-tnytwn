@@ -25,7 +25,7 @@ public class Industrial extends Building {
      * @param pollution is an area where the wellness will decrease.
      */
     public Industrial(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
-            final boolean status, final int energyUse, final int workers, final int income,
+            final Status status, final int energyUse, final int workers, final int income,
             final Pair<Integer, Integer> pollution) {
         super(name, cost, dimension, sprite, status);
         this.energyUse = energyUse;

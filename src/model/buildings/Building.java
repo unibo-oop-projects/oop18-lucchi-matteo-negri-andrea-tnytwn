@@ -12,7 +12,7 @@ public class Building implements Component {
     private final int constructionCost;
     private final Pair<Integer, Integer> dimension;
     private String sprite;
-    private boolean status;
+    private Status status;
 
     /**
      * Constructor for Building used only for create Street because specific types
@@ -25,7 +25,7 @@ public class Building implements Component {
      * @param status    indicate if the Building is available to be built
      */
     public Building(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
-            final boolean status) {
+            final Status status) {
         this.name = name;
         this.constructionCost = cost;
         this.dimension = dimension;
@@ -79,7 +79,7 @@ public class Building implements Component {
      * @see model.building.Component#isUnlocked()
      */
     @Override
-    public boolean isUnlocked() {
+    public Status isUnlocked() {
         return this.status;
     }
 
@@ -90,7 +90,11 @@ public class Building implements Component {
      */
     @Override
     public void setStatus() {
-        this.status = !(this.status);
+        if (this.status == Status.LOCKED) {
+            this.status = Status.UNLOCKED;
+        } else {
+            this.status = Status.LOCKED;
+        }
     }
 
     /*

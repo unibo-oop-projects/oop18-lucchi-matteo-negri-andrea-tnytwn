@@ -29,7 +29,7 @@ public class Residential extends Building {
      * @param income      is the tax applied to the Building.
      */
     public Residential(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
-            final boolean status, final int level, final int upgradeCost, final int energyUse, final int waterUse,
+            final Status status, final int level, final int upgradeCost, final int energyUse, final int waterUse,
             final int inhabitants, final int income) {
         super(name, cost, dimension, sprite, status);
         this.level = level;

@@ -21,13 +21,13 @@ public class Service extends Building {
      * @param sprite    is a relative path to reference an image.
      * @param status    indicate if the Building is available to be built.
      * @param energyUse is the q.ty of energy used by the Building.
-     * @param waterUse  is the q.ty of energy used by the Building.
+     * @param waterUse  is the q.ty of water used by the Building.
      * @param workers   is the number of citizens who work in the Building.
      * @param wellness  is an area where the wellness will increase.
      * @param pollution is an area where the wellness will decrease.
      */
     public Service(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
-            final boolean status, final int energyUse, final int waterUse, final int workers,
+            final Status status, final int energyUse, final int waterUse, final int workers,
             final Pair<Integer, Integer> wellness, final Pair<Integer, Integer> pollution) {
         super(name, cost, dimension, sprite, status);
         this.energyUse = energyUse;
