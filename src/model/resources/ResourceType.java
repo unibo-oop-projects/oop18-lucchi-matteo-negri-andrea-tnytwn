@@ -1,7 +1,7 @@
 package model.resources;
 
 /**
- * This enum contains the list of the resources.
+ * This enumerator contains the list of the resources.
  */
 public enum ResourceType {
     /**
@@ -20,12 +20,13 @@ public enum ResourceType {
      * PEOPLE display the number of the people in different situations.
      */
     PEOPLE,
-    /**
+    /*
      * WELLNESS display the level of wellness in different situations.
-     */
+     *
     WELLNESS,
     /**
      * POLLUTION display the level of pollution in different situations.
+     *
+     * POLLUTION;
      */
-    POLLUTION;
 }

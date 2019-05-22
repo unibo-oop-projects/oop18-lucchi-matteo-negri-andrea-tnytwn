@@ -13,7 +13,7 @@ public class BottomZeroResource extends ResourceImpl {
      * @param startValue
      * starting value of the BottomZero Resource.
      */
-     public BottomZeroResource(final String name, final String description, final int startValue) {
+     public BottomZeroResource(final ResourceType name, final String description, final int startValue) {
          super(name, description, startValue, true); /* superclass ImplResource Constructor will use the boolean for checking startValue*/
      }
 

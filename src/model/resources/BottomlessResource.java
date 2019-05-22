@@ -14,7 +14,7 @@ public class BottomlessResource extends ResourceImpl {
      * @param startValue
      * starting value of the Bottomless Resource.
      */
-     public BottomlessResource(final String name, final String description, final int startValue) {
+     public BottomlessResource(final ResourceType name, final String description, final int startValue) {
          super(name, description, startValue, false); /* superclass ImplResource Constructor will use the boolean for checking startValue*/
      }
 

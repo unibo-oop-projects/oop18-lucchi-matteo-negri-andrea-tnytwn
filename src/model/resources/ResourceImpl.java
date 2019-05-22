@@ -7,7 +7,7 @@ public abstract class ResourceImpl implements Resource {
     /**
      *The name of the resource.
      */
-     private String name;
+     private ResourceType name;
      /**
      * A simple description of the resource.
      */
@@ -28,8 +28,8 @@ public abstract class ResourceImpl implements Resource {
       * @param bottom
       * Indicates if the Resource is BottomlessResource or BottomZeroResource.
       */
-     protected ResourceImpl(final String name, final String description, final int startValue, final boolean bottom) {
-         if (name.isEmpty() || description.isEmpty() || (bottom && startValue < 0)) {
+     protected ResourceImpl(final ResourceType name, final String description, final int startValue, final boolean bottom) {
+         if (description.isEmpty() || (bottom && startValue < 0)) {
              throw new IllegalArgumentException("name, description or startValue aren't acceptable values");
          } else {
              this.name = name;
@@ -65,7 +65,7 @@ public abstract class ResourceImpl implements Resource {
      * @return the name
      */
      public String getName() {
-         return this.name;
+         return this.name.toString();
      }
 
      /**
