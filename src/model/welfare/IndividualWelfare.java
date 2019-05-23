@@ -1,9 +1,7 @@
 package model.welfare;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-
-import javafx.util.Pair;
 
 /**
  * This class handles the Welfare of an individual residential building.
@@ -16,7 +14,7 @@ public class IndividualWelfare implements Welfare {
     /**
      * Contains all the parameters and their condition (true or false).
      */
-    private List<Pair<WelfareParameter, Boolean>> parameters;
+    private List<WelfareParameter> parameters;
     /**
      * Having level higher than 1 changes status.
      */
@@ -30,7 +28,7 @@ public class IndividualWelfare implements Welfare {
      * Default Constructor, when created all the values are set to false or zero.
      */
     public IndividualWelfare() {
-       this.parameters = new ArrayList<Pair<WelfareParameter, Boolean>>();
+       this.parameters = Arrays.asList(WelfareParameter.values());
        this.level = 0;
     }
 
@@ -57,14 +55,14 @@ public class IndividualWelfare implements Welfare {
      * @return true if the ResidentalBuilding is livable
      */
     public boolean isLivable() {
-        return (this.waterCoverage && this.electricCoverage && !this.isPolluted);
+       /* Devo usare gli stream */
     }
 
     /**
      * Checks and updates the current level.
      */
     public void updateLevel() {
-        /* MUST USE THE PAIR ENUM*/
+        /* MUST USE THE ENUM*/
         this.level = 0;
     }
 
