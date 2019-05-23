@@ -7,7 +7,7 @@ import javafx.util.Pair;
  */
 public class ResourceProduction extends Building {
     private final int resourceProduced;
-    private final ResourceType category;
+    private final ResourceProduced category;
     private final Pair<Integer, Integer> pollution;
 
     /**
@@ -22,10 +22,13 @@ public class ResourceProduction extends Building {
      * @param category         is the type of resource produced.
      * @param pollution        is an area where the wellness will decrease.
      */
-    public ResourceProduction(final String name, final int cost, final Pair<Integer, Integer> dimension,
-            final String sprite, final Status status, final int resourceProduced, final ResourceType category,
+    public ResourceProduction(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension,
+            final String sprite, final Status status, final int resourceProduced, final ResourceProduced category,
             final Pair<Integer, Integer> pollution) {
         super(name, cost, dimension, sprite, status);
+        if (resourceProduced == 0 || pollution == null) {
+            throw new IllegalArgumentException("These Argument MUST NOT BE NULL or EMPTY");
+        }
         this.resourceProduced = resourceProduced;
         this.category = category;
         this.pollution = pollution;
@@ -45,7 +48,7 @@ public class ResourceProduction extends Building {
      * 
      * @return the resource type.
      */
-    public ResourceType getCategory() {
+    public ResourceProduced getCategory() {
         return this.category;
     }
 

@@ -8,7 +8,7 @@ import javafx.util.Pair;
  * of the buildings only with primary features.
  */
 public class Building implements Component {
-    private final String name;
+    private final BuildingName name;
     private final int constructionCost;
     private final Pair<Integer, Integer> dimension;
     private String sprite;
@@ -24,8 +24,11 @@ public class Building implements Component {
      * @param sprite    is a relative path to reference an image.
      * @param status    indicate if the Building is available to be built
      */
-    public Building(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
+    public Building(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
             final Status status) {
+        if (cost == 0 || sprite.isEmpty()) {
+            throw new IllegalArgumentException("These Argument MUST NOT BE NULL or EMPTY");
+        }
         this.name = name;
         this.constructionCost = cost;
         this.dimension = dimension;
@@ -40,7 +43,7 @@ public class Building implements Component {
      */
     @Override
     public String getName() {
-        return this.name;
+        return this.name.toString();
     }
 
     /*

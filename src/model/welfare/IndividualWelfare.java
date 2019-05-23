@@ -55,7 +55,7 @@ public class IndividualWelfare implements Welfare {
      * @return true if the ResidentalBuilding is livable
      */
     public boolean isLivable() {
-       /* Devo usare gli stream */
+       /* must use strams*/
     }
 
     /**
