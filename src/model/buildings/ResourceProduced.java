@@ -1,9 +1,9 @@
 package model.buildings;
 
 /**
- * Enum used to list the resources produced in the game.
+ * Enumerator used to list the resources produced in the game.
  */
-public enum ResourceType {
+public enum ResourceProduced {
     /**
      * ENERGY means the electric energy produced.
      */
