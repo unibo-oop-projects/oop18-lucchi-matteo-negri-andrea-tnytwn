@@ -5,13 +5,13 @@ package model.welfare;
  */
 public interface Welfare {
     /**
-     * This method returns the current status.
+     * This method return if the building can be inhabited.
+     * @return true if can be inhabited false if not
+     * */
+    boolean livable();
+    /**
+     * This method return the current status of the welfare in a building.
      * @return the current status of Welfare
      */
     WelfareStatus getStatus();
-
-    /**
-     * This method updates both the level and the status when a parameter changes.
-     */
-    void updateLevel();
 }
