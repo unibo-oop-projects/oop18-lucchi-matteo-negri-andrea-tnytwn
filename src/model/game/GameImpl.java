@@ -11,8 +11,7 @@ import model.buildings.Building;
 import model.buildings.Residential;
 import model.gamemap.GameMap;
 import model.gamemap.GameMapImpl;
-import model.resources.BottomZeroResource;
-import model.resources.BottomlessResource;
+import model.resources.ResourceImpl;
 import model.resources.Resource;
 import model.resources.ResourceType;
 import model.welfare.Welfare;
@@ -66,10 +65,10 @@ public final class GameImpl implements Game {
      */
     private GameImpl() {
         /* Maybe we should add String description on the ResourceType enum*/
-        this.money = new BottomlessResource(ResourceType.MONEY, "", 0);
-        this.water = new BottomZeroResource(ResourceType.WATER, "", 0);
-        this.energy = new BottomZeroResource(ResourceType.ENERGY, "", 0);
-        this.population = new BottomZeroResource(ResourceType.PEOPLE, "", 0);
+        this.money = new ResourceImpl(ResourceType.MONEY, 0);
+        this.water = new ResourceImpl(ResourceType.WATER, 0);
+        this.energy = new ResourceImpl(ResourceType.ENERGY, 0);
+        this.population = new ResourceImpl(ResourceType.PEOPLE, 0);
         this.map = new GameMapImpl();
         this.cityWelfare = new WelfareImpl();
         this.time = new Timer();
