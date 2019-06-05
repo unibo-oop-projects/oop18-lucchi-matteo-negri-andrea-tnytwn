@@ -28,10 +28,13 @@ public class Residential extends Building {
      * @param inhabitants is number of people who live in the Building.
      * @param income      is the tax applied to the Building.
      */
-    public Residential(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
-            final Status status, final int level, final int upgradeCost, final int energyUse, final int waterUse,
-            final int inhabitants, final int income) {
+    public Residential(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension,
+            final String sprite, final Status status, final int level, final int upgradeCost, final int energyUse,
+            final int waterUse, final int inhabitants, final int income) {
         super(name, cost, dimension, sprite, status);
+        if (upgradeCost == 0 || energyUse == 0 || waterUse == 0 || inhabitants == 0 || income == 0) {
+            throw new IllegalArgumentException("These Argument MUST NOT BE NULL or EMPTY");
+        }
         this.level = level;
         this.upgradeCost = upgradeCost;
         this.energyUse = energyUse;

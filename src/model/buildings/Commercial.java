@@ -20,9 +20,12 @@ public class Commercial extends Building {
      * @param energyUse is the q.ty of energy used by the Building.
      * @param income    is the q.ty of money produced by the Commercial Building.
      */
-    public Commercial(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
-            final Status status, final int energyUse, final int income) {
+    public Commercial(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension,
+            final String sprite, final Status status, final int energyUse, final int income) {
         super(name, cost, dimension, sprite, status);
+        if (energyUse == 0 || income == 0) {
+            throw new IllegalArgumentException("These Argument MUST NOT BE NULL or EMPTY");
+        }
         this.energyUse = energyUse;
         this.income = income;
     }

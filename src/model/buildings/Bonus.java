@@ -25,10 +25,13 @@ public class Bonus extends Building {
      * @param income    is the q.ty of money produced by the Bonus Building.
      * @param wellness  is an area where the wellness will increase.
      */
-    public Bonus(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
+    public Bonus(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
             final Status status, final int energyUse, final int waterUse, final int income,
             final Pair<Integer, Integer> wellness) {
         super(name, cost, dimension, sprite, status);
+        if (energyUse == 0 || waterUse == 0 || income == 0 || wellness == null) {
+            throw new IllegalArgumentException("These Argument MUST NOT BE NULL or EMPTY");
+        }
         this.energyUse = energyUse;
         this.waterUse = waterUse;
         this.income = income;

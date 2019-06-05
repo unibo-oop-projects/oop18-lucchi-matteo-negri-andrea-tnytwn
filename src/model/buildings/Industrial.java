@@ -24,10 +24,13 @@ public class Industrial extends Building {
      * @param income    is the q.ty of money produced by the Industry.
      * @param pollution is an area where the wellness will decrease.
      */
-    public Industrial(final String name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
-            final Status status, final int energyUse, final int workers, final int income,
+    public Industrial(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension,
+            final String sprite, final Status status, final int energyUse, final int workers, final int income,
             final Pair<Integer, Integer> pollution) {
         super(name, cost, dimension, sprite, status);
+        if (energyUse == 0 || income == 0 || pollution == null) {
+            throw new IllegalArgumentException("These Argument MUST NOT BE NULL or EMPTY");
+        }
         this.energyUse = energyUse;
         this.workers = workers;
         this.income = income;

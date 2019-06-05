@@ -1,17 +1,13 @@
 package model.resources;
 
 /**
- *This Abstract Class implements the common methods for all kind of resources.
+ *This Class implements the common methods for all kind of resources.
  */
-public abstract class ResourceImpl implements Resource {
+public class ResourceImpl implements Resource {
     /**
-     *The name of the resource.
+     *The type of resource.
      */
-     private String name;
-     /**
-     * A simple description of the resource.
-     */
-     private String description;
+     private ResourceType type;
      /**
      * The current quantity of the resource.
      */
@@ -19,21 +15,16 @@ public abstract class ResourceImpl implements Resource {
 
      /**
       * Full Constructor with controls on name and description.
-      * @param name
-      * The name of the Resource.
-      * @param description
-      * A description of the Resource.
+      * @param type
+      *         The type of resource to be created.
       * @param startValue
-      * The initial value of this Resource.
-      * @param bottom
-      * Indicates if the Resource is BottomlessResource or BottomZeroResource.
+      *         The initial value of this Resource.
       */
-     protected ResourceImpl(final String name, final String description, final int startValue, final boolean bottom) {
-         if (name.isEmpty() || description.isEmpty() || (bottom && startValue < 0)) {
+     public ResourceImpl(final ResourceType type, final int startValue) {
+         if (type.isBottom() && startValue < 0) {
              throw new IllegalArgumentException("name, description or startValue aren't acceptable values");
          } else {
-             this.name = name;
-             this.description = description;
+             this.type = type;
              this.value = startValue;
          }
      }
@@ -65,14 +56,14 @@ public abstract class ResourceImpl implements Resource {
      * @return the name
      */
      public String getName() {
-         return this.name;
+         return this.type.getName();
      }
 
      /**
      * @return the description
      */
      public String getDescription() {
-         return this.description;
+         return this.type.getDescription();
      }
 
      /**
@@ -94,6 +85,20 @@ public abstract class ResourceImpl implements Resource {
      * @return the string with all the informations
      */
      public String toString() {
-         return this.name + "/n" + this.description + "/n" + "Current Value: " + this.value; 
+         return this.type.getName() + "/n" + this.type.getDescription() + "/n" + "Current Value: " + this.value; 
      }
+
+    /**
+     * @Override
+     * This method let you know that a certain quantity can be decreased from the actual value of the resource.
+     * @param quantity
+     *          The quantity that has to be decreased.
+     * @return true
+     *          If the quantity can be decreased.
+     *         false
+     *          If there aren't enough resources.
+     */
+    public boolean canBeDecreased(final int quantity) {
+        return !(this.type.isBottom() && this.value < quantity);
+    }
 }
