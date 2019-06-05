@@ -1,33 +1,37 @@
 package model.gamemap;
 
-import java.util.List;
+import java.util.Map;
+import javafx.util.Pair;
 import model.buildings.Building;
 
 /**
- * 
- *
+ * Interface used to indicate the methods of the game map class.
  */
 public interface GameMap {
 
     /**
      * Getter for obtain the map of the game.
-     * @return the grid of the map
+     * @return the grid of the map.
      */
-    List<List<Building>> getGrid();
+    Map<Pair<Integer, Integer>, Building> getGrid();
 
     /**
      * Method for add a building in the map of the game.
-     * @param edifice   the building to be inserted in the map
+     * @param edifice   the building to be inserted in the map.
      * 
-     * @param coordinateX       coordinate x of the grid
+     * @param coordinateX       coordinate x of the grid.
      * 
-     * @param coordinateY       coordinate y of the grid
+     * @param coordinateY       coordinate y of the grid.
      */
-    void addBuilding(Building edifice, int coordinateX, int coordinateY);
+    void addBuilding(Building edifice, int coordinateY, int coordinateX);
 
     /**
      * Method for delete a building from the map of the game.
-     * @param edifice   the building to be insert in the map
+     * @param edifice   the building to be insert in the map.
+     * 
+     * @param coordinateY       coordinate y of the grid.
+     * 
+     * @param coordinateX       coordinate x of the grid.
      */
-    void deleteBuilding(Building edifice);
+    void deleteBuilding(Building edifice, int coordinateY, int coordinateX);
 }
