@@ -26,7 +26,7 @@ public class Service extends Building {
      * @param wellness  is an area where the wellness will increase.
      * @param pollution is an area where the wellness will decrease.
      */
-    public Service(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
+    public Service(final BuildingName name, final int cost, final int dimension, final String sprite,
             final Status status, final int energyUse, final int waterUse, final int workers,
             final Pair<Integer, Integer> wellness, final Pair<Integer, Integer> pollution) {
         super(name, cost, dimension, sprite, status);

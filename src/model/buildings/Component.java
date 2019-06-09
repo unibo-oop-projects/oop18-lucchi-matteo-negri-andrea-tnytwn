@@ -1,7 +1,5 @@
 package model.buildings;
 
-import javafx.util.Pair;
-
 /**
  * Interface used to indicate the generic features of the game buildings.
  */
@@ -23,10 +21,9 @@ public interface Component {
     /**
      * Getter for obtain Component dimensions.
      * 
-     * @return a Pair of two Integer who represent X length and Y length of the
-     *         Component.
+     * @return an int who represent length of the Component.
      */
-    Pair<Integer, Integer> getDimension();
+    int getDimension();
 
     /**
      * Getter for obtain the relative path of the Component sprite.
