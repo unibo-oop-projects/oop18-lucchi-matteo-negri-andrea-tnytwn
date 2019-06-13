@@ -1,7 +1,5 @@
 package model.buildings;
 
-import javafx.util.Pair;
-
 /**
  * Buildings are the primary components of the game. They are the core of the
  * city that the player will create. This is only an high level representation
@@ -10,7 +8,7 @@ import javafx.util.Pair;
 public class Building implements Component {
     private final BuildingName name;
     private final int constructionCost;
-    private final Pair<Integer, Integer> dimension;
+    private final int dimension;
     private String sprite;
     private Status status;
 
@@ -24,7 +22,7 @@ public class Building implements Component {
      * @param sprite    is a relative path to reference an image.
      * @param status    indicate if the Building is available to be built
      */
-    public Building(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension, final String sprite,
+    public Building(final BuildingName name, final int cost, final int dimension, final String sprite,
             final Status status) {
         if (cost == 0 || sprite.isEmpty()) {
             throw new IllegalArgumentException("These Argument MUST NOT BE NULL or EMPTY");
@@ -106,7 +104,7 @@ public class Building implements Component {
      * @see model.building.Component#getDimension()
      */
     @Override
-    public Pair<Integer, Integer> getDimension() {
+    public int getDimension() {
         return this.dimension;
     }
 

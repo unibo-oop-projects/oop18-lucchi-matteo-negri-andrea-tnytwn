@@ -24,7 +24,7 @@ public class Industrial extends Building {
      * @param income    is the q.ty of money produced by the Industry.
      * @param pollution is an area where the wellness will decrease.
      */
-    public Industrial(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension,
+    public Industrial(final BuildingName name, final int cost, final int dimension,
             final String sprite, final Status status, final int energyUse, final int workers, final int income,
             final Pair<Integer, Integer> pollution) {
         super(name, cost, dimension, sprite, status);

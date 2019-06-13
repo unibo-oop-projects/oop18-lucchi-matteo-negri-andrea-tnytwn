@@ -22,8 +22,8 @@ public class ResourceProduction extends Building {
      * @param category         is the type of resource produced.
      * @param pollution        is an area where the wellness will decrease.
      */
-    public ResourceProduction(final BuildingName name, final int cost, final Pair<Integer, Integer> dimension,
-            final String sprite, final Status status, final int resourceProduced, final ResourceProduced category,
+    public ResourceProduction(final BuildingName name, final int cost, final int dimension, final String sprite,
+            final Status status, final int resourceProduced, final ResourceProduced category,
             final Pair<Integer, Integer> pollution) {
         super(name, cost, dimension, sprite, status);
         if (resourceProduced == 0 || pollution == null) {
