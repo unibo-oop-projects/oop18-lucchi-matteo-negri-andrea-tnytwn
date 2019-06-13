@@ -16,6 +16,14 @@ public interface GameMap {
     Map<Pair<Integer, Integer>, Building> getGrid();
 
     /**
+     * Getter for obtain the coordinates of a specific building.
+     * @param edifice   the building from which we want to get the coordinates.
+     * 
+     * @return  the coordinate of the building.
+     */
+    Pair<Integer, Integer> getCoordinate(Building edifice);
+
+    /**
      * Method for add a building in the map of the game.
      * @param edifice   the building to be inserted in the map.
      * 
