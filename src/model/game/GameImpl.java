@@ -100,16 +100,20 @@ public final class GameImpl implements Game {
     @Override
     public void createBuilding(final Building build, final Pair<Integer, Integer> position) {
         /*Must consult Andrea Scarpellini first.*/
+        this.map.addBuilding(build, position.getKey(), position.getValue());
+        //AS:"Is it OK?"
     }
 
     @Override
     public void demolishBuilding(final Building build) {
-        /*Must consult Andrea Scarpellini first.*/
+        this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
+        //AS: "Is it OK?"
     }
 
     @Override
     public Welfare getBuildingWelfare(final Residential res) {
         /*Must consult Andrea Scarpellini and Enrico Collina first.*/
+        //AS: "OK, I understood what I have to do but where I have to put the values?"
         return null;
     }
 
