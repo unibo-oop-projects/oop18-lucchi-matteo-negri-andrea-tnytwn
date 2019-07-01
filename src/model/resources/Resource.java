@@ -22,7 +22,7 @@ public interface Resource {
      void add(int quantity);
 
      /**
-     *The method checks if it's possible to spend the amount of resource needed.
+     * The method checks if it's possible to spend the amount of resource needed.
      * 
      * @param quantity
      * the amount of resources that the player wants to spend.
@@ -32,4 +32,24 @@ public interface Resource {
      */
      boolean canBeDecreased(int quantity);
 
+     /**
+      * The method returns the current value of the Resource.
+      * 
+      * @return The actual value of the resource
+      */
+     int getValue();
+
+     /**
+      * The method returns the name of the Resource.
+      * 
+      * @return the name
+      */
+      String getName();
+
+      /**
+      * The method returns a short description of the Resource.
+      * 
+      * @return the description
+      */
+      String getDescription();
 }

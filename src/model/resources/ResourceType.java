@@ -19,7 +19,7 @@ public enum ResourceType {
     /**
      * PEOPLE display the number of the people in different situations.
      */
-    PEOPLE("People", "How many people live in your city?", false);
+    PEOPLE("People", "How many people live in your city?", true);
 
     /**
      * The name of the resource.
@@ -59,7 +59,7 @@ public enum ResourceType {
         return description;
     }
     /**
-     * @return the bottom
+     * @return if the Resource has a bottom (0)
      */
     public boolean isBottom() {
         return bottom;
