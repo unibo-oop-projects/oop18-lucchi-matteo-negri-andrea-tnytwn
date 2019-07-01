@@ -12,9 +12,9 @@ import model.buildings.Building;
 public class GameMapImpl implements GameMap {
 
     private final Map<Pair<Integer, Integer>, Building> planGame;       //The map of the game.
-    private static final Pair<Integer, Integer> ONE_X_ONE_DIMENSION_XY = new Pair<Integer, Integer>(1, 1);        //Dimension building 1x1.
-    private static final Pair<Integer, Integer> THREE_X_THREE_DIMENSION_XY = new Pair<Integer, Integer>(3, 3);    //Dimension building 3x3.
-    private static final Pair<Integer, Integer> FIVE_X_FIVE_DIMENSION_XY = new Pair<Integer, Integer>(5, 5);      //Dimension building 5x5.
+    private static final int ONE_X_ONE_DIMENSION_XY = 1;        //Dimension building 1x1.
+    private static final int THREE_X_THREE_DIMENSION_XY = 3;    //Dimension building 3x3.
+    private static final int FIVE_X_FIVE_DIMENSION_XY = 5;      //Dimension building 5x5.
 
     /**
      * Constructor for create GameMap.
@@ -42,17 +42,17 @@ public class GameMapImpl implements GameMap {
         Pair<Integer, Integer> coordinateB = new Pair<Integer, Integer>(0, 0);
         int coordinateY = 0;
         int coordinateX = 0;
-        for (/*final*/ Map.Entry<Pair<Integer, Integer>, Building> entry: this.planGame.entrySet()) {
+        for (final Map.Entry<Pair<Integer, Integer>, Building> entry: this.planGame.entrySet()) {
             if (entry.getValue() == edifice) {
-                if (edifice.getDimension().equals(ONE_X_ONE_DIMENSION_XY)) {
+                if (edifice.getDimension() == ONE_X_ONE_DIMENSION_XY) {
                     coordinateB = entry.getKey();
                     break;
-                } else if (edifice.getDimension().equals(THREE_X_THREE_DIMENSION_XY)) {
+                } else if (edifice.getDimension() == THREE_X_THREE_DIMENSION_XY) {
                     coordinateY = entry.getKey().getKey() + 1;
                     coordinateX = entry.getKey().getValue() + 1;
                     coordinateB = new Pair<Integer, Integer>(coordinateY, coordinateX);
                     break;
-                } else if (edifice.getDimension().equals(FIVE_X_FIVE_DIMENSION_XY)) {
+                } else if (edifice.getDimension() == FIVE_X_FIVE_DIMENSION_XY) {
                     coordinateY = entry.getKey().getKey() + 2;
                     coordinateX = entry.getKey().getValue() + 2;
                     coordinateB = new Pair<Integer, Integer>(coordinateY, coordinateX);
@@ -76,17 +76,17 @@ public class GameMapImpl implements GameMap {
 
         final boolean control = controlExistBuilding(edifice, coordinateY, coordinateX);
         if (control) {
-            if (edifice.getDimension().equals(ONE_X_ONE_DIMENSION_XY)) {
+            if (edifice.getDimension() == ONE_X_ONE_DIMENSION_XY) {
                 this.planGame.put(new Pair<Integer, Integer>(coordinateY, coordinateX), edifice);
             }
-            if (edifice.getDimension().equals(THREE_X_THREE_DIMENSION_XY)) {
+            if (edifice.getDimension() == THREE_X_THREE_DIMENSION_XY) {
                 for (int y = coordinateY - 1; y <= coordinateY + 1; y++) {
                     for (int x = coordinateX - 1; x <= coordinateX + 1; x++) {
                         this.planGame.put(new Pair<Integer, Integer>(y, x), edifice);
                     }
                 }
             }
-            if (edifice.getDimension().equals(FIVE_X_FIVE_DIMENSION_XY)) {
+            if (edifice.getDimension() == FIVE_X_FIVE_DIMENSION_XY) {
                 for (int y = coordinateY - 2; y <= coordinateY + 2; y++) {
                     for (int x = coordinateX - 2; x <= coordinateX + 2; x++) {
                         this.planGame.put(new Pair<Integer, Integer>(y, x), edifice);
@@ -108,15 +108,15 @@ public class GameMapImpl implements GameMap {
      */
     public void deleteBuilding(final Building edifice, final int coordinateY, final int coordinateX)  {
 
-        if (edifice.getDimension().equals(ONE_X_ONE_DIMENSION_XY)) {
+        if (edifice.getDimension() == ONE_X_ONE_DIMENSION_XY) {
             this.planGame.remove(new Pair<Integer, Integer>(coordinateY, coordinateX));
-        } else if (edifice.getDimension().equals(THREE_X_THREE_DIMENSION_XY)) {
+        } else if (edifice.getDimension() == THREE_X_THREE_DIMENSION_XY) {
             for (int y = coordinateY - 1; y <= coordinateY + 1; y++) {
                 for (int x = coordinateX - 1; x <= coordinateX + 1; x++) {
                     this.planGame.remove(new Pair<Integer, Integer>(y, x));
                 }
             }
-        } else if (edifice.getDimension().equals(FIVE_X_FIVE_DIMENSION_XY)) {
+        } else if (edifice.getDimension() == FIVE_X_FIVE_DIMENSION_XY) {
             for (int y = coordinateY - 2; y <= coordinateY + 2; y++) {
                 for (int x = coordinateX - 2; x <= coordinateX + 2; x++) {
                     this.planGame.remove(new Pair<Integer, Integer>(y, x));
@@ -139,10 +139,10 @@ public class GameMapImpl implements GameMap {
     private boolean controlExistBuilding(final Building edifice, final int coordinateY, final int coordinateX) {
 
         boolean control = true;
-        if (edifice.getDimension().equals(ONE_X_ONE_DIMENSION_XY)
+        if (edifice.getDimension() == ONE_X_ONE_DIMENSION_XY
                 && this.planGame.get(new Pair<Integer, Integer>(coordinateY, coordinateX)) != null) {   //if if the building is 1x1
                 control = false;
-        } else if (edifice.getDimension().equals(THREE_X_THREE_DIMENSION_XY)) {   //if if the building is 3x3
+        } else if (edifice.getDimension() == THREE_X_THREE_DIMENSION_XY) {   //if if the building is 3x3
           //Control every single square of the 3x3 square
             for (int y = coordinateY - 1; y <= coordinateY + 1; y++) {
                 for (int x = coordinateX - 1; x <= coordinateX + 1; x++) {
@@ -151,7 +151,7 @@ public class GameMapImpl implements GameMap {
                     }
                 }
             }
-        } else if (edifice.getDimension().equals(FIVE_X_FIVE_DIMENSION_XY)) {   //if if the building is 5x5
+        } else if (edifice.getDimension() == FIVE_X_FIVE_DIMENSION_XY) {   //if if the building is 5x5
           //Control every single square of the 5x5 square
             for (int y = coordinateY - 2; y <= coordinateY + 2; y++) {
                 for (int x = coordinateX - 2; x <= coordinateX + 2; x++) {
