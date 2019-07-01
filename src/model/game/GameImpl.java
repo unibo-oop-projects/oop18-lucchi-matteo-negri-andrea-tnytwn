@@ -23,6 +23,10 @@ import model.welfare.WelfareImpl;
  */
 public final class GameImpl implements Game {
     /**
+     * The only instance of Singleton GameImpl.
+     */
+    private static GameImpl instance;
+    /**
      * The current map.
      */
     private final GameMap map;
@@ -54,17 +58,11 @@ public final class GameImpl implements Game {
     /*private final Objective achievements;*/
 
     /**
-     * Is an inner static class used for initialize a lazy initialization and thread-safe Singleton GAME at first use.
-     */
-    private static class GameHolder {
-        private static final GameImpl GAME = new GameImpl();
-    }
-
-    /**
      * The constructor used just at first use.
      */
     private GameImpl() {
         /* Maybe we should add String description on the ResourceType enum*/
+        /*ML: "There is one already"*/
         this.money = new ResourceImpl(ResourceType.MONEY, 0);
         this.water = new ResourceImpl(ResourceType.WATER, 0);
         this.energy = new ResourceImpl(ResourceType.ENERGY, 0);
@@ -79,7 +77,12 @@ public final class GameImpl implements Game {
      *          the Game Singleton.
      */
     public static GameImpl getGameImpl() {
-        return GameHolder.GAME;
+        synchronized (GameImpl.class) {
+            if (instance == null) {
+                instance = new GameImpl();
+            }
+        }
+        return instance; 
     }
 
     @Override
@@ -99,17 +102,24 @@ public final class GameImpl implements Game {
 
     @Override
     public void createBuilding(final Building build, final Pair<Integer, Integer> position) {
-        /*Must consult Andrea Scarpellini first.*/
+        /*ML: Must consult Andrea Scarpellini first.*/
+        this.map.addBuilding(build, position.getKey(), position.getValue());
+        //AS:"Is it OK?"
+        /*ML: "Yes"*/
     }
 
     @Override
     public void demolishBuilding(final Building build) {
-        /*Must consult Andrea Scarpellini first.*/
+        this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
+        //AS: "Is it OK?"
+        /*ML: "Yes"*/
     }
 
     @Override
     public Welfare getBuildingWelfare(final Residential res) {
         /*Must consult Andrea Scarpellini and Enrico Collina first.*/
+        //AS: "OK, I understood what I have to do but where I have to put the values?"
+        /*ML: "it isn't decided yet"*/
         return null;
     }
 
@@ -123,5 +133,5 @@ public final class GameImpl implements Game {
      */
     public Timer getTime() {
         return this.time;
-    }
+    } 
 }

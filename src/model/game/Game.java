@@ -55,4 +55,9 @@ public interface Game {
      *          The city current Welfare.
      */
     Welfare getCityWelfare();
+    /**
+     * This method returns the only instance of game, because the Singleton pattern is adopted.
+     * @return Game
+     *          The Singleton instance of Game.
+     */
 }
