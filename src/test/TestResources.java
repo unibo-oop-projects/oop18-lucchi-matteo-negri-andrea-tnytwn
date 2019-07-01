@@ -3,12 +3,21 @@ package test;
 import model.resources.Resource;
 import model.resources.ResourceImpl;
 import model.resources.ResourceType;
+<<<<<<< HEAD
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+=======
+import model.welfare.Welfare;
+import model.welfare.WelfareImpl;
+import model.welfare.WelfareParameter;
+import model.welfare.WelfareStatus;
+
+>>>>>>> 20cafc33b860825ebb1d4c86afcd4e76484d7594
 import static org.junit.Assert.fail;
 
+import org.junit.Assert;
 import org.junit.Test;
 
 /**
@@ -35,6 +44,7 @@ public class TestResources {
             fail(e.getMessage());
         }
     }
+<<<<<<< HEAD
 
     /**
      * Test the non-creation of a new Energy Resource.
@@ -119,5 +129,41 @@ public class TestResources {
        res.add(10);
        assertEquals(res.getValue(), 10);
        res.decrease(100);
+=======
+    /**
+     * Test the livable condition.
+     */
+    @SuppressWarnings("unused")
+    @Test public void testLivableWelfareConditionOK() {
+        try {
+                Welfare res = new WelfareImpl();
+                Assert.assertFalse(res.livable());
+                res.setParameter(WelfareParameter.WATER_COVERAGE, true);
+                res.setParameter(WelfareParameter.POLLUTION, false);
+                res.setParameter(WelfareParameter.ELECTRIC_COVERAGE, true);
+                Assert.assertTrue(res.livable());
+                res.setParameter(WelfareParameter.WATER_COVERAGE, false);
+                Assert.assertFalse(res.livable());
+        } catch (Exception e) {
+            fail(e.getMessage());
+        }
+    }
+    /**
+     * Test the status of welfare.
+     */
+    @SuppressWarnings("unused")
+    @Test public void testStatusWelfareConditionOK() {
+        try {
+                Welfare res = new WelfareImpl();
+                Assert.assertFalse(res.livable());
+                res.setParameter(WelfareParameter.WATER_COVERAGE, true);
+                res.setParameter(WelfareParameter.POLLUTION, false);
+                res.setParameter(WelfareParameter.ELECTRIC_COVERAGE, true);
+                Assert.assertTrue(res.livable());
+                Assert.assertEquals(WelfareStatus.SUFFICIENT, res.getStatus());
+        } catch (Exception e) {
+            fail(e.getMessage());
+        }
+>>>>>>> 20cafc33b860825ebb1d4c86afcd4e76484d7594
     }
 }

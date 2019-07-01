@@ -73,4 +73,16 @@ public class WelfareImpl implements Welfare {
         }
         return WelfareStatus.EXCELLENT;
     }
+    /**
+     * Set a parameter of welfare to a status.
+     * @param parameter 
+     * Parameter to change status.
+     * @param status
+     * Status to set.
+     * */
+    public void setParameter(final WelfareParameter parameter, final boolean status) {
+        WelfareParameter param = welfareParams.get(welfareParams.indexOf(parameter));
+        param.setState(status);
+    }
+
 }

@@ -14,4 +14,12 @@ public interface Welfare {
      * @return the current status of Welfare
      */
     WelfareStatus getStatus();
+    /**
+     * Set a parameter of welfare to a status.
+     * @param parameter 
+     * Parameter to change status.
+     * @param status
+     * Status to set.
+     * */
+    void setParameter( WelfareParameter parameter, boolean status);
 }
