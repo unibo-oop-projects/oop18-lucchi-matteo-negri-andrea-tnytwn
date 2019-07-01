@@ -62,7 +62,7 @@ public enum WelfareParameter {
     /**
      * @return the state.
      */
-    public boolean isState() {
+    public boolean isStatus() {
         return state;
     }
 

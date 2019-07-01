@@ -1,20 +1,13 @@
 package model.welfare;
 
+import java.util.ArrayList;
+
 /**
  *Welfare is an object contained in buildings.
  *It's a concept that explain the grade of liveability of a building.
  */
 public class WelfareImpl implements Welfare {
-    private boolean waterCoverage;
-    private boolean electricCoverage;
-    private boolean isPolluted;
-    private boolean consumerism;
-    private boolean garbageCollection;
-    private boolean cleanAir;
-    private boolean zeroRisk;
-    private boolean safeStreet;
-    private boolean healtcare;
-    private boolean breadAndCircuses;
+    private ArrayList<WelfareParameter> welfareParams;
     /**
      *  max sufficent level.
     */
@@ -27,22 +20,26 @@ public class WelfareImpl implements Welfare {
      * Base constructor
      * */
     public WelfareImpl() {
-        waterCoverage = false;
-        electricCoverage = false;
-        isPolluted = false;
-        consumerism = false;
-        garbageCollection = false;
-        cleanAir = false;
-        zeroRisk = false;
-        safeStreet = false;
-        healtcare = false;
-        breadAndCircuses = false;
+        welfareParams = new ArrayList<WelfareParameter>();
+        welfareParams.add(WelfareParameter.WATER_COVERAGE);
+        welfareParams.add(WelfareParameter.ELECTRIC_COVERAGE);
+        welfareParams.add(WelfareParameter.POLLUTION);
+        welfareParams.add(WelfareParameter.CONSUMERISM);
+        welfareParams.add(WelfareParameter.GARBAGE_COLLECTION);
+        welfareParams.add(WelfareParameter.CLEAN_AIR);
+        welfareParams.add(WelfareParameter.ZERO_RISK);
+        welfareParams.add(WelfareParameter.SAFE_STREETS);
+        welfareParams.add(WelfareParameter.HEALTHCARE);
+        welfareParams.add(WelfareParameter.BREAD_AND_CIRCUSES);
     }
     /**
      * @return if the building is livable
      * */
     public boolean livable() {
-        return waterCoverage && electricCoverage && !isPolluted;
+        WelfareParameter waterCoverage = welfareParams.get(welfareParams.indexOf(WelfareParameter.WATER_COVERAGE));
+        WelfareParameter electricCoverage = welfareParams.get(welfareParams.indexOf(WelfareParameter.ELECTRIC_COVERAGE));
+        WelfareParameter isPolluted = welfareParams.get(welfareParams.indexOf(WelfareParameter.POLLUTION));
+        return waterCoverage.isStatus() && electricCoverage.isStatus() && !isPolluted.isStatus();
     }
 
     /**
@@ -51,13 +48,20 @@ public class WelfareImpl implements Welfare {
      * */
     public WelfareStatus getStatus() {
         int status = 0;
-        status = consumerism ? status + 1 : status;
-        status = garbageCollection ? status + 1 : status;
-        status = cleanAir ? status + 1 : status;
-        status = zeroRisk ? status + 1 : status;
-        status = safeStreet ? status + 1 : status;
-        status = healtcare ? status + 1 : status;
-        status = breadAndCircuses ? status + 1 : status;
+        WelfareParameter consumerism = welfareParams.get(welfareParams.indexOf(WelfareParameter.CONSUMERISM));
+        WelfareParameter garbageCollection = welfareParams.get(welfareParams.indexOf(WelfareParameter.GARBAGE_COLLECTION));
+        WelfareParameter cleanAir = welfareParams.get(welfareParams.indexOf(WelfareParameter.CLEAN_AIR));
+        WelfareParameter zeroRisk = welfareParams.get(welfareParams.indexOf(WelfareParameter.ZERO_RISK));
+        WelfareParameter safeStreet = welfareParams.get(welfareParams.indexOf(WelfareParameter.SAFE_STREETS));
+        WelfareParameter healtcare = welfareParams.get(welfareParams.indexOf(WelfareParameter.HEALTHCARE));
+        WelfareParameter breadAndCircuses = welfareParams.get(welfareParams.indexOf(WelfareParameter.BREAD_AND_CIRCUSES));
+        status = consumerism.isStatus() ? status + 1 : status;
+        status = garbageCollection.isStatus() ? status + 1 : status;
+        status = cleanAir.isStatus() ? status + 1 : status;
+        status = zeroRisk.isStatus() ? status + 1 : status;
+        status = safeStreet.isStatus() ? status + 1 : status;
+        status = healtcare.isStatus() ? status + 1 : status;
+        status = breadAndCircuses.isStatus() ? status + 1 : status;
         if (!livable()) {
             return WelfareStatus.INSUFFICIENT;
         }
