@@ -21,5 +21,5 @@ public interface Welfare {
      * @param status
      * Status to set.
      * */
-    void setParameter( WelfareParameter parameter, boolean status);
+    void setParameter(WelfareParameter parameter, boolean status);
 }
