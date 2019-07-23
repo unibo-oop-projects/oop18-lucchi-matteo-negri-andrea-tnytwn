@@ -1,140 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="menu_resources_border" prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="/oop18-baldoni-andrea-collina-enrico-lucchi-matteo-negri-andrea/src/controller/resources/ResourcesController.java">
-  <children>
-    <AnchorPane fx:id="menu_resources" maxHeight="-1.0" maxWidth="-1.0" prefHeight="427.0" prefWidth="438.0">
-      <children>
-            <Pane id="menu_resources_title" fx:id="menu_resources_title" layoutX="10.0" layoutY="14.0" prefHeight="78.0" prefWidth="620.0" AnchorPane.bottomAnchor="335.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="14.0" />
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_title_money" layoutX="19.0" layoutY="138.0" text="Money" AnchorPane.bottomAnchor="262.0" AnchorPane.leftAnchor="19.0" AnchorPane.rightAnchor="561.0" AnchorPane.topAnchor="138.0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_energy" fx:id="menu_resources_label_title_energy" layoutX="19.0" layoutY="178.0" text="Energy" AnchorPane.bottomAnchor="222.0" AnchorPane.leftAnchor="19.0" AnchorPane.rightAnchor="561.0" AnchorPane.topAnchor="178.0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_water" fx:id="menu_resources_label_title_water" layoutX="19.0" layoutY="218.0" text="Water" AnchorPane.bottomAnchor="182.0" AnchorPane.leftAnchor="19.0" AnchorPane.rightAnchor="561.0" AnchorPane.topAnchor="218.0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_people" fx:id="menu_resources_label_title_people" layoutX="20.0" layoutY="319.0" text="People" AnchorPane.bottomAnchor="81.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="560.0" AnchorPane.topAnchor="319.0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_welfare" fx:id="menu_resources_label_title_welfare" layoutX="19.0" layoutY="363.0" text="Welfare" AnchorPane.bottomAnchor="37.0" AnchorPane.leftAnchor="19.0" AnchorPane.rightAnchor="559.0" AnchorPane.topAnchor="363.0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_current" fx:id="menu_resources_label_current" layoutX="125.0" layoutY="98.0" prefHeight="27.0" prefWidth="47.0" text="current" AnchorPane.bottomAnchor="302.0" AnchorPane.leftAnchor="125.0" AnchorPane.rightAnchor="468.0" AnchorPane.topAnchor="98.0">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_current" fx:id="menu_resources_label_dailyIncome" layoutX="216.0" layoutY="99.0" prefHeight="27.0" prefWidth="82.0" text="daily income" AnchorPane.bottomAnchor="301.0" AnchorPane.leftAnchor="216.0" AnchorPane.rightAnchor="342.0" AnchorPane.topAnchor="99.0">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_current" fx:id="menu_resources_label_dailyCost" layoutX="319.0" layoutY="103.0" prefHeight="20.0" prefWidth="60.0" text="daily cost" AnchorPane.bottomAnchor="304.0" AnchorPane.leftAnchor="319.0" AnchorPane.rightAnchor="261.0" AnchorPane.topAnchor="103.0">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_current" fx:id="menu_resources_label_dailyTotal" layoutX="394.0" layoutY="103.0" prefHeight="20.0" prefWidth="62.0" text="daily total" AnchorPane.bottomAnchor="304.0" AnchorPane.leftAnchor="394.0" AnchorPane.rightAnchor="184.0" AnchorPane.topAnchor="103.0">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Pane id="menu_resources_title" fx:id="menu_resources_midpage" layoutX="10.0" layoutY="259.0" prefHeight="52.0" prefWidth="620.0" />
-            <Separator layoutX="91.0" layoutY="113.0" orientation="VERTICAL" prefHeight="139.0" prefWidth="6.0" />
-            <Separator layoutX="204.0" layoutY="110.0" orientation="VERTICAL" prefHeight="139.0" prefWidth="6.0" />
-            <Separator layoutX="298.0" layoutY="109.0" orientation="VERTICAL" prefHeight="139.0" prefWidth="6.0" />
-            <Separator layoutX="388.0" layoutY="109.0" orientation="VERTICAL" prefHeight="139.0" prefWidth="6.0" />
-            <Separator layoutX="463.0" layoutY="110.0" orientation="VERTICAL" prefHeight="139.0" prefWidth="6.0" />
-            <Separator layoutX="202.0" layoutY="324.0" orientation="VERTICAL" prefHeight="78.0" prefWidth="6.0" />
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_money" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="100.0" layoutY="138.0" prefHeight="27.0" prefWidth="97.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_energy" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="100.0" layoutY="178.0" prefHeight="27.0" prefWidth="97.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_water" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="100.0" layoutY="218.0" prefHeight="27.0" prefWidth="97.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_moneyIncome" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="215.0" layoutY="138.0" prefHeight="27.0" prefWidth="76.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_energyIncome" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="215.0" layoutY="178.0" prefHeight="27.0" prefWidth="76.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_waterIncome" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="215.0" layoutY="218.0" prefHeight="27.0" prefWidth="76.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_moneyCost" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="305.0" layoutY="138.0" prefHeight="27.0" prefWidth="76.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_energyCost" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="305.0" layoutY="178.0" prefHeight="27.0" prefWidth="76.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_waterCost" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="305.0" layoutY="218.0" prefHeight="27.0" prefWidth="76.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_moneyTotal" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="396.0" layoutY="138.0" prefHeight="27.0" prefWidth="60.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_energyTotal" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="396.0" layoutY="178.0" prefHeight="27.0" prefWidth="60.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_waterTotal" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="396.0" layoutY="218.0" prefHeight="27.0" prefWidth="60.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_people" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="101.0" layoutY="319.0" prefHeight="27.0" prefWidth="97.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-            <Label id="menu_resources_label_money" fx:id="menu_resources_label_welfare" alignment="CENTER_RIGHT" contentDisplay="TOP" layoutX="101.0" layoutY="363.0" prefHeight="27.0" prefWidth="97.0" text="0">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Label>
-      </children>
-    </AnchorPane>
-  </children>
-</BorderPane>
+
+<AnchorPane fx:id="resources_menu_anchorPane" prefHeight="380.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/11.0.1">
+   <children>
+      <SplitPane fx:id="resources_menu_splitPane" dividerPositions="0.3" orientation="VERTICAL" prefHeight="500.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <items>
+          <AnchorPane fx:id="resources_menu_titlePane" minHeight="0.0" minWidth="0.0" prefHeight="72.0" prefWidth="598.0">
+               <children>
+                  <ImageView fx:id="resources_menu_titleImage" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </AnchorPane>
+          <AnchorPane fx:id="resources_menu_bodyPane" minHeight="0.0" minWidth="0.0" prefHeight="245.0" prefWidth="598.0">
+               <children>
+                  <TableView fx:id="resources_menu_bigTable" prefHeight="139.0" prefWidth="598.0" AnchorPane.bottomAnchor="122.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                    <columns>
+                      <TableColumn fx:id="resources_menu_bigTable_iconsColumn" prefWidth="42.0" />
+                      <TableColumn fx:id="resources_menu_bigtable_typeColumn" prefWidth="94.0" text="type" />
+                        <TableColumn fx:id="resources_menu_currentColumn" prefWidth="195.0" text="current" />
+                        <TableColumn fx:id="resources_menu_bigTable_dailyIncomeColumn" minWidth="0.0" prefWidth="91.0" text="daily income" />
+                        <TableColumn fx:id="resources_menu_bigTable_dailyCostColumn" prefWidth="84.0" text="daily cost" />
+                        <TableColumn fx:id="resources_menu_bigTable_dailyTotalColumn" prefWidth="91.0" text="daily total" />
+                    </columns>
+                  </TableView>
+                  <TableView fx:id="resources_menu_smallTable" layoutX="4.0" layoutY="138.0" prefHeight="123.0" prefWidth="339.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="259.0" AnchorPane.topAnchor="138.0">
+                    <columns>
+                      <TableColumn fx:id="resources_menu_smallTable_iconColumn" prefWidth="42.0" />
+                      <TableColumn fx:id="resources_menu_smallTable_typeColumn" prefWidth="95.0" text="type" />
+                        <TableColumn fx:id="resources_menu_smallTable_currentColumn" prefWidth="201.0" text="current" />
+                    </columns>
+                  </TableView>
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+   </children>
+</AnchorPane>
