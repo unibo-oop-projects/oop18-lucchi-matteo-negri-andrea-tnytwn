@@ -1,11 +1,10 @@
 package view.scenecreator;
 
-import java.awt.Toolkit;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import utility.SystemPropertiesHelper;
 
 /**
  * 
@@ -15,16 +14,15 @@ public class MainMenu {
 
     /**
      * @param stage
-     *          the stage of the menu
+     *          the stage of the main menu
      */
     public MainMenu(final Stage stage) {
         try {
-            final int width = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth();
-            final int height = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight();
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/Menu.fxml"));
-            final Scene scene = new Scene(root, (double) (width / 3) * 2, (double) (height / 4) * 3);
-            scene.getStylesheets().add(getClass().getResource("/view/style/application.css").toExternalForm());
+            final Scene scene = new Scene(root, (double) (SystemPropertiesHelper.WIDTH_RESOLUTION / 3) * 2, (double) (SystemPropertiesHelper.HEIGHT_RESOLUTION / 4) * 3);
+            scene.getStylesheets().add(getClass().getResource("/view/style/style.css").toExternalForm());
             stage.setScene(scene);
+            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
                 e.printStackTrace();

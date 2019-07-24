@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.text.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import java.lang.*?>
@@ -8,18 +9,27 @@
 
 <BorderPane id="mainmenu" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <top>
-      <ImageView fx:id="logo" fitHeight="360.0" fitWidth="365.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+      <ImageView fx:id="logo" fitHeight="302.0" fitWidth="440.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
          <image>
             <Image url="@../logo/TinyTownLogoHD.gif" />
          </image>
       </ImageView>
    </top>
    <center>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="65.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" text="Gioca" />
-            <Button mnemonicParsing="false" text="Opzioni" />
-            <Button mnemonicParsing="false" text="Esci" />
+            <Button fx:id="play" mnemonicParsing="false" text="Gioca">
+               <font>
+                  <Font name="Playbill" size="50.0" />
+               </font></Button>
+            <Button fx:id="option" mnemonicParsing="false" text="Opzioni">
+               <font>
+                  <Font name="Playbill" size="50.0" />
+               </font></Button>
+            <Button fx:id="exit" mnemonicParsing="false" text="Esci">
+               <font>
+                  <Font name="Playbill" size="50.0" />
+               </font></Button>
          </children>
       </VBox>
    </center>

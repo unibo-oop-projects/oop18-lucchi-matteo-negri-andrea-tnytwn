@@ -5,7 +5,7 @@ import javafx.stage.Stage;
 import view.scenecreator.MainMenu;
 
 /**
- *
+ * The main class that start the application.
  */
 public final class TinyTown extends Application {
 
