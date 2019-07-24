@@ -1,0 +1,38 @@
+package controller.scenes;
+
+/**
+ * Sample Skeleton for 'Menu.fxml' Controller Class
+ */
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
+
+/**
+ * Controller of the view MainMenu.
+ */
+public class MainMenuController {
+
+    @FXML // fx:id="play"
+    private Button play; // Value injected by FXMLLoader
+
+    @FXML // fx:id="exit"
+    private Button exit; // Value injected by FXMLLoader
+
+    @FXML // fx:id="logo"
+    private ImageView logo; // Value injected by FXMLLoader
+
+    @FXML // fx:id="option"
+    private Button option; // Value injected by FXMLLoader
+
+    /**
+     * 
+     * @param event
+     *          the click of the mouse
+     */
+    @FXML
+    private void closeApplication(final ActionEvent event) {
+        Runtime.getRuntime().exit(0);
+    }
+}
