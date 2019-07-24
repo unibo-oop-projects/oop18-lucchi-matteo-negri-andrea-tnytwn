@@ -3,6 +3,7 @@ package tinytown;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import view.scenecreator.MainMenu;
+import view.scenecreator.ResourcesMenuLauncherAttempt;
 
 /**
  * The main class that start the application.
@@ -20,6 +21,7 @@ public final class TinyTown extends Application {
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
-        new MainMenu(primaryStage);
+        //new MainMenu(primaryStage);
+        new ResourcesMenuLauncherAttempt(primaryStage);
     }
 }
