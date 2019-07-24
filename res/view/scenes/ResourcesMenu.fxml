@@ -3,24 +3,19 @@
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import java.lang.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.layout.HBox?>
 
 <AnchorPane fx:id="resources_menu_anchorPane" prefHeight="380.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <SplitPane fx:id="resources_menu_splitPane" dividerPositions="0.3" orientation="VERTICAL" prefHeight="500.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <SplitPane fx:id="resources_menu_splitPane" dividerPositions="0.20105820105820105" orientation="VERTICAL" prefHeight="500.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <items>
-          <AnchorPane fx:id="resources_menu_titlePane" minHeight="0.0" minWidth="0.0" prefHeight="72.0" prefWidth="598.0">
+          <AnchorPane fx:id="resources_menu_titlePane" minHeight="0.0" minWidth="0.0" prefHeight="82.0" prefWidth="598.0">
                <children>
-                  <ImageView fx:id="resources_menu_titleImage" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="resources_menu_titleImage" fitHeight="104.0" fitWidth="598.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="38.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                   	<image>
-            			<Image url="@../logo/TinyTownLogoHD.gif" />
+            			<Image url="@../logo/TinyTownLogoHD_ForResourcesMenu.gif" />
          			</image>
       			  </ImageView>
                </children>
