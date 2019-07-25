@@ -2,7 +2,7 @@ package model.gamemap;
 
 import javafx.util.Pair;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 import model.buildings.Building;
 
@@ -20,7 +20,7 @@ public class GameMapImpl implements GameMap {
      * Constructor for create GameMap.
      */
     public GameMapImpl() {
-        this.planGame = new HashMap<Pair<Integer, Integer>, Building>();
+        this.planGame = new LinkedHashMap<Pair<Integer, Integer>, Building>();
     }
 
     /**
@@ -94,7 +94,7 @@ public class GameMapImpl implements GameMap {
                 }
             }
         } else {
-            System.out.println("ERRORE!! L'edificio si sovrappone ad un altro edificio");
+            throw new IllegalArgumentException("ERROR!! The building overlaps another building.");
         }
     }
 
