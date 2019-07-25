@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+
+<AnchorPane minHeight="600.0" minWidth="900.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scenes.GamePlanController">
+   <children>
+      <Pane fx:id="paneImage" prefHeight="540.0" prefWidth="900.0">
+         <children>
+            <ImageView fx:id="imageMap" fitHeight="540.0" fitWidth="900.0" pickOnBounds="true" preserveRatio="true" />
+         </children>
+      </Pane>
+      <HBox fx:id="hBoxButton" layoutY="540.0" prefHeight="60.0" prefWidth="900.0">
+         <children>
+            <Button fx:id="buildEdifice" mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" text="Build edifice" />
+            <Button fx:id="destroy" mnemonicParsing="false" prefHeight="60.0" prefWidth="120.0" text="Destroy" />
+            <Button fx:id="zoomMore" mnemonicParsing="false" prefHeight="60.0" prefWidth="120.0" text="Zoom +" />
+            <Button fx:id="zoomLess" mnemonicParsing="false" prefHeight="60.0" prefWidth="120.0" text="Zoom -" />
+            <Button fx:id="resources" mnemonicParsing="false" prefHeight="60.0" prefWidth="140.0" text="Resources" />
+            <Button fx:id="welfare" mnemonicParsing="false" prefHeight="60.0" prefWidth="140.0" text="Welfare" />
+            <Button fx:id="exit" mnemonicParsing="false" onAction="#closeApplication" prefHeight="60.0" prefWidth="110.0" text="Exit" />
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>
