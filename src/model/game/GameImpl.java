@@ -54,6 +54,30 @@ public final class GameImpl implements Game {
      * The time passed since the beginning of the game.
      */
     private final Timer time;
+    /**
+     * The daily money income.
+     */
+    private int moneyIncome;
+    /**
+     * The daily money cost.
+     */
+    private int moneyCost;
+    /**
+     * The daily water income.
+     */
+    private int waterIncome;
+    /**
+     * The daily water cost.
+     */
+    private int waterCost;
+    /**
+     * The daily energy income.
+     */
+    private int energyIncome;
+    /**
+     * The daily energy cost.
+     */
+    private int energyCost;
 
     /*private final Objective achievements;*/
 
@@ -70,6 +94,12 @@ public final class GameImpl implements Game {
         this.map = new GameMapImpl();
         this.cityWelfare = new WelfareImpl();
         this.time = new Timer();
+        this.moneyIncome = 0;
+        this.moneyCost = 0;
+        this.waterIncome = 0;
+        this.waterCost = 0;
+        this.energyIncome = 0;
+        this.energyCost = 0;
     }
     /**
      * At first use creates Game Singleton.
@@ -104,15 +134,13 @@ public final class GameImpl implements Game {
     public void createBuilding(final Building build, final Pair<Integer, Integer> position) {
         /*ML: Must consult Andrea Scarpellini first.*/
         this.map.addBuilding(build, position.getKey(), position.getValue());
-        //AS:"Is it OK?"
-        /*ML: "Yes"*/
+        //ML: "Must add changes to the daily incomes and costs"
     }
 
     @Override
     public void demolishBuilding(final Building build) {
         this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
-        //AS: "Is it OK?"
-        /*ML: "Yes"*/
+        //ML: "Must add changes to the daily incomes and costs"
     }
 
     @Override
@@ -133,5 +161,48 @@ public final class GameImpl implements Game {
      */
     public Timer getTime() {
         return this.time;
+    }
+    /**
+     * @return the money income
+     */
+    public int getMoneyIncome() {
+        return this.moneyIncome;
+    }
+    /**
+     * @return the money cost
+     */
+    public int getMoneyCost() {
+        return this.moneyCost;
+    }
+    /**
+     * @return the water income
+     */
+    public int getWaterIncome() {
+        return this.waterIncome;
+    }
+    /**
+     * @return the water cost
+     */
+    public int getWaterCost() {
+        return this.waterCost;
+    }
+    /**
+     * @return the energy income
+     */
+    public int getEnergyIncome() {
+        return this.energyIncome;
+    }
+    /**
+     * @return the energy cost
+     */
+    public int getEnergyCost() {
+        return this.energyCost;
+    }
+    /**
+     * @return the only game instance.
+     */
+    @Override
+    public Game getGame() {
+        return getGameImpl();
     } 
 }

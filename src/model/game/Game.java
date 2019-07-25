@@ -60,4 +60,29 @@ public interface Game {
      * @return Game
      *          The Singleton instance of Game.
      */
+    Game getGame();
+    /**
+     * @return the daily money income of the city.
+     */
+    int getMoneyIncome();
+    /**
+     * @return the daily money cost of the city.
+     */
+    int getMoneyCost();
+    /**
+     * @return the daily water income of the city
+     */
+    int getWaterIncome();
+    /**
+     * @return the daily water cost of the city
+     */
+    int getWaterCost();
+    /**
+     * @return the daily energy income of the city
+     */
+    int getEnergyIncome();
+    /**
+     * @return the daily energy cost of the city
+     */
+    int getEnergyCost();
 }
