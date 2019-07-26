@@ -1,5 +1,8 @@
 package controller.scenes;
 
+import java.net.URL;
+import java.util.ResourceBundle;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -15,7 +18,7 @@ import model.game.*;
 /**
  *
  */
-public class ResourcesMenuController {
+public class ResourcesMenuController implements Initializable {
 
     @FXML
     private TableView<DisposableResource> resourcesMenuBigTable;
@@ -40,30 +43,36 @@ public class ResourcesMenuController {
     @FXML
     private TableColumn<DisposableResource, Integer> resourcesMenuSmallTableCurrentColumn;
 
-    /*public ObservableList<DisposableResource> currentResources = FXCollections.observableArrayList(
-                //---
-            );*/
+    private ObservableList<DisposableResource> currentResources;
 
 /**
  * A class used for displaying all the informations about a resource.
  */
     public class DisposableResource {
         private final Resource res;
-        private final Integer inc;
-        private final Integer cos;
-        private final Integer tot;
+        private Integer inc;
+        private Integer cos;
+        private Integer tot;
 
         /**
-         * Default Constructor.
+         * The default constructor.
          * @param resource
-         *      The Resource.
-         * @param income
-         *      The daily Income.
-         * @param cost
-         *      The daily Cost.
+         *      The Resource to be presented.
          */
-        public DisposableResource(final Resource resource, final int income, final int cost) {
+        public DisposableResource(final Resource resource/*, final int income, final int cost*/) {
             this.res = resource;
+            /*this.inc = income;
+            this.cos = cost;
+            this.tot = income - cost;*/
+        }
+
+         /** Used for adding the daily statistics.
+         * @param income
+         *      The daily income.
+         * @param cost
+         *      The daily cost.
+
+        public void addDailyStats(final int income, final int cost) {
             this.inc = income;
             this.cos = cost;
             this.tot = income - cost;
@@ -80,21 +89,21 @@ public class ResourcesMenuController {
          * @return the daily income
          */
         public Integer getInc() {
-            return inc;
+            return this.inc;
         }
 
         /**
          * @return the daily cost
          */
         public Integer getCos() {
-            return cos;
+            return this.cos;
         }
 
         /**
          * @return the daily total
          */
         public Integer getTot() {
-            return tot;
+            return this.tot;
         }
     }
 
@@ -107,13 +116,8 @@ public class ResourcesMenuController {
         Runtime.getRuntime().exit(0);
     }
 
-    /**
-     * Initializes the table.
-     */
-    public void initialize() {
-        //resourcesMenuBigTableTypeColumn.setCellValueFactory(new PropertyValueFactory<Resource, String>("type"));
-        //resourcesMenuBigTableCurrentColumn.setCellValueFactory(new PropertyValueFactory<Resource, String>("current"));
-        //resources_menu_bigTable.getItems().setAll(Game.class.); Devo accedere all'istanza di game
-        resourcesMenuBigTable.setTooltip(new Tooltip("WWW"));
+    @Override
+    public final void initialize(final URL location, final ResourceBundle resources) {
+
     }
 }
