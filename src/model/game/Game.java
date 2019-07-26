@@ -56,33 +56,21 @@ public interface Game {
      */
     Welfare getCityWelfare();
     /**
-     * This method returns the only instance of game, because the Singleton pattern is adopted.
-     * @return Game
-     *          The Singleton instance of Game.
+     * This method returns the daily incomes of all type of resources.
+     * @return List<Integer>
+     *          the daily incomes.
      */
-    Game getGame();
+    List<Integer> getDailyIncomes();
     /**
-     * @return the daily money income of the city.
+     * This method returns the daily costs of all type of resources.
+     * @return List<Integer>
+     *          the daily costs.
      */
-    int getMoneyIncome();
+    List<Integer> getDailyCosts();
     /**
-     * @return the daily money cost of the city.
+     * This method returns the current population of the city.
+     * @return Resource
+     *          the current population.
      */
-    int getMoneyCost();
-    /**
-     * @return the daily water income of the city
-     */
-    int getWaterIncome();
-    /**
-     * @return the daily water cost of the city
-     */
-    int getWaterCost();
-    /**
-     * @return the daily energy income of the city
-     */
-    int getEnergyIncome();
-    /**
-     * @return the daily energy cost of the city
-     */
-    int getEnergyCost();
+    Resource getCityPopulation();
 }

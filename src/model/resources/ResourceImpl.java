@@ -1,5 +1,8 @@
 package model.resources;
 
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+
 /**
  *This Class implements the common methods for all kind of resources.
  */
@@ -11,7 +14,7 @@ public class ResourceImpl implements Resource {
      /**
      * The current quantity of the resource.
      */
-     private int value;
+     private SimpleIntegerProperty value;
 
      /**
       * Full Constructor with controls on name and description.
@@ -25,7 +28,7 @@ public class ResourceImpl implements Resource {
              throw new IllegalArgumentException("name, description or startValue aren't acceptable values");
          } else {
              this.type = type;
-             this.value = startValue;
+             this.value = new SimpleIntegerProperty(startValue);
          }
      }
 
@@ -56,28 +59,28 @@ public class ResourceImpl implements Resource {
      * @return the name
      */
      public String getName() {
-         return this.type.getName();
+         return new SimpleStringProperty(this.type.getName()).get();
      }
 
      /**
      * @return the description
      */
      public String getDescription() {
-         return this.type.getDescription();
+         return new SimpleStringProperty(this.type.getDescription()).get();
      }
 
      /**
      * @return the value
      */
      public int getValue() {
-         return this.value;
+         return this.value.get();
      }
 
      /**
      * @param set the value
      */
      private void setValue(final int value) {
-         this.value = value;
+         this.value = new SimpleIntegerProperty(value);
      }
 
      /**
@@ -99,6 +102,6 @@ public class ResourceImpl implements Resource {
      *          If there aren't enough resources.
      */
     public boolean canBeDecreased(final int quantity) {
-        return !(this.type.isBottom() && this.value < quantity);
+        return !(this.type.isBottom() && this.value.get() < quantity);
     }
 }

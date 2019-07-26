@@ -6,6 +6,8 @@ package model.game;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
+
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.util.Pair;
 import model.buildings.Building;
 import model.buildings.Residential;
@@ -57,27 +59,27 @@ public final class GameImpl implements Game {
     /**
      * The daily money income.
      */
-    private int moneyIncome;
+    private SimpleIntegerProperty moneyIncome;
     /**
      * The daily money cost.
      */
-    private int moneyCost;
+    private SimpleIntegerProperty moneyCost;
     /**
      * The daily water income.
      */
-    private int waterIncome;
+    private SimpleIntegerProperty waterIncome;
     /**
      * The daily water cost.
      */
-    private int waterCost;
+    private SimpleIntegerProperty waterCost;
     /**
      * The daily energy income.
      */
-    private int energyIncome;
+    private SimpleIntegerProperty energyIncome;
     /**
      * The daily energy cost.
      */
-    private int energyCost;
+    private SimpleIntegerProperty energyCost;
 
     /*private final Objective achievements;*/
 
@@ -94,12 +96,12 @@ public final class GameImpl implements Game {
         this.map = new GameMapImpl();
         this.cityWelfare = new WelfareImpl();
         this.time = new Timer();
-        this.moneyIncome = 0;
-        this.moneyCost = 0;
-        this.waterIncome = 0;
-        this.waterCost = 0;
-        this.energyIncome = 0;
-        this.energyCost = 0;
+        this.moneyIncome = new SimpleIntegerProperty(0);
+        this.moneyCost = new SimpleIntegerProperty(0);
+        this.waterIncome = new SimpleIntegerProperty(0);
+        this.waterCost = new SimpleIntegerProperty(0);
+        this.energyIncome = new SimpleIntegerProperty(0);
+        this.energyCost = new SimpleIntegerProperty(0);
     }
     /**
      * At first use creates Game Singleton.
@@ -126,7 +128,6 @@ public final class GameImpl implements Game {
         res.add(this.money);
         res.add(this.water);
         res.add(this.energy);
-        res.add(this.population);
         return res;
     }
 
@@ -162,47 +163,24 @@ public final class GameImpl implements Game {
     public Timer getTime() {
         return this.time;
     }
-    /**
-     * @return the money income
-     */
-    public int getMoneyIncome() {
-        return this.moneyIncome;
-    }
-    /**
-     * @return the money cost
-     */
-    public int getMoneyCost() {
-        return this.moneyCost;
-    }
-    /**
-     * @return the water income
-     */
-    public int getWaterIncome() {
-        return this.waterIncome;
-    }
-    /**
-     * @return the water cost
-     */
-    public int getWaterCost() {
-        return this.waterCost;
-    }
-    /**
-     * @return the energy income
-     */
-    public int getEnergyIncome() {
-        return this.energyIncome;
-    }
-    /**
-     * @return the energy cost
-     */
-    public int getEnergyCost() {
-        return this.energyCost;
-    }
-    /**
-     * @return the only game instance.
-     */
     @Override
-    public Game getGame() {
-        return getGameImpl();
-    } 
+    public List<Integer> getDailyIncomes() {
+        final List<Integer> inc = new ArrayList<>();
+        inc.add(this.moneyIncome.get());
+        inc.add(this.waterIncome.get());
+        inc.add(this.energyIncome.get());
+        return inc;
+    }
+    @Override
+    public List<Integer> getDailyCosts() {
+        final List<Integer> cos = new ArrayList<>();
+        cos.add(this.moneyCost.get());
+        cos.add(this.waterCost.get());
+        cos.add(this.energyCost.get());
+        return cos;
+    }
+    @Override
+    public Resource getCityPopulation() {
+        return this.population;
+    }
 }
