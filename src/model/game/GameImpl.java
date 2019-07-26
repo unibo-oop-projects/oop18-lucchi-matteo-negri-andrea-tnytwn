@@ -6,6 +6,8 @@ package model.game;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
+
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.util.Pair;
 import model.buildings.Building;
 import model.buildings.Residential;
@@ -54,6 +56,30 @@ public final class GameImpl implements Game {
      * The time passed since the beginning of the game.
      */
     private final Timer time;
+    /**
+     * The daily money income.
+     */
+    private SimpleIntegerProperty moneyIncome;
+    /**
+     * The daily money cost.
+     */
+    private SimpleIntegerProperty moneyCost;
+    /**
+     * The daily water income.
+     */
+    private SimpleIntegerProperty waterIncome;
+    /**
+     * The daily water cost.
+     */
+    private SimpleIntegerProperty waterCost;
+    /**
+     * The daily energy income.
+     */
+    private SimpleIntegerProperty energyIncome;
+    /**
+     * The daily energy cost.
+     */
+    private SimpleIntegerProperty energyCost;
 
     /*private final Objective achievements;*/
 
@@ -70,6 +96,12 @@ public final class GameImpl implements Game {
         this.map = new GameMapImpl();
         this.cityWelfare = new WelfareImpl();
         this.time = new Timer();
+        this.moneyIncome = new SimpleIntegerProperty(0);
+        this.moneyCost = new SimpleIntegerProperty(0);
+        this.waterIncome = new SimpleIntegerProperty(0);
+        this.waterCost = new SimpleIntegerProperty(0);
+        this.energyIncome = new SimpleIntegerProperty(0);
+        this.energyCost = new SimpleIntegerProperty(0);
     }
     /**
      * At first use creates Game Singleton.
@@ -96,7 +128,6 @@ public final class GameImpl implements Game {
         res.add(this.money);
         res.add(this.water);
         res.add(this.energy);
-        res.add(this.population);
         return res;
     }
 
@@ -104,15 +135,13 @@ public final class GameImpl implements Game {
     public void createBuilding(final Building build, final Pair<Integer, Integer> position) {
         /*ML: Must consult Andrea Scarpellini first.*/
         this.map.addBuilding(build, position.getKey(), position.getValue());
-        //AS:"Is it OK?"
-        /*ML: "Yes"*/
+        //ML: "Must add changes to the daily incomes and costs"
     }
 
     @Override
     public void demolishBuilding(final Building build) {
         this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
-        //AS: "Is it OK?"
-        /*ML: "Yes"*/
+        //ML: "Must add changes to the daily incomes and costs"
     }
 
     @Override
@@ -133,5 +162,25 @@ public final class GameImpl implements Game {
      */
     public Timer getTime() {
         return this.time;
-    } 
+    }
+    @Override
+    public List<Integer> getDailyIncomes() {
+        final List<Integer> inc = new ArrayList<>();
+        inc.add(this.moneyIncome.get());
+        inc.add(this.waterIncome.get());
+        inc.add(this.energyIncome.get());
+        return inc;
+    }
+    @Override
+    public List<Integer> getDailyCosts() {
+        final List<Integer> cos = new ArrayList<>();
+        cos.add(this.moneyCost.get());
+        cos.add(this.waterCost.get());
+        cos.add(this.energyCost.get());
+        return cos;
+    }
+    @Override
+    public Resource getCityPopulation() {
+        return this.population;
+    }
 }

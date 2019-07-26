@@ -7,44 +7,44 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane fx:id="resources_menu_anchorPane" prefHeight="380.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="resourcesMenuAnchorPane" prefHeight="380.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scenes.ResourcesMenuController">
    <children>
-      <SplitPane fx:id="resources_menu_splitPane" dividerPositions="0.20105820105820105" orientation="VERTICAL" prefHeight="500.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <SplitPane fx:id="resourcesMenuSplitPane" dividerPositions="0.20105820105820105" orientation="VERTICAL" prefHeight="500.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <items>
-          <AnchorPane fx:id="resources_menu_titlePane" minHeight="0.0" minWidth="0.0" prefHeight="82.0" prefWidth="598.0">
+          <AnchorPane fx:id="resourcesMenuTitlePane" minHeight="0.0" minWidth="0.0" prefHeight="82.0" prefWidth="598.0">
                <children>
-                  <ImageView fx:id="resources_menu_titleImage" fitHeight="104.0" fitWidth="598.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="38.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                  <ImageView fx:id="resourcesMenuTitleImage" fitHeight="104.0" fitWidth="598.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="38.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                   	<image>
             			<Image url="@../logo/TinyTownLogoHD_ForResourcesMenu.gif" />
          			</image>
       			  </ImageView>
                </children>
             </AnchorPane>
-          <AnchorPane fx:id="resources_menu_bodyPane" minHeight="0.0" minWidth="0.0" prefHeight="245.0" prefWidth="598.0">
+          <AnchorPane fx:id="resourcesMenuBodyPane" minHeight="0.0" minWidth="0.0" prefHeight="245.0" prefWidth="598.0">
                <children>
-                  <SplitPane fx:id="resources_menu_splitBodyPane" dividerPositions="0.5" orientation="VERTICAL" prefHeight="262.0" prefWidth="598.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                  <SplitPane fx:id="resourcesMenuSplitBodyPane" dividerPositions="0.5" orientation="VERTICAL" prefHeight="262.0" prefWidth="598.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                     <items>
-                      <AnchorPane fx:id="resources_menu_bodyPaneTop" minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                      <AnchorPane fx:id="resourcesMenuBodyPaneTop" minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                            <children>
-                              <TableView fx:id="resources_menu_bigTable" prefHeight="127.0" prefWidth="596.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                              <TableView fx:id="resourcesMenuBigTable" prefHeight="127.0" prefWidth="596.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                 <columns>
-                                  <TableColumn fx:id="resources_menu_bigTable_iconsColumn" prefWidth="42.0" />
-                                  <TableColumn fx:id="resources_menu_bigtable_typeColumn" prefWidth="94.0" text="type" />
-                                    <TableColumn fx:id="resources_menu_currentColumn" prefWidth="195.0" text="current" />
-                                    <TableColumn fx:id="resources_menu_bigTable_dailyIncomeColumn" minWidth="0.0" prefWidth="91.0" text="daily income" />
-                                    <TableColumn fx:id="resources_menu_bigTable_dailyCostColumn" prefWidth="84.0" text="daily cost" />
-                                    <TableColumn fx:id="resources_menu_bigTable_dailyTotalColumn" prefWidth="91.0" text="daily total" />
+                                  <TableColumn fx:id="resourcesMenuBigTableIconsColumn" prefWidth="42.0" />
+                                  <TableColumn fx:id="resourcesMenuBigtableTypeColumn" prefWidth="94.0" text="type" />
+                                    <TableColumn fx:id="resourcesMenuCurrentColumn" prefWidth="195.0" text="current" />
+                                    <TableColumn fx:id="resourcesMenuBigTableDailyIncomeColumn" minWidth="0.0" prefWidth="91.0" text="daily income" />
+                                    <TableColumn fx:id="resourcesMenuBigTableDailyCostColumn" prefWidth="84.0" text="daily cost" />
+                                    <TableColumn fx:id="resourcesMenuBigTableDailyTotalColumn" prefWidth="91.0" text="daily total" />
                                 </columns>
                               </TableView>
                            </children>
                         </AnchorPane>
-                      <AnchorPane fx:id="resources_menu_bodyPaneBottom" minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                      <AnchorPane fx:id="resourcesMenuBodyPaneBottom" minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                            <children>
-                              <TableView fx:id="resources_menu_smallTable" prefHeight="127.0" prefWidth="341.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="255.0" AnchorPane.topAnchor="0.0">
+                              <TableView fx:id="resourcesMenuSmallTable" prefHeight="127.0" prefWidth="341.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="255.0" AnchorPane.topAnchor="0.0">
                                 <columns>
-                                  <TableColumn fx:id="resources_menu_smallTable_iconColumn" prefWidth="42.0" />
-                                  <TableColumn fx:id="resources_menu_smallTable_typeColumn" prefWidth="95.0" text="type" />
-                                    <TableColumn fx:id="resources_menu_smallTable_currentColumn" prefWidth="201.0" text="current" />
+                                  <TableColumn fx:id="resourcesMenuSmallTableIconColumn" prefWidth="42.0" />
+                                  <TableColumn fx:id="resourcesMenuSmallTableTypeColumn" prefWidth="95.0" text="type" />
+                                    <TableColumn fx:id="resourcesMenuSmallTableCurrentColumn" prefWidth="201.0" text="current" />
                                 </columns>
                               </TableView>
                            </children>
