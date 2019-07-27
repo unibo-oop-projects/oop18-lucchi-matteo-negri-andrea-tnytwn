@@ -9,13 +9,13 @@ import javafx.stage.Stage;
  * 
  *
  */
-public class ResourcesMenuLauncherAttempt {
+public class ResourcesMenuLauncher {
 
     /**
      * @param stage
      *          the stage of the main menu
      */
-    public ResourcesMenuLauncherAttempt(final Stage stage) {
+    public ResourcesMenuLauncher(final Stage stage) {
         try {
             final AnchorPane root = (AnchorPane) FXMLLoader.load(getClass().getResource("/view/scenes/ResourcesMenu.fxml"));
             final Scene scene = new Scene(root, 600, 380);

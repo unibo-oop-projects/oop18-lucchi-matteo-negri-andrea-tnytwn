@@ -9,6 +9,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -28,9 +29,8 @@ public class ResourcesMenuController implements Initializable {
     @FXML private TableColumn<DisposableResource, Integer> resourcesMenuBigTableDailyIncomeColumn;
     @FXML private TableColumn<DisposableResource, Integer> resourcesMenuBigTableDailyCostColumn;
     @FXML private TableColumn<DisposableResource, Integer> resourcesMenuBigTableDailyTotalColumn;
-    @FXML private TableColumn<DisposableResource, String> resourcesMenuSmallTableIconsColumn;
-    @FXML private TableColumn<DisposableResource, String> resourcesMenuSmallTableTypeColumn;
-    @FXML private TableColumn<DisposableResource, Integer> resourcesMenuSmallTableCurrentColumn;
+    @FXML private Label resourcesMenuPopulation;
+    @FXML private Label resourcesMenuWelfare;
 
     private final ObservableList<DisposableResource> currentResources = FXCollections.observableArrayList();
 
@@ -103,14 +103,15 @@ public class ResourcesMenuController implements Initializable {
     @Override
     public final void initialize(final URL location, final ResourceBundle resources) {
         GameImpl.getGameImpl().getResources().forEach(x -> this.currentResources.add(new DisposableResource(x, GameImpl.getGameImpl().getDailyIncomes().get(GameImpl.getGameImpl().getResources().indexOf(x)), GameImpl.getGameImpl().getDailyCosts().get(GameImpl.getGameImpl().getResources().indexOf(x)))));
-
         //this.resourcesMenuBigTableIconColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, String>("icon"));
         this.resourcesMenuBigTableTypeColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, String>("name"));
         this.resourcesMenuBigTableCurrentColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("value"));
         this.resourcesMenuBigTableDailyIncomeColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("inc"));
         this.resourcesMenuBigTableDailyCostColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("cos"));
         this.resourcesMenuBigTableDailyTotalColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("tot"));
-
         this.resourcesMenuBigTable.setItems(this.currentResources);
+
+        this.resourcesMenuPopulation.setText(String.valueOf(GameImpl.getGameImpl().getCityPopulation().getValue()));
+        this.resourcesMenuWelfare.setText(GameImpl.getGameImpl().getCityWelfare().getStatus().name());
     }
 }
