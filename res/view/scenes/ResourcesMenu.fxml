@@ -28,9 +28,9 @@
                            <children>
                               <TableView fx:id="resourcesMenuBigTable" prefHeight="127.0" prefWidth="596.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                 <columns>
-                                  <TableColumn fx:id="resourcesMenuBigTableIconsColumn" prefWidth="42.0" />
-                                  <TableColumn fx:id="resourcesMenuBigtableTypeColumn" prefWidth="94.0" text="type" />
-                                    <TableColumn fx:id="resourcesMenuCurrentColumn" prefWidth="195.0" text="current" />
+                                    <TableColumn fx:id="resourcesMenuBigTableIconColumn" prefWidth="42.0" />
+                                    <TableColumn fx:id="resourcesMenuBigTableTypeColumn" prefWidth="94.0" text="type" />
+                                    <TableColumn fx:id="resourcesMenuBigTableCurrentColumn" prefWidth="195.0" text="current" />
                                     <TableColumn fx:id="resourcesMenuBigTableDailyIncomeColumn" minWidth="0.0" prefWidth="91.0" text="daily income" />
                                     <TableColumn fx:id="resourcesMenuBigTableDailyCostColumn" prefWidth="84.0" text="daily cost" />
                                     <TableColumn fx:id="resourcesMenuBigTableDailyTotalColumn" prefWidth="91.0" text="daily total" />
