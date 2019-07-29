@@ -22,7 +22,7 @@
                <font>
                   <Font name="Playbill" size="50.0" />
                </font></Button>
-            <Button fx:id="option" mnemonicParsing="false" text="Opzioni">
+            <Button fx:id="options" mnemonicParsing="false" text="Opzioni">
                <font>
                   <Font name="Playbill" size="50.0" />
                </font></Button>

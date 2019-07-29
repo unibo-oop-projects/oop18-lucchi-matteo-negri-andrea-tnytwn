@@ -91,7 +91,8 @@ public class DemandImpl implements Demand {
     /**
      * This method checks the status of the demand.
      * 
-     * @return  true: if the Demand has already been created previously
+     * @return
+     *          true: if the Demand has already been created previously
      *          false: if the Demand hasn't yet been created
      */
     private boolean checkCreation() {

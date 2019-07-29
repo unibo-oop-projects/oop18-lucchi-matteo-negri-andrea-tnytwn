@@ -1,6 +1,3 @@
-/**
- * 
- */
 package model.game;
 
 import java.util.ArrayList;
@@ -8,7 +5,10 @@ import java.util.List;
 import java.util.Timer;
 import javafx.util.Pair;
 import model.buildings.Building;
+import model.buildings.BuildingName;
 import model.buildings.Residential;
+import model.buildingscounter.BuildingsCounter;
+import model.buildingscounter.BuildingsCounterImpl;
 import model.gamemap.GameMap;
 import model.gamemap.GameMapImpl;
 import model.resources.ResourceImpl;
@@ -26,36 +26,46 @@ public final class GameImpl implements Game {
      * The only instance of Singleton GameImpl.
      */
     private static GameImpl instance;
+
     /**
      * The current map.
      */
     private final GameMap map;
+
     /**
      * The wealth of the city.
      */
     private final Resource money;
+
     /**
      * The amount of water units.
      */
     private final Resource water;
+
     /**
      * The amount of electric energy units.
      */
     private final Resource energy;
+
     /**
      * The current number of people living in the city.
      */
     private final Resource population;
+
     /**
      * The Welfare indicator of the city.
      */
     private final Welfare cityWelfare;
+
     /**
      * The time passed since the beginning of the game.
      */
     private final Timer time;
 
-    /*private final Objective achievements;*/
+    /**
+     * The counter is used to maintain the number of every type of building.
+     */
+    private final BuildingsCounter counter;
 
     /**
      * The constructor used just at first use.
@@ -70,6 +80,7 @@ public final class GameImpl implements Game {
         this.map = new GameMapImpl();
         this.cityWelfare = new WelfareImpl();
         this.time = new Timer();
+        this.counter = new BuildingsCounterImpl();
     }
     /**
      * At first use creates Game Singleton.
@@ -102,17 +113,14 @@ public final class GameImpl implements Game {
 
     @Override
     public void createBuilding(final Building build, final Pair<Integer, Integer> position) {
-        /*ML: Must consult Andrea Scarpellini first.*/
         this.map.addBuilding(build, position.getKey(), position.getValue());
-        //AS:"Is it OK?"
-        /*ML: "Yes"*/
+        this.counter.addBuilding(BuildingName.valueOf(build.getName()));
     }
 
     @Override
     public void demolishBuilding(final Building build) {
         this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
-        //AS: "Is it OK?"
-        /*ML: "Yes"*/
+        this.counter.removeBuilding(BuildingName.valueOf(build.getName()));
     }
 
     @Override

@@ -24,7 +24,7 @@ public class MainMenuController {
     private ImageView logo; // Value injected by FXMLLoader
 
     @FXML // fx:id="option"
-    private Button option; // Value injected by FXMLLoader
+    private Button options; // Value injected by FXMLLoader
 
     /**
      * 
@@ -32,7 +32,7 @@ public class MainMenuController {
      *          the click of the mouse
      */
     @FXML
-    private void closeApplication(final ActionEvent event) {
+    public void closeApplication(final ActionEvent event) {
         Runtime.getRuntime().exit(0);
     }
 }
