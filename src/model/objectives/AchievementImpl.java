@@ -1,6 +1,13 @@
 package model.objectives;
 
+import java.util.List;
+import java.util.Map;
+
+import model.buildings.BuildingName;
+import model.buildingscounter.BuildingsCounter;
 import model.game.Game;
+import model.resources.Resource;
+import model.resources.ResourceType;
 
 /**
  * This class is used to create and handle an Achievement.
@@ -39,6 +46,15 @@ public class AchievementImpl implements Achievement {
 
     /*
      * (non-Javadoc)
+     * @see model.objectives.Achievement#getName()
+     */
+    @Override
+    public String getName() {
+        return this.name;
+    }
+
+    /*
+     * (non-Javadoc)
      * @see model.objectives.Achievement#isUnlock()
      */
     @Override
@@ -48,20 +64,89 @@ public class AchievementImpl implements Achievement {
 
     /*
      * (non-Javadoc)
-     * @see model.objectives.Achievement#unlock()
-     */
-    @Override
-    public void unlock() {
-        this.status = true;
-    }
-
-    /*
-     * (non-Javadoc)
      * @see model.objectives.Achievement#onNotify(model.game.Game)
      */
     @Override
-    public void onNotify(Game game) {
-        // TODO Auto-generated method stub
-        
+    public AchievementStatus onNotify(final Game game) {
+        switch (this.type) {
+        case RESOURCES:
+            if (checkResources(game.getResources(), game.getCityPopulation())) {
+                unlock();
+                return AchievementStatus.UNLOCK;
+            } else {
+                return AchievementStatus.LOCK;
+            }
+        case BUILDINGS:
+            if (checkBuildings(game.getBuildingsCounter())) {
+                unlock();
+                return AchievementStatus.UNLOCK;
+            } else {
+                return AchievementStatus.LOCK;
+            }
+        case BUILDINGS_AND_RESOURCES:
+            if (checkResources(game.getResources(), game.getCityPopulation()) 
+                    && checkBuildings(game.getBuildingsCounter())) {
+                unlock();
+                return AchievementStatus.UNLOCK;
+            } else {
+                return AchievementStatus.LOCK;
+            }
+        default:
+            return AchievementStatus.LOCK;
+        }
+    }
+
+    /**
+     * This method unlock the Achievement.
+     */
+    private void unlock() {
+        this.status = true;
+    }
+
+    /**
+     * 
+     * @param counter
+     *          the Buildings counter
+     * @return
+     *          true:   if the demands are met
+     *          false:  if not
+     */
+    private boolean checkBuildings(final BuildingsCounter counter) {
+        for (final Map.Entry<BuildingName, Integer> demand : this.request.getBuildings().get().entrySet()) {
+            if (counter.getNumberOf(demand.getKey()) != demand.getValue()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * 
+     * @param resources
+     *          List of city's resources (money, water, energy)
+     * @param population
+     *          city population
+     * @return
+     *          true:   if the demands are met
+     *          false:  if not
+     */
+    private boolean checkResources(final List<Resource> resources, final Resource population) {
+        if (this.request.getResources().get().containsKey(ResourceType.PEOPLE)
+                && this.request.getResources().get().get(ResourceType.PEOPLE) != population.getValue()) {
+            return false;
+        }
+        if (this.request.getResources().get().containsKey(ResourceType.MONEY)
+                && this.request.getResources().get().get(ResourceType.MONEY) > resources.get(0).getValue()) {
+                    return false;
+        }
+        if (this.request.getResources().get().containsKey(ResourceType.WATER)
+                && this.request.getResources().get().get(ResourceType.WATER) > resources.get(1).getValue()) {
+            return false;
+        }
+        if (this.request.getResources().get().containsKey(ResourceType.ENERGY)
+                && this.request.getResources().get().get(ResourceType.ENERGY) > resources.get(2).getValue()) {
+            return false;
+        }
+        return true;
     }
 }

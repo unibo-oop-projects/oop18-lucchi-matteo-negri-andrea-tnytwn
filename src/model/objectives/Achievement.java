@@ -14,6 +14,13 @@ public interface Achievement {
     AchievementType getType();
 
     /**
+     * 
+     * @return
+     *          the name of the achievement
+     */
+    String getName();
+
+    /**
      * The method return the status of the Achievement.
      * @return
      *          true:   if the Achievements is unlock
@@ -22,14 +29,12 @@ public interface Achievement {
     boolean isUnlock();
 
     /**
-     * The method unlock the Achievement.
-     */
-    void unlock();
-
-    /**
      * 
      * @param game
      *          class with information about the required items
+     * @return
+     *          LOCK:   if the Achievements isn't unlocked
+     *          UNLOCK: if the Achievements is unlocked
      */
-    void onNotify(Game game);
+    AchievementStatus onNotify(Game game);
 }
