@@ -7,6 +7,7 @@ package controller.scenes;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -52,9 +53,17 @@ public class GamePlanController {
 
     @FXML // fx:id="exit"
     private Button exit; // Value injected by FXMLLoader
+ 
+    @FXML // fx:id="vScroll"
+    private Slider vScroll; // Value injected by FXMLLoader
+
+    @FXML // fx:id="hScroll"
+    private Slider hScroll; // Value injected by FXMLLoader
 
     private static final double WIDTH = 900;
     private static final double HEIGHT = 600;
+    private double initx;
+    private double inity;
     private double offSetX = WIDTH;
     private double offSetY = HEIGHT;
 
@@ -92,9 +101,9 @@ public class GamePlanController {
     @FXML
     public void zoomTheMap(final MouseEvent event) {
         zoom.valueProperty().addListener(e -> {
-            double zoomLvl = this.zoom.getValue();
+            final double zoomLvl = this.zoom.getValue();
             final double newValue = (double) ((int) (zoomLvl * 10)) / 10;
-            this.labelZoomLvl.setText(newValue + "");
+            this.labelZoomLvl.setText(newValue + " ");
             if (this.offSetX < (WIDTH / newValue) / 2) {
                 this.offSetX = (WIDTH / newValue) / 2;
             }
@@ -107,6 +116,8 @@ public class GamePlanController {
             if (this.offSetY > HEIGHT - ((HEIGHT / newValue) / 2)) {
                 this.offSetY = HEIGHT - ((HEIGHT / newValue) / 2);
             }
+            this.hScroll.setValue(this.offSetX);
+            this.vScroll.setValue(HEIGHT - this.offSetY);
             this.imageMap.setViewport(new Rectangle2D(this.offSetX - ((WIDTH / newValue) / 2), this.offSetY - ((HEIGHT / newValue) / 2), WIDTH / newValue, HEIGHT / newValue));
         });
     }
@@ -127,5 +138,59 @@ public class GamePlanController {
     @FXML
     public void openWelfareMenu(final ActionEvent event) {
 
+    }
+
+    /**
+     * What happens when i dragged the mouse when is pressed in the ImageView.
+     * @param event     The dragged of the mouse
+     */
+    @FXML
+    public void mouseDragged(final MouseEvent event) {
+        this.hScroll.setValue(this.hScroll.getValue() + (initx - event.getSceneX()));
+        this.vScroll.setValue(this.vScroll.getValue() - (inity - event.getSceneY()));
+        initx = event.getSceneX();
+        inity = event.getSceneY();
+        final double zoomLvl = this.zoom.getValue();
+        final double newValue = (double) ((int) (zoomLvl * 10)) / 10;
+        this.hScroll.valueProperty().addListener(e -> {
+            offSetX = this.hScroll.getValue();
+            if (this.offSetX < (WIDTH / newValue) / 2) {
+                this.offSetX = (WIDTH / newValue) / 2;
+            }
+            if (this.offSetX > WIDTH - ((WIDTH / newValue) / 2)) {
+                this.offSetX = WIDTH - ((WIDTH / newValue) / 2);
+            }
+            this.imageMap.setViewport(new Rectangle2D(this.offSetX - ((WIDTH / newValue) / 2), this.offSetY - ((HEIGHT / newValue) / 2), WIDTH / newValue, HEIGHT / newValue));
+        });
+        this.vScroll.valueProperty().addListener(e -> {
+            offSetY = HEIGHT - this.vScroll.getValue();
+            if (this.offSetY < (HEIGHT / newValue) / 2) {
+                this.offSetY = (HEIGHT / newValue) / 2;
+            }
+            if (this.offSetY > HEIGHT - ((HEIGHT / newValue) / 2)) {
+                this.offSetY = HEIGHT - ((HEIGHT / newValue) / 2);
+            }
+            this.imageMap.setViewport(new Rectangle2D(this.offSetX - ((WIDTH / newValue) / 2), this.offSetY - ((HEIGHT / newValue) / 2), WIDTH / newValue, HEIGHT / newValue));
+        });
+    }
+
+    /**
+     * What happens when i pressed the mouse in the ImageView.
+     * @param event     The pressed of the mouse
+     */
+    @FXML
+    public void mousePressed(final MouseEvent event) {
+        this.imageMap.setCursor(Cursor.CLOSED_HAND);
+        initx = event.getSceneX();
+        inity = event.getSceneY();
+    }
+
+    /**
+     * What happens when i released the mouse in the ImageView.
+     * @param event     The released of the mouse
+     */
+    @FXML
+    public void mouseReleased(final MouseEvent event) {
+        this.imageMap.setCursor(Cursor.OPEN_HAND);
     }
 }
