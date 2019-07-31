@@ -73,4 +73,22 @@ public interface Game {
      *          the current population.
      */
     Resource getCityPopulation();
+    /**
+     * This method returns how many days have passed in the current Game.
+     * @return Integer
+     *          how many days have passed in the Game.
+     */
+    Integer getGameDays();
+    /**
+     * This method stops time.
+     * @return Integer
+     *          The time left of the current day.
+     */
+    Integer stopTime();
+    /**
+     * This method resumes the Game time from when it stopped.
+     * @param timeLeft
+     *          The time left for the current day.
+     */
+    void resumeTime(int timeLeft);
 }

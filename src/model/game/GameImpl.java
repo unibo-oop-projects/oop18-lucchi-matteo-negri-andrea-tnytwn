@@ -6,6 +6,7 @@ package model.game;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
+import java.util.TimerTask;
 
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.util.Pair;
@@ -80,6 +81,14 @@ public final class GameImpl implements Game {
      * The daily energy cost.
      */
     private SimpleIntegerProperty energyCost;
+    /**
+     * The duration of single day in milliseconds.
+     */
+    private static final int DAY_DURATION = 30000;
+    /**
+     * How many days have passed in the current Game.
+     */
+    private Integer days;
 
     /*private final Objective achievements;*/
 
@@ -95,14 +104,73 @@ public final class GameImpl implements Game {
         this.population = new ResourceImpl(ResourceType.PEOPLE, 0);
         this.map = new GameMapImpl();
         this.cityWelfare = new WelfareImpl();
-        this.time = new Timer();
         this.moneyIncome = new SimpleIntegerProperty(0);
         this.moneyCost = new SimpleIntegerProperty(0);
         this.waterIncome = new SimpleIntegerProperty(0);
         this.waterCost = new SimpleIntegerProperty(0);
         this.energyIncome = new SimpleIntegerProperty(0);
         this.energyCost = new SimpleIntegerProperty(0);
+        this.days = 0;
+        time = new Timer();
+        time.scheduleAtFixedRate(new DaysTimerTask(this), 0, DAY_DURATION);
     }
+
+    /**
+     * This class is used for the Daily Tasks of the Game.
+     */
+    public class DaysTimerTask extends TimerTask {
+        /**
+         * A reference to the current Game.
+         */
+        private final GameImpl currentGame;
+        /**
+         * Default constructor.
+         * @param cGame
+         *      A reference to the current Game.
+         */
+        DaysTimerTask(final GameImpl cGame) {
+            super();
+            this.currentGame = cGame;
+        }
+        /**
+         * This method manages all the events that occur in one day of the Game.
+         */
+        @Override
+        public void run() {
+            try {
+                this.currentGame.money.decrease(this.currentGame.moneyCost.get());
+                this.currentGame.money.add(this.currentGame.moneyIncome.get());
+                this.currentGame.water.decrease(this.currentGame.waterCost.get());
+                this.currentGame.water.add(this.currentGame.waterIncome.get());
+                this.currentGame.energy.decrease(this.currentGame.energyCost.get());
+                this.currentGame.energy.add(this.currentGame.energyIncome.get());
+            } catch (IllegalArgumentException e) {
+                //MOSTRARE SCHERMATA DI ERRORE? INIZIARE FALLIMENTO?
+            } finally {
+                this.currentGame.days++;
+            }
+        }
+    }
+
+    /**
+     * This method stops time.
+     * @return Integer
+     *          The time left of the current day.
+     */
+    public Integer stopTime() {
+        //------------------TODO
+        return 0;
+    }
+
+    /**
+     * This method resumes the Game time from when it stopped.
+     * @param timeLeft
+     *          The time left for the current day.
+     */
+    public void resumeTime(final int timeLeft) {
+        //-------------TODO
+    }
+
     /**
      * At first use creates Game Singleton.
      * @return Game
@@ -134,13 +202,15 @@ public final class GameImpl implements Game {
     @Override
     public void createBuilding(final Building build, final Pair<Integer, Integer> position) {
         /*ML: Must consult Andrea Scarpellini first.*/
-        this.map.addBuilding(build, position.getKey(), position.getValue());
         //ML: "Must add changes to the daily incomes and costs"
+        this.money.decrease(build.getCost());
+        this.map.addBuilding(build, position.getKey(), position.getValue());
     }
 
     @Override
     public void demolishBuilding(final Building build) {
         this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
+        this.money.add(build.getCost() / 2);
         //ML: "Must add changes to the daily incomes and costs"
     }
 
@@ -182,5 +252,10 @@ public final class GameImpl implements Game {
     @Override
     public Resource getCityPopulation() {
         return this.population;
+    }
+
+    @Override
+    public Integer getGameDays() {
+        return this.days;
     }
 }

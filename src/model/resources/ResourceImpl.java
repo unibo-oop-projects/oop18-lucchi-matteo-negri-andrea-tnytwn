@@ -1,8 +1,5 @@
 package model.resources;
 
-import javafx.beans.property.SimpleIntegerProperty;
-import javafx.beans.property.SimpleStringProperty;
-
 /**
  *This Class implements the common methods for all kind of resources.
  */
@@ -10,11 +7,11 @@ public class ResourceImpl implements Resource {
     /**
      *The type of resource.
      */
-     private ResourceType type;
+     private final ResourceType type;
      /**
      * The current quantity of the resource.
      */
-     private SimpleIntegerProperty value;
+     private Integer value;
 
      /**
       * Full Constructor with controls on name and description.
@@ -28,7 +25,7 @@ public class ResourceImpl implements Resource {
              throw new IllegalArgumentException("name, description or startValue aren't acceptable values");
          } else {
              this.type = type;
-             this.value = new SimpleIntegerProperty(startValue);
+             this.value = startValue;
          }
      }
 
@@ -38,7 +35,7 @@ public class ResourceImpl implements Resource {
      * the quantity of resource to be added.
      */
      public void add(final int quantity) {
-         this.setValue(this.getValue() + quantity);
+         this.value = this.value + quantity;
      }
 
      /**
@@ -49,7 +46,7 @@ public class ResourceImpl implements Resource {
      */
      public void decrease(final int quantity) {
          if (this.canBeDecreased(quantity)) {
-             this.setValue(this.getValue() - quantity);
+             this.value = this.getValue() - quantity;
          } else {
              throw new IllegalArgumentException("The value cannot be decreased this much");
          }
@@ -59,28 +56,21 @@ public class ResourceImpl implements Resource {
      * @return the name
      */
      public String getName() {
-         return new SimpleStringProperty(this.type.getName()).get();
+         return this.type.getName();
      }
 
      /**
      * @return the description
      */
      public String getDescription() {
-         return new SimpleStringProperty(this.type.getDescription()).get();
+         return this.type.getDescription();
      }
 
      /**
      * @return the value
      */
-     public int getValue() {
-         return this.value.get();
-     }
-
-     /**
-     * @param set the value
-     */
-     private void setValue(final int value) {
-         this.value = new SimpleIntegerProperty(value);
+     public Integer getValue() {
+         return this.value;
      }
 
      /**
@@ -102,6 +92,6 @@ public class ResourceImpl implements Resource {
      *          If there aren't enough resources.
      */
     public boolean canBeDecreased(final int quantity) {
-        return !(this.type.isBottom() && this.value.get() < quantity);
+        return !(this.type.isBottom() && this.value < quantity);
     }
 }

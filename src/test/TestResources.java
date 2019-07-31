@@ -73,9 +73,9 @@ public class TestResources {
        assertTrue(res.canBeDecreased(100));
        assertFalse(res.canBeDecreased(res.getValue() + 1));
        res.decrease(res.getValue());
-       assertEquals(res.getValue(), 0);
+       assertEquals(res.getValue().intValue(), 0);
        res.add(10);
-       assertEquals(res.getValue(), 10);
+       assertEquals(res.getValue().intValue(), 10);
        res.decrease(100);
     }
 
@@ -88,11 +88,11 @@ public class TestResources {
        assertTrue(res.canBeDecreased(100));
        assertTrue(res.canBeDecreased(res.getValue() + 1));
        res.decrease(res.getValue());
-       assertEquals(res.getValue(), 0);
+       assertEquals(res.getValue().intValue(), 0);
        res.add(1);
-       assertEquals(res.getValue(), 1);
+       assertEquals(res.getValue().intValue(), 1);
        res.decrease(2);
-       assertEquals(res.getValue(), -1);
+       assertEquals(res.getValue().intValue(), -1);
     }
 
     /**
@@ -104,9 +104,9 @@ public class TestResources {
        assertTrue(res.canBeDecreased(100));
        assertFalse(res.canBeDecreased(res.getValue() + 1));
        res.decrease(res.getValue());
-       assertEquals(res.getValue(), 0);
+       assertEquals(res.getValue().intValue(), 0);
        res.add(10);
-       assertEquals(res.getValue(), 10);
+       assertEquals(res.getValue().intValue(), 10);
        res.decrease(100);
     }
 
@@ -119,9 +119,9 @@ public class TestResources {
        assertTrue(res.canBeDecreased(100));
        assertFalse(res.canBeDecreased(res.getValue() + 1));
        res.decrease(res.getValue());
-       assertEquals(res.getValue(), 0);
+       assertEquals(res.getValue().intValue(), 0);
        res.add(10);
-       assertEquals(res.getValue(), 10);
+       assertEquals(res.getValue().intValue(), 10);
        res.decrease(100);
     }
 

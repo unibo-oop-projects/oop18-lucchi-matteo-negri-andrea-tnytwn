@@ -37,7 +37,7 @@ public interface Resource {
       * 
       * @return The actual value of the resource
       */
-     int getValue();
+     Integer getValue();
 
      /**
       * The method returns the name of the Resource.
