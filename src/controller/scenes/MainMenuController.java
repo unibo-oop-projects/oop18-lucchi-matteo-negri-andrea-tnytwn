@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
+import view.scenecreator.GamePlan;
 
 /**
  * Controller of the view MainMenu.
@@ -34,5 +35,15 @@ public class MainMenuController {
     @FXML
     public void closeApplication(final ActionEvent event) {
         Runtime.getRuntime().exit(0);
+    }
+
+    /**
+     * 
+     * @param event
+     *          the click of the mouse
+     */
+    @FXML
+    public void startGame(final ActionEvent event) {
+        new GamePlan(event);
     }
 }
