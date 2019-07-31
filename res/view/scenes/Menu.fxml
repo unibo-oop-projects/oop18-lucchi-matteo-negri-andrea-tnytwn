@@ -18,7 +18,7 @@
    <center>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="65.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="play" mnemonicParsing="false" text="Gioca">
+            <Button fx:id="play" mnemonicParsing="false" onAction="#startGame" text="Gioca">
                <font>
                   <Font name="Playbill" size="50.0" />
                </font></Button>

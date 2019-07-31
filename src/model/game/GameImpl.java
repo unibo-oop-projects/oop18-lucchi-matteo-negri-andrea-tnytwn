@@ -128,11 +128,19 @@ public final class GameImpl implements Game {
         return instance; 
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getMap()
+     */
     @Override
     public GameMap getMap() {
         return this.map;
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getResources()
+     */
     @Override
     public List<Resource> getResources() {
         final List<Resource> res = new ArrayList<>();
@@ -142,6 +150,10 @@ public final class GameImpl implements Game {
         return res;
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#createBuilding(model.buildings.Building, javafx.util.Pair)
+     */
     @Override
     public void createBuilding(final Building build, final Pair<Integer, Integer> position) {
         this.map.addBuilding(build, position.getKey(), position.getValue());
@@ -149,6 +161,10 @@ public final class GameImpl implements Game {
         //ML: "Must add changes to the daily incomes and costs"
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#demolishBuilding(model.buildings.Building)
+     */
     @Override
     public void demolishBuilding(final Building build) {
         this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
@@ -156,6 +172,10 @@ public final class GameImpl implements Game {
         //ML: "Must add changes to the daily incomes and costs"
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getBuildingWelfare(model.buildings.Residential)
+     */
     @Override
     public Welfare getBuildingWelfare(final Residential res) {
         /*Must consult Andrea Scarpellini and Enrico Collina first.*/
@@ -164,17 +184,27 @@ public final class GameImpl implements Game {
         return null;
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getCityWelfare()
+     */
     @Override
     public Welfare getCityWelfare() {
         /*Must consult Enrico Collina.*/
         return this.cityWelfare;
     }
+
     /**
      * @return the time
      */
     public Timer getTime() {
         return this.time;
     }
+
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getDailyIncomes()
+     */
     @Override
     public List<Integer> getDailyIncomes() {
         final List<Integer> inc = new ArrayList<>();
@@ -183,6 +213,11 @@ public final class GameImpl implements Game {
         inc.add(this.energyIncome.get());
         return inc;
     }
+
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getDailyCosts()
+     */
     @Override
     public List<Integer> getDailyCosts() {
         final List<Integer> cos = new ArrayList<>();
@@ -191,8 +226,22 @@ public final class GameImpl implements Game {
         cos.add(this.energyCost.get());
         return cos;
     }
+
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getCityPopulation()
+     */
     @Override
     public Resource getCityPopulation() {
         return this.population;
+    }
+
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getBuildingsCounter()
+     */
+    @Override
+    public BuildingsCounter getBuildingsCounter() {
+        return this.counter;
     }
 }
