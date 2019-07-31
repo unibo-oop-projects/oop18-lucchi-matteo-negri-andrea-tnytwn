@@ -15,6 +15,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+//import javafx.stage.Modality;
+//import javafx.stage.Stage;
+//import view.scenecreator.ResourcesMenuLauncher;
 
 /**
  * Controller of the view GamePlan.
@@ -53,6 +56,54 @@ public class GamePlanController {
 
     @FXML // fx:id="exit"
     private Button exit; // Value injected by FXMLLoader
+
+    @FXML // fx:id="hBoxEdifice"
+    private HBox hBoxEdifice; // Value injected by FXMLLoader
+
+    @FXML // fx:id="backEdifice"
+    private Button backEdifice; // Value injected by FXMLLoader
+
+    @FXML // fx:id="road"
+    private Button road; // Value injected by FXMLLoader
+
+    @FXML // fx:id="residential"
+    private Button residential; // Value injected by FXMLLoader
+
+    @FXML // fx:id="factory"
+    private Button factory; // Value injected by FXMLLoader
+
+    @FXML // fx:id="shoppingCenter"
+    private Button shoppingCenter; // Value injected by FXMLLoader
+
+    @FXML // fx:id="coalPowerPlant"
+    private Button coalPowerPlant; // Value injected by FXMLLoader
+
+    @FXML // fx:id="windTurbine"
+    private Button windTurbine; // Value injected by FXMLLoader
+
+    @FXML // fx:id="waterTower"
+    private Button waterTower; // Value injected by FXMLLoader
+
+    @FXML // fx:id="policeStation"
+    private Button policeStation; // Value injected by FXMLLoader
+
+    @FXML // fx:id="fireFighters"
+    private Button fireFighters; // Value injected by FXMLLoader
+
+    @FXML // fx:id="hospital"
+    private Button hospital; // Value injected by FXMLLoader
+
+    @FXML // fx:id="park"
+    private Button park; // Value injected by FXMLLoader
+
+    @FXML // fx:id="rubbishDump"
+    private Button rubbishDump; // Value injected by FXMLLoader
+
+    @FXML // fx:id="stadium"
+    private Button stadium; // Value injected by FXMLLoader
+
+    @FXML // fx:id="casino"
+    private Button casino; // Value injected by FXMLLoader
  
     @FXML // fx:id="vScroll"
     private Slider vScroll; // Value injected by FXMLLoader
@@ -128,7 +179,9 @@ public class GamePlanController {
      */
     @FXML
     public void openResourcesMenu(final ActionEvent event) {
-
+        //ResourcesMenuLauncher resourceMenu = new ResourcesMenuLauncher(new Stage());
+        //initModality(Modality.APPLICATION_MODAL);
+        //resourceMenu.showAndWait();
     }
 
     /**
