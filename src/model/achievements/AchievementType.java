@@ -1,4 +1,4 @@
-package model.objectives;
+package model.achievements;
 
 /**
  * This enumerator contains the different types of Achievements.
