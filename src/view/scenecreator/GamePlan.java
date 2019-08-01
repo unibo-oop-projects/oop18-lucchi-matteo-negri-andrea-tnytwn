@@ -22,6 +22,8 @@ public class GamePlan {
     public GamePlan(final ActionEvent event) {
         try {
             final AnchorPane root = (AnchorPane) FXMLLoader.load(getClass().getResource("/view/scenes/GameMap.fxml"));
+            root.getChildren().get(3).setVisible(false);
+            root.getChildren().get(3).setDisable(false);
             final Scene scene = new Scene(root, (double) (SystemPropertiesHelper.WIDTH_RESOLUTION / 3) * 2, (double) (SystemPropertiesHelper.HEIGHT_RESOLUTION / 4) * 3);
             final Stage gamePlan = new Stage();
             gamePlan.setTitle("Tiny Town");
