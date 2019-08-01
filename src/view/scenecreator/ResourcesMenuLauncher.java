@@ -20,7 +20,7 @@ public class ResourcesMenuLauncher {
         try {
             final AnchorPane root = (AnchorPane) FXMLLoader.load(getClass().getResource("/view/scenes/ResourcesMenu.fxml"));
             final Scene scene = new Scene(root, 600, 380);
-            scene.getStylesheets().add(getClass().getResource("/view/style/style.css").toExternalForm());
+//            scene.getStylesheets().add(getClass().getResource("/view/style/style.css").toExternalForm());
             stage.setScene(scene);
             stage.setResizable(false);
             stage.initModality(Modality.APPLICATION_MODAL);

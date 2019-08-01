@@ -1,10 +1,8 @@
-/**
- * 
- */
 package model.game;
 import java.util.List;
 
 import javafx.util.Pair;
+import model.achievements.Achievement;
 import model.buildings.Building;
 import model.buildings.Residential;
 import model.buildingscounter.BuildingsCounter;
@@ -16,6 +14,7 @@ import model.welfare.Welfare;
  * This interface models the main actor of the game.
  */
 public interface Game {
+
     /**
      * This method returns the current GameMap.
      * @return GameMap
@@ -82,12 +81,14 @@ public interface Game {
      *          the current population.
      */
     Resource getCityPopulation();
+
     /**
      * This method returns how many days have passed in the current Game.
      * @return Integer
      *          how many days have passed in the Game.
      */
     Integer getGameDays();
+
     /**
      * This method stops time.
      * @return Integer
@@ -106,4 +107,10 @@ public interface Game {
      *          the Buildings Counter.
      */
     BuildingsCounter getBuildingsCounter();
+    /**
+     * 
+     * @return
+     *          the list of all achievements 
+     */
+    List<Achievement> getAchievements();
 }
