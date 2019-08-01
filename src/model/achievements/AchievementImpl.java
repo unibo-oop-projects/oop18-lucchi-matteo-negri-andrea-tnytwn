@@ -1,18 +1,20 @@
-package model.objectives;
+package model.achievements;
 
 import java.util.List;
 import java.util.Map;
 
 import model.buildings.BuildingName;
 import model.buildingscounter.BuildingsCounter;
+import model.demand.Demand;
 import model.game.Game;
+import model.observer.Observer;
 import model.resources.Resource;
 import model.resources.ResourceType;
 
 /**
  * This class is used to create and handle an Achievement.
  */
-public class AchievementImpl implements Achievement {
+public class AchievementImpl implements Achievement, Observer {
 
     private final String name;
     private final Demand request;
@@ -64,35 +66,26 @@ public class AchievementImpl implements Achievement {
 
     /*
      * (non-Javadoc)
-     * @see model.objectives.Achievement#onNotify(model.game.Game)
+     * @see model.observer.Observer#update(model.game.Game)
      */
     @Override
-    public AchievementStatus onNotify(final Game game) {
+    public void update(final Game game) {
         switch (this.type) {
         case RESOURCES:
             if (checkResources(game.getResources(), game.getCityPopulation())) {
                 unlock();
-                return AchievementStatus.UNLOCK;
-            } else {
-                return AchievementStatus.LOCK;
             }
         case BUILDINGS:
             if (checkBuildings(game.getBuildingsCounter())) {
                 unlock();
-                return AchievementStatus.UNLOCK;
-            } else {
-                return AchievementStatus.LOCK;
             }
         case BUILDINGS_AND_RESOURCES:
             if (checkResources(game.getResources(), game.getCityPopulation()) 
                     && checkBuildings(game.getBuildingsCounter())) {
                 unlock();
-                return AchievementStatus.UNLOCK;
-            } else {
-                return AchievementStatus.LOCK;
             }
         default:
-            return AchievementStatus.LOCK;
+            break;
         }
     }
 
@@ -132,18 +125,15 @@ public class AchievementImpl implements Achievement {
      */
     private boolean checkResources(final List<Resource> resources, final Resource population) {
         if (this.request.getResources().get().containsKey(ResourceType.PEOPLE)
-                && this.request.getResources().get().get(ResourceType.PEOPLE) != population.getValue()) {
+                && this.request.getResources().get().get(ResourceType.PEOPLE).compareTo(population.getValue()) < 0) {
             return false;
-        }
-        if (this.request.getResources().get().containsKey(ResourceType.MONEY)
+        } else if (this.request.getResources().get().containsKey(ResourceType.MONEY)
                 && this.request.getResources().get().get(ResourceType.MONEY) > resources.get(0).getValue()) {
                     return false;
-        }
-        if (this.request.getResources().get().containsKey(ResourceType.WATER)
+        } else if (this.request.getResources().get().containsKey(ResourceType.WATER)
                 && this.request.getResources().get().get(ResourceType.WATER) > resources.get(1).getValue()) {
             return false;
-        }
-        if (this.request.getResources().get().containsKey(ResourceType.ENERGY)
+        } else if (this.request.getResources().get().containsKey(ResourceType.ENERGY)
                 && this.request.getResources().get().get(ResourceType.ENERGY) > resources.get(2).getValue()) {
             return false;
         }

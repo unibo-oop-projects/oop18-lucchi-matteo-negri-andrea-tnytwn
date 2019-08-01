@@ -1,4 +1,4 @@
-package model.objectives;
+package model.achievements;
 
 /**
  * Enumeration of possible status of an Achievement.

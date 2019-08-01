@@ -1,32 +1,14 @@
-package model.objectives;
+package model.demand;
 
 import java.util.Map;
-import java.util.Optional;
 
 import model.buildings.BuildingName;
 import model.resources.ResourceType;
 
 /**
- * This interface is used to specify the items required to unlock an objective/achievements.
+ * This interface is used to implements a factory of Demands.
  */
-public interface Demand {
-
-    /**
-     * The method return the list of the required resources to unlock an objective/achievements.
-     * 
-     * @return
-     *          a Map with the required resources
-     */
-    Optional<Map<ResourceType, Integer>> getResources();
-
-    /**
-     * The method return the list of the required buildings to unlock an objective/achievements.
-     * 
-     * @return
-     *          a Map with the required buildings
-     */
-    Optional<Map<BuildingName, Integer>> getBuildings();
-
+public interface DemandFactory {
     /**
      * The method allows the creation of a Demand for an objective/achievement that require only resources to be unlocked.
      * 

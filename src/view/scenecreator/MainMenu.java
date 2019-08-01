@@ -20,7 +20,7 @@ public class MainMenu {
         try {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/Menu.fxml"));
             final Scene scene = new Scene(root, (double) (SystemPropertiesHelper.WIDTH_RESOLUTION / 3) * 2, (double) (SystemPropertiesHelper.HEIGHT_RESOLUTION / 4) * 3);
-            scene.getStylesheets().add(getClass().getResource("/view/style/style.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource("/view/style/MainStyle.css").toExternalForm());
             stage.setScene(scene);
             stage.setResizable(false);
             stage.show();
