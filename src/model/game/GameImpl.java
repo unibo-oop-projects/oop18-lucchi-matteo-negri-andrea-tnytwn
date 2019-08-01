@@ -1,12 +1,15 @@
 package model.game;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
 
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.util.Pair;
+import model.achievements.Achievement;
+import model.achievements.AchievementCreatorUtils;
 import model.buildings.Building;
 import model.buildings.BuildingName;
 import model.buildings.Residential;
@@ -64,34 +67,42 @@ public final class GameImpl implements Game {
      * The time passed since the beginning of the game.
      */
     private final Timer time;
+
     /**
      * The daily money income.
      */
     private SimpleIntegerProperty moneyIncome;
+
     /**
      * The daily money cost.
      */
     private SimpleIntegerProperty moneyCost;
+
     /**
      * The daily water income.
      */
     private SimpleIntegerProperty waterIncome;
+
     /**
      * The daily water cost.
      */
     private SimpleIntegerProperty waterCost;
+
     /**
      * The daily energy income.
      */
     private SimpleIntegerProperty energyIncome;
+
     /**
      * The daily energy cost.
      */
     private SimpleIntegerProperty energyCost;
+
     /**
      * The duration of single day in milliseconds.
      */
     private static final int DAY_DURATION = 30000;
+
     /**
      * How many days have passed in the current Game.
      */
@@ -101,6 +112,11 @@ public final class GameImpl implements Game {
      * The counter is used to maintain the number of every type of building.
      */
     private final BuildingsCounter counter;
+
+    /**
+     * The list of achievements.
+     */
+    private final List<Achievement> achievements;
 
     /**
      * The constructor used just at first use.
@@ -115,6 +131,7 @@ public final class GameImpl implements Game {
         this.map = new GameMapImpl();
         this.cityWelfare = new WelfareImpl();
         this.counter = new BuildingsCounterImpl();
+        this.achievements = AchievementCreatorUtils.createListOfAchievements();
         this.moneyIncome = new SimpleIntegerProperty(0);
         this.moneyCost = new SimpleIntegerProperty(0);
         this.waterIncome = new SimpleIntegerProperty(0);
@@ -183,6 +200,13 @@ public final class GameImpl implements Game {
     }
 
     /**
+     * @return the time
+     */
+    public Timer getTime() {
+        return this.time;
+    }
+
+    /**
      * At first use creates Game Singleton.
      * @return Game
      *          the Game Singleton.
@@ -227,9 +251,14 @@ public final class GameImpl implements Game {
         /*ML: Must consult Andrea Scarpellini first.*/
         this.map.addBuilding(build, position.getKey(), position.getValue());
         this.counter.addBuilding(BuildingName.valueOf(build.getName()));
+        for (final Achievement a : this.achievements) {
+            final boolean unlock = a.isUnlock();
+            if (!unlock) {
+                a.update(this);
+            }
+        }
         //ML: "Must add changes to the daily incomes and costs"
         this.money.decrease(build.getCost());
-        this.map.addBuilding(build, position.getKey(), position.getValue());
     }
 
     /*
@@ -239,9 +268,7 @@ public final class GameImpl implements Game {
     @Override
     public void demolishBuilding(final Building build) {
         this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
-
         this.money.add(build.getCost() / 2);
-
         this.counter.removeBuilding(BuildingName.valueOf(build.getName()));
         //ML: "Must add changes to the daily incomes and costs"
     }
@@ -266,13 +293,6 @@ public final class GameImpl implements Game {
     public Welfare getCityWelfare() {
         /*Must consult Enrico Collina.*/
         return this.cityWelfare;
-    }
-
-    /**
-     * @return the time
-     */
-    public Timer getTime() {
-        return this.time;
     }
 
     /*
@@ -310,10 +330,15 @@ public final class GameImpl implements Game {
         return this.population;
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getGameDays()
+     */
     @Override
     public Integer getGameDays() {
         return this.days;
     }
+
     /*
      * (non-Javadoc)
      * @see model.game.Game#getBuildingsCounter()
@@ -321,5 +346,14 @@ public final class GameImpl implements Game {
     @Override
     public BuildingsCounter getBuildingsCounter() {
         return this.counter;
+    }
+
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#getAchievements()
+     */
+    @Override
+    public List<Achievement> getAchievements() {
+        return Collections.unmodifiableList(this.achievements);
     }
 }

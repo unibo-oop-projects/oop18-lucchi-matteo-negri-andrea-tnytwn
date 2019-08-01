@@ -75,15 +75,18 @@ public class AchievementImpl implements Achievement, Observer {
             if (checkResources(game.getResources(), game.getCityPopulation())) {
                 unlock();
             }
+            break;
         case BUILDINGS:
             if (checkBuildings(game.getBuildingsCounter())) {
                 unlock();
             }
+            break;
         case BUILDINGS_AND_RESOURCES:
             if (checkResources(game.getResources(), game.getCityPopulation()) 
                     && checkBuildings(game.getBuildingsCounter())) {
                 unlock();
             }
+            break;
         default:
             break;
         }
@@ -125,7 +128,7 @@ public class AchievementImpl implements Achievement, Observer {
      */
     private boolean checkResources(final List<Resource> resources, final Resource population) {
         if (this.request.getResources().get().containsKey(ResourceType.PEOPLE)
-                && this.request.getResources().get().get(ResourceType.PEOPLE).compareTo(population.getValue()) < 0) {
+                && this.request.getResources().get().get(ResourceType.PEOPLE).compareTo(population.getValue()) > 0) {
             return false;
         } else if (this.request.getResources().get().containsKey(ResourceType.MONEY)
                 && this.request.getResources().get().get(ResourceType.MONEY) > resources.get(0).getValue()) {

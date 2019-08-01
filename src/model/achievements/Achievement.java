@@ -1,9 +1,11 @@
 package model.achievements;
 
+import model.observer.Observer;
+
 /**
  * Interface of an Achievement.
  */
-public interface Achievement {
+public interface Achievement extends Observer {
     /**
      * The method return the type of the achievement.
      * @return
