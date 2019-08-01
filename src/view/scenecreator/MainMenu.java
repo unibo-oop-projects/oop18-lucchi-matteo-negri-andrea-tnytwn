@@ -1,7 +1,9 @@
 package view.scenecreator;
 
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import utility.SystemPropertiesHelper;
@@ -19,6 +21,7 @@ public class MainMenu {
     public MainMenu(final Stage stage) {
         try {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/Menu.fxml"));
+            BorderPane.setAlignment((ImageView) root.getChildren().get(0), Pos.TOP_CENTER);
             final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             scene.getStylesheets().add(getClass().getResource("/view/style/MainStyle.css").toExternalForm());
             stage.setScene(scene);
