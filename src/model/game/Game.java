@@ -93,13 +93,13 @@ public interface Game {
      * @return Integer
      *          The time left of the current day.
      */
-    Integer stopTime();
+    long stopTime();
     /**
      * This method resumes the Game time from when it stopped.
      * @param timeLeft
      *          The time left for the current day.
      */
-    void resumeTime(int timeLeft);
+    void resumeTime(long timeLeft);
     /**
      * 
      * @return

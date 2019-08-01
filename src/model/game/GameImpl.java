@@ -96,11 +96,14 @@ public final class GameImpl implements Game {
      * How many days have passed in the current Game.
      */
     private Integer days;
-
     /**
      * The counter is used to maintain the number of every type of building.
      */
     private final BuildingsCounter counter;
+    /**
+     * The daily operations to be done.
+     */
+    private final DaysTimerTask dailyTask;
 
     /**
      * The constructor used just at first use.
@@ -123,7 +126,8 @@ public final class GameImpl implements Game {
         this.energyCost = new SimpleIntegerProperty(0);
         this.days = 0;
         time = new Timer();
-        time.scheduleAtFixedRate(new DaysTimerTask(this), 0, DAY_DURATION);
+        this.dailyTask = new DaysTimerTask(this);
+        this.time.scheduleAtFixedRate(this.dailyTask, 0, DAY_DURATION);
     }
 
     /**
@@ -163,23 +167,16 @@ public final class GameImpl implements Game {
         }
     }
 
-    /**
-     * This method stops time.
-     * @return Integer
-     *          The time left of the current day.
-     */
-    public Integer stopTime() {
-        //------------------TODO
-        return 0;
+    @Override
+    public long stopTime() {
+        final long timeLeft = this.dailyTask.scheduledExecutionTime();
+        this.time.cancel();
+        return timeLeft;
     }
 
-    /**
-     * This method resumes the Game time from when it stopped.
-     * @param timeLeft
-     *          The time left for the current day.
-     */
-    public void resumeTime(final int timeLeft) {
-        //-------------TODO
+    @Override
+    public void resumeTime(final long timeLeft) {
+        this.time.scheduleAtFixedRate(this.dailyTask, timeLeft, DAY_DURATION);
     }
 
     /**
@@ -225,11 +222,10 @@ public final class GameImpl implements Game {
     @Override
     public void createBuilding(final Building build, final Pair<Integer, Integer> position) {
         /*ML: Must consult Andrea Scarpellini first.*/
-        this.map.addBuilding(build, position.getKey(), position.getValue());
-        this.counter.addBuilding(BuildingName.valueOf(build.getName()));
         //ML: "Must add changes to the daily incomes and costs"
         this.money.decrease(build.getCost());
         this.map.addBuilding(build, position.getKey(), position.getValue());
+        this.counter.addBuilding(BuildingName.valueOf(build.getName()));
     }
 
     /*
@@ -239,12 +235,10 @@ public final class GameImpl implements Game {
     @Override
     public void demolishBuilding(final Building build) {
         this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
-
         this.money.add(build.getCost() / 2);
-
         this.counter.removeBuilding(BuildingName.valueOf(build.getName()));
         //ML: "Must add changes to the daily incomes and costs"
-    }
+    } 
 
     /*
      * (non-Javadoc)
