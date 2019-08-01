@@ -24,6 +24,8 @@ public class GamePlan {
     public GamePlan(final ActionEvent event) {
         try {
             final AnchorPane root = (AnchorPane) FXMLLoader.load(getClass().getResource("/view/scenes/GameMap.fxml"));
+            root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
+            root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             root.getChildren().get(3).setVisible(false);
             root.getChildren().get(3).setDisable(false);
             final GridPane gridMap = (GridPane) root.getChildren().get(0);
