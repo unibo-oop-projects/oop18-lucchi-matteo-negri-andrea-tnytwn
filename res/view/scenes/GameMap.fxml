@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<AnchorPane minHeight="700.0" minWidth="940.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scenes.GamePlanController">
+<AnchorPane minHeight="640.0" minWidth="900.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scenes.GamePlanController">
    <children>
       <GridPane fx:id="gridMap" prefHeight="600.0" prefWidth="900.0">
         <columnConstraints>
@@ -45,26 +45,26 @@
             <Button fx:id="exit" mnemonicParsing="false" onAction="#closeApplication" prefHeight="60.0" prefWidth="120.0" text="Exit" />
          </children>
       </HBox>
-      <HBox fx:id="hBoxEdifice" disable="true" layoutY="600.0" opacity="0.0" prefHeight="60.0" prefWidth="900.0">
+      <HBox fx:id="hBoxEdifice" layoutY="600.0" prefHeight="60.0" prefWidth="900.0">
          <children>
-            <Button fx:id="backEdifice" mnemonicParsing="false" prefHeight="60.0" prefWidth="45.0" text="Back" />
-            <Button fx:id="road" mnemonicParsing="false" prefHeight="60.0" prefWidth="54.0" text="Road" />
-            <Button fx:id="residential" mnemonicParsing="false" prefHeight="60.0" prefWidth="75.0" text="Residential" />
-            <Button fx:id="factory" mnemonicParsing="false" prefHeight="60.0" prefWidth="55.0" text="Factory" />
-            <Button fx:id="shoppingCenter" mnemonicParsing="false" prefHeight="60.0" prefWidth="71.0" text="Shopping Center" />
-            <Button fx:id="coalPowerPlant" mnemonicParsing="false" prefHeight="60.0" prefWidth="68.0" text="Coal Power Plant" />
-            <Button fx:id="windTurbine" mnemonicParsing="false" prefHeight="60.0" prefWidth="62.0" text="Wind Turbine" />
-            <Button fx:id="waterTower" mnemonicParsing="false" prefHeight="60.0" prefWidth="66.0" text="Water Tower" />
-            <Button fx:id="policeStation" mnemonicParsing="false" prefHeight="60.0" prefWidth="58.0" text="Police Station" />
-            <Button fx:id="fireFighters" mnemonicParsing="false" prefHeight="60.0" prefWidth="59.0" text="Fire Fighters" />
-            <Button fx:id="hospital" mnemonicParsing="false" prefHeight="60.0" prefWidth="60.0" text="Hospital" />
-            <Button fx:id="park" mnemonicParsing="false" prefHeight="60.0" prefWidth="49.0" text="Park" />
-            <Button fx:id="rubbishDump" mnemonicParsing="false" prefHeight="60.0" prefWidth="70.0" text="Rubbish Dump" />
-            <Button fx:id="stadium" mnemonicParsing="false" prefHeight="60.0" prefWidth="61.0" text="Stadium" />
-            <Button fx:id="casino" mnemonicParsing="false" prefHeight="60.0" prefWidth="54.0" text="Casino" />
+            <Button fx:id="backEdifice" mnemonicParsing="false" onAction="#back" prefHeight="60.0" prefWidth="45.0" text="Back" />
+            <Button fx:id="road" mnemonicParsing="false" onAction="#buildRoad" prefHeight="60.0" prefWidth="54.0" text="Road" />
+            <Button fx:id="residential" mnemonicParsing="false" onAction="#buildResidential" prefHeight="60.0" prefWidth="75.0" text="Residential" />
+            <Button fx:id="factory" mnemonicParsing="false" onAction="#buildFactory" prefHeight="60.0" prefWidth="55.0" text="Factory" />
+            <Button fx:id="shoppingCenter" mnemonicParsing="false" onAction="#buildShoppingCenter" prefHeight="60.0" prefWidth="71.0" text="Shopping Center" />
+            <Button fx:id="coalPowerPlant" mnemonicParsing="false" onAction="#buildCoalPowerPlant" prefHeight="60.0" prefWidth="68.0" text="Coal Power Plant" />
+            <Button fx:id="windTurbine" mnemonicParsing="false" onAction="#buildWindTurbine" prefHeight="60.0" prefWidth="62.0" text="Wind Turbine" />
+            <Button fx:id="waterTower" mnemonicParsing="false" onAction="#buildWaterTower" prefHeight="60.0" prefWidth="66.0" text="Water Tower" />
+            <Button fx:id="policeStation" mnemonicParsing="false" onAction="#buildPoliceStation" prefHeight="60.0" prefWidth="58.0" text="Police Station" />
+            <Button fx:id="fireFighters" mnemonicParsing="false" onAction="#buildFireFighters" prefHeight="60.0" prefWidth="59.0" text="Fire Fighters" />
+            <Button fx:id="hospital" mnemonicParsing="false" onAction="#buildHospital" prefHeight="60.0" prefWidth="60.0" text="Hospital" />
+            <Button fx:id="park" mnemonicParsing="false" onAction="#buildPark" prefHeight="60.0" prefWidth="49.0" text="Park" />
+            <Button fx:id="rubbishDump" mnemonicParsing="false" onAction="#buildRubbishDump" prefHeight="60.0" prefWidth="70.0" text="Rubbish Dump" />
+            <Button fx:id="stadium" mnemonicParsing="false" onAction="#buildStadium" prefHeight="60.0" prefWidth="61.0" text="Stadium" />
+            <Button fx:id="casino" mnemonicParsing="false" onAction="#buildCasino" prefHeight="60.0" prefWidth="54.0" text="Casino" />
          </children>
       </HBox>
-      <Slider fx:id="vScroll" disable="true" layoutX="919.0" layoutY="210.0" max="600.0" opacity="0.0" orientation="VERTICAL" prefHeight="235.0" prefWidth="14.0" />
-      <Slider fx:id="hScroll" disable="true" layoutX="330.0" layoutY="672.0" max="900.0" opacity="0.0" prefHeight="14.0" prefWidth="235.0" />
+      <Slider fx:id="vScroll" disable="true" layoutX="845.0" layoutY="182.0" max="600.0" opacity="0.0" orientation="VERTICAL" prefHeight="235.0" prefWidth="14.0" />
+      <Slider fx:id="hScroll" disable="true" layoutX="332.0" layoutY="525.0" max="900.0" opacity="0.0" prefHeight="14.0" prefWidth="235.0" />
    </children>
 </AnchorPane>

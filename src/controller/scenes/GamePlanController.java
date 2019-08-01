@@ -15,9 +15,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-//import javafx.stage.Modality;
-//import javafx.stage.Stage;
-//import view.scenecreator.ResourcesMenuLauncher;
+import javafx.stage.Stage;
+import view.scenecreator.ResourcesMenuLauncher;
 
 /**
  * Controller of the view GamePlan.
@@ -133,7 +132,10 @@ public class GamePlanController {
      */
     @FXML
     public void buildNewEdifice(final ActionEvent event) {
-
+        this.hBoxButton.setVisible(false);
+        this.hBoxButton.setDisable(true);
+        this.hBoxEdifice.setVisible(true);
+        this.hBoxEdifice.setDisable(false);
     }
 
     /**
@@ -179,9 +181,7 @@ public class GamePlanController {
      */
     @FXML
     public void openResourcesMenu(final ActionEvent event) {
-        //ResourcesMenuLauncher resourceMenu = new ResourcesMenuLauncher(new Stage());
-        //initModality(Modality.APPLICATION_MODAL);
-        //resourceMenu.showAndWait();
+        new ResourcesMenuLauncher(new Stage());
     }
 
     /**
@@ -245,5 +245,143 @@ public class GamePlanController {
     @FXML
     public void mouseReleased(final MouseEvent event) {
         this.imageMap.setCursor(Cursor.OPEN_HAND);
+    }
+
+    /**
+     * What happens when i click on the button 'backEdifice'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void back(final ActionEvent event) {
+        this.hBoxButton.setVisible(true);
+        this.hBoxButton.setDisable(false);
+        this.hBoxEdifice.setVisible(false);
+        this.hBoxEdifice.setDisable(true);
+    }
+
+    /**
+     * What happens when i click on the button 'casino'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildCasino(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'coalPowerPlant'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildCoalPowerPlant(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'factory'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildFactory(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'fireFighters'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildFireFighters(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'hospital'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildHospital(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'park'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildPark(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'policeStation'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildPoliceStation(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'residential'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildResidential(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'road'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildRoad(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'rubbishDump'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildRubbishDump(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'shoppingCenter'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildShoppingCenter(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'stadium'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildStadium(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'waterTower'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildWaterTower(final ActionEvent event) {
+
+    }
+
+    /**
+     * What happens when i click on the button 'windTurbine'.
+     * @param event     The click of the mouse
+     */
+    @FXML
+    public void buildWindTurbine(final ActionEvent event) {
+
     }
 }
