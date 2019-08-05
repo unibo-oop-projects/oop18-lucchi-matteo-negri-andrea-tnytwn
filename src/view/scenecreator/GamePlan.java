@@ -4,7 +4,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import utility.SystemPropertiesHelper;
 
@@ -22,7 +24,17 @@ public class GamePlan {
     public GamePlan(final ActionEvent event) {
         try {
             final AnchorPane root = (AnchorPane) FXMLLoader.load(getClass().getResource("/view/scenes/GameMap.fxml"));
-            final Scene scene = new Scene(root, (double) (SystemPropertiesHelper.WIDTH_RESOLUTION / 3) * 2, (double) (SystemPropertiesHelper.HEIGHT_RESOLUTION / 4) * 3);
+            root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
+            root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            root.getChildren().get(3).setVisible(false);
+            root.getChildren().get(3).setDisable(false);
+            final GridPane gridMap = (GridPane) root.getChildren().get(0);
+            final ImageView map = (ImageView) root.getChildren().get(1);
+            map.setFitWidth((double) (SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION / 4) * 3);
+            gridMap.setPrefWidth((double) (SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION / 4) * 3);
+            map.setFitHeight((double) (SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 4) * 3);
+            gridMap.setPrefHeight((double) (SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 4) * 3);
+            final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             final Stage gamePlan = new Stage();
             gamePlan.setTitle("Tiny Town");
             gamePlan.setScene(scene);

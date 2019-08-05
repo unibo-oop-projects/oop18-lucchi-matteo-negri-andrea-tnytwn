@@ -8,7 +8,7 @@ import java.awt.Toolkit;
 public final class SystemPropertiesHelper {
 
     /**
-     * The widht resolution.
+     * The width resolution.
      */
     public static final int WIDTH_RESOLUTION = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth();
 
@@ -17,7 +17,16 @@ public final class SystemPropertiesHelper {
      */
     public static final int HEIGHT_RESOLUTION = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight();
 
-    private SystemPropertiesHelper() {
+    /**
+     * The preferred width resolution.
+     */
+    public static final int PREFERRED_WIDTH_RESOLUTION = (WIDTH_RESOLUTION / 3) * 2;
 
+    /**
+     * The preferred width resolution.
+     */
+    public static final int PREFERRED_HEIGHT_RESOLUTION = (HEIGHT_RESOLUTION / 4) * 3;
+
+    private SystemPropertiesHelper() {
     }
 }

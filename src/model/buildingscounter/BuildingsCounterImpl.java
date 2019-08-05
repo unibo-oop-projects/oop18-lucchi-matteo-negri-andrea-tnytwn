@@ -19,7 +19,7 @@ public class BuildingsCounterImpl implements BuildingsCounter {
     public BuildingsCounterImpl() {
         buildingsCounterMap = new TreeMap<>();
         Arrays.asList(BuildingName.values()).forEach(n -> {
-            buildingsCounterMap.put(n, 0);
+            buildingsCounterMap.put(n, Integer.valueOf(0));
         });
     }
 

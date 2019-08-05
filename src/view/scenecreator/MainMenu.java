@@ -19,8 +19,10 @@ public class MainMenu {
     public MainMenu(final Stage stage) {
         try {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/Menu.fxml"));
-            final Scene scene = new Scene(root, (double) (SystemPropertiesHelper.WIDTH_RESOLUTION / 3) * 2, (double) (SystemPropertiesHelper.HEIGHT_RESOLUTION / 4) * 3);
-            scene.getStylesheets().add(getClass().getResource("/view/style/style.css").toExternalForm());
+            root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
+            root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            scene.getStylesheets().add(getClass().getResource("/view/style/MainStyle.css").toExternalForm());
             stage.setScene(scene);
             stage.setResizable(false);
             stage.show();
