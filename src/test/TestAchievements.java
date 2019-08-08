@@ -22,7 +22,7 @@ class TestAchievements {
     }
 
     @Test
-    public void unlockAchievements() {
+    public void unlockServiziPerTutti() {
         game = GameImpl.getGameImpl();
         game.createBuilding(new Building(BuildingName.VIGILI_DEL_FUOCO, 1000, 3, "s", Status.UNLOCKED), new Pair<Integer, Integer>(1, 1));
         assertFalse(game.getAchievements().get(1).isUnlock());
@@ -32,5 +32,4 @@ class TestAchievements {
         assertTrue(game.getAchievements().get(1).isUnlock());
         assertFalse(game.getAchievements().get(0).isUnlock());
     }
-
 }

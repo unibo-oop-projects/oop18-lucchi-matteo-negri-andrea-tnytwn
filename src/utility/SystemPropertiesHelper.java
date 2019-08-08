@@ -27,6 +27,11 @@ public final class SystemPropertiesHelper {
      */
     public static final int PREFERRED_HEIGHT_RESOLUTION = (HEIGHT_RESOLUTION / 4) * 3;
 
+    /**
+     * The default spacing between buttons.
+     */
+    public static final int DEFAULT_SPACING = PREFERRED_HEIGHT_RESOLUTION / 16;
+
     private SystemPropertiesHelper() {
     }
 }

@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
@@ -12,7 +13,6 @@ import utility.SystemPropertiesHelper;
 
 /**
  * 
- *
  */
 public class GamePlan {
 
@@ -35,6 +35,11 @@ public class GamePlan {
             map.setFitHeight((double) (SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 4) * 3);
             gridMap.setPrefHeight((double) (SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 4) * 3);
             final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            scene.setOnKeyReleased(e -> {
+                if (e.getCode() == KeyCode.ESCAPE) {
+                    new PauseMenu();
+                }
+            });
             final Stage gamePlan = new Stage();
             gamePlan.setTitle("Tiny Town");
             gamePlan.setScene(scene);

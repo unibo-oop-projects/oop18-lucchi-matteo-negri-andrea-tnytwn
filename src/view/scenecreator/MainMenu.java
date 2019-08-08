@@ -3,6 +3,7 @@ package view.scenecreator;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import utility.SystemPropertiesHelper;
 
@@ -21,6 +22,8 @@ public class MainMenu {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/Menu.fxml"));
             root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
             root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            final VBox buttons = (VBox) root.getChildren().get(1);
+            buttons.setSpacing((double) SystemPropertiesHelper.DEFAULT_SPACING);
             final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             scene.getStylesheets().add(getClass().getResource("/view/style/MainStyle.css").toExternalForm());
             stage.setScene(scene);
