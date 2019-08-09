@@ -5,7 +5,7 @@ import javafx.util.Pair;
 /**
  * This enumerator contains all the type of buildings in the game.
  */
-public enum BuildingType {
+public enum ConstructionType {
     /**
      * A simple residential zone.
      */
@@ -132,7 +132,7 @@ public enum BuildingType {
      * @param welfare
      *          SUSPENDED. The size of the surrounding area affected by this building's welfare bonus.
      */
-    BuildingType(final String type, final int cost, final int money, final int energy, final int water, final int population, final Pair<Integer, Integer> pollution, final Pair<Integer, Integer> welfare, final String description, final String spritePath) {
+    ConstructionType(final String type, final int cost, final int money, final int energy, final int water, final int population, final Pair<Integer, Integer> pollution, final Pair<Integer, Integer> welfare, final String description, final String spritePath) {
         this.type = type;
         this.cost = cost;
         this.moneyProduction = money;
