@@ -3,7 +3,7 @@ package model.demand;
 import java.util.Map;
 import java.util.Optional;
 
-import model.buildings.BuildingName;
+import model.building.ConstructionType;
 import model.resources.ResourceType;
 
 /**
@@ -12,7 +12,7 @@ import model.resources.ResourceType;
 public class DemandImpl implements Demand {
 
     private final Optional<Map<ResourceType, Integer>> requiredResources;
-    private final Optional<Map<BuildingName, Integer>> requiredBuildings;
+    private final Optional<Map<ConstructionType, Integer>> requiredBuildings;
 
     /**
      * 
@@ -21,7 +21,7 @@ public class DemandImpl implements Demand {
      * @param buildings
      *          list of necessary buildings
      */
-    public DemandImpl(final Map<ResourceType, Integer> resources, final Map<BuildingName, Integer> buildings) {
+    public DemandImpl(final Map<ResourceType, Integer> resources, final Map<ConstructionType, Integer> buildings) {
         this.requiredResources = Optional.ofNullable(resources);
         this.requiredBuildings = Optional.ofNullable(buildings);
     }
@@ -40,7 +40,7 @@ public class DemandImpl implements Demand {
      * @see model.demand.Demand#getBuildings()
      */
     @Override
-    public Optional<Map<BuildingName, Integer>> getBuildings() {
+    public Optional<Map<ConstructionType, Integer>> getBuildings() {
         return this.requiredBuildings;
     }
 }

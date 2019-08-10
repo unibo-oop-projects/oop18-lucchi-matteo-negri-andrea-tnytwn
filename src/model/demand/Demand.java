@@ -3,7 +3,7 @@ package model.demand;
 import java.util.Map;
 import java.util.Optional;
 
-import model.buildings.BuildingName;
+import model.building.ConstructionType;
 import model.resources.ResourceType;
 
 /**
@@ -25,5 +25,5 @@ public interface Demand {
      * @return
      *          a Map with the required buildings
      */
-    Optional<Map<BuildingName, Integer>> getBuildings();
+    Optional<Map<ConstructionType, Integer>> getBuildings();
 }

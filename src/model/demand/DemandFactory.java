@@ -2,7 +2,7 @@ package model.demand;
 
 import java.util.Map;
 
-import model.buildings.BuildingName;
+import model.building.ConstructionType;
 import model.resources.ResourceType;
 
 /**
@@ -27,7 +27,7 @@ public interface DemandFactory {
      * @return
      *          the Demand object
      */
-    Demand createDemandOfBuildings(Map<BuildingName, Integer> buildings);
+    Demand createDemandOfBuildings(Map<ConstructionType, Integer> buildings);
 
     /**
      * The method allows the creation of a Demand for an objective/achievement that require both resources and buildings to be unlocked.
@@ -39,5 +39,5 @@ public interface DemandFactory {
      * @return
      *          the Demand object
      */
-    Demand createCompleteDemand(Map<ResourceType, Integer> resources, Map<BuildingName, Integer> buildings);
+    Demand createCompleteDemand(Map<ResourceType, Integer> resources, Map<ConstructionType, Integer> buildings);
 }
