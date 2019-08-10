@@ -8,8 +8,7 @@ import javafx.stage.Stage;
 import utility.SystemPropertiesHelper;
 
 /**
- * 
- *
+ * This class creates the view of the Main Menu.
  */
 public class MainMenu {
 

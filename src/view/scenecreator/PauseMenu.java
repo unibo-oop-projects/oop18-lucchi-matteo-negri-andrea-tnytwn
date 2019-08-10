@@ -9,13 +9,13 @@ import javafx.stage.Stage;
 import utility.SystemPropertiesHelper;
 
 /**
- *
+ * This class creates the view of the Pause Menu.
  */
 public class PauseMenu {
 
-/**
- * 
- */
+    /**
+     * Constructor of the class.
+     */
     public PauseMenu() {
         try {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/Pause.fxml"));

@@ -12,7 +12,7 @@ import javafx.stage.Stage;
 import utility.SystemPropertiesHelper;
 
 /**
- * 
+ * This class creates the view of the Game Map.
  */
 public class GamePlan {
 

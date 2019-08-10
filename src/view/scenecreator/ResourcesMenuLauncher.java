@@ -7,8 +7,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 /**
- * 
- *
+ * This class creates the view of the Resources Menu.
  */
 public class ResourcesMenuLauncher {
 
