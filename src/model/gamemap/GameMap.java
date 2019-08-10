@@ -5,41 +5,48 @@ import javafx.util.Pair;
 import model.building.Construction;
 
 /**
- * Interface used to indicate the methods of the game map class.
+ * Interface of the Game Map.
  */
 public interface GameMap {
 
-    /**
-     * Getter for obtain the map of the game.
-     * @return the grid of the map.
-     */
-    Map<Pair<Integer, Integer>, Construction> getGrid();
 
     /**
-     * Getter for obtain the coordinates of a specific building.
-     * @param edifice   the building from which we want to get the coordinates.
-     * 
-     * @return  the coordinate of the building.
+     * Getter of the Game Map.
+     * @return
+     *          the Game Map.
      */
-    Pair<Integer, Integer> getCoordinate(Construction edifice);
+    Map<Pair<Integer, Integer>, Construction> getMap();
 
     /**
-     * Method for add a building in the map of the game.
-     * @param build   the building to be inserted in the map.
-     * 
-     * @param coordinateX       coordinate x of the grid.
-     * 
-     * @param coordinateY       coordinate y of the grid.
+     * Method that allows the placement of a new building in the Game Map.
+     * @param build
+     *          the new building to add to the Game Map.
      */
-    void addBuilding(Construction build, int coordinateY, int coordinateX);
+    void addBuilding(Construction build);
 
     /**
-     * Method for delete a building from the map of the game.
-     * @param edifice   the building to be insert in the map.
-     * 
-     * @param coordinateY       coordinate y of the grid.
-     * 
-     * @param coordinateX       coordinate x of the grid.
+     * Method that allows the removal of an existing building from the Game Map.
+     * @param build
+     *          the building to remove from the Game Map.
      */
-    void deleteBuilding(Construction edifice, int coordinateY, int coordinateX);
+    void deleteBuilding(Construction build);
+
+    /**
+     * Method that checks if a position of the Game Map is occupied or not.
+     * @param position
+     *          the position to check.
+     * @return
+     *          true:   if the position is free.
+     *          false:  if the position is occupied.
+     */
+    boolean isBuilding(Pair<Integer, Integer> position);
+
+    /**
+     * Method that return the building present in a cell of the Game Map.
+     * @param position
+     *          the cell occupied by a building.
+     * @return
+     *          the building present in the cell.
+     */
+    Construction getBuilding(Pair<Integer, Integer> position);
 }
