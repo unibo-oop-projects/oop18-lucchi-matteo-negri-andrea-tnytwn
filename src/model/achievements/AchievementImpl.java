@@ -3,7 +3,7 @@ package model.achievements;
 import java.util.List;
 import java.util.Map;
 
-import model.buildings.BuildingName;
+import model.building.ConstructionType;
 import model.buildingscounter.BuildingsCounter;
 import model.demand.Demand;
 import model.game.Game;
@@ -100,7 +100,7 @@ public class AchievementImpl implements Achievement, Observer {
     }
 
     /**
-     * 
+     * This method checks if the required building are present.
      * @param counter
      *          the Buildings counter
      * @return
@@ -108,7 +108,7 @@ public class AchievementImpl implements Achievement, Observer {
      *          false:  if not
      */
     private boolean checkBuildings(final BuildingsCounter counter) {
-        for (final Map.Entry<BuildingName, Integer> demand : this.request.getBuildings().get().entrySet()) {
+        for (final Map.Entry<ConstructionType, Integer> demand : this.request.getBuildings().get().entrySet()) {
             if (counter.getNumberOf(demand.getKey()) != demand.getValue()) {
                 return false;
             }
@@ -117,7 +117,7 @@ public class AchievementImpl implements Achievement, Observer {
     }
 
     /**
-     * 
+     * This method checks if the required quantities of the resources have been reached.
      * @param resources
      *          List of city's resources (money, water, energy)
      * @param population

@@ -3,7 +3,7 @@ package model.achievements;
 import model.demand.Demand;
 
 /**
- *
+ * Interface of the AchievementFactory.
  */
 public interface AchievementFactory {
 

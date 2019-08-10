@@ -14,7 +14,7 @@ public interface Achievement extends Observer {
     AchievementType getType();
 
     /**
-     * 
+     * The method return the name of the achievement.
      * @return
      *          the name of the achievement
      */

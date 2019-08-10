@@ -6,14 +6,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import model.buildings.BuildingName;
+import model.building.ConstructionType;
 import model.demand.DemandFactory;
 import model.demand.DemandFactoryImpl;
 import model.resources.ResourceType;
 
 
 /**
- *
+ * This class is used to create the achievements at the start of the game.
  */
 public final class AchievementCreatorUtils {
 
@@ -21,7 +21,7 @@ public final class AchievementCreatorUtils {
     }
 
     /**
-     * 
+     * The method create the reachable achievement during the game.
      * @return
      *          list of reachable achievements
      */
@@ -30,7 +30,7 @@ public final class AchievementCreatorUtils {
         final DemandFactory demandCreator = new DemandFactoryImpl();
         final AchievementFactory achievementCreator = new AchievementFactoryImpl();
         final Map<ResourceType, Integer> resTmp = new HashMap<>();
-        final Map<BuildingName, Integer> bldTmp = new HashMap<>();
+        final Map<ConstructionType, Integer> bldTmp = new HashMap<>();
 
         /*
          * Creation of "Città popolata" achievement
@@ -42,10 +42,19 @@ public final class AchievementCreatorUtils {
         /*
          * Creation of "Servizi per tutti!" achievement
          */
-        bldTmp.put(BuildingName.OSPEDALE, Integer.valueOf(1));
-        bldTmp.put(BuildingName.STAZIONE_POLIZIA, Integer.valueOf(1));
-        bldTmp.put(BuildingName.VIGILI_DEL_FUOCO, Integer.valueOf(1));
+        bldTmp.put(ConstructionType.OSPEDALE, Integer.valueOf(1));
+        bldTmp.put(ConstructionType.POLIZIA, Integer.valueOf(1));
+        bldTmp.put(ConstructionType.POMPIERI, Integer.valueOf(1));
         achievements.add(achievementCreator.createAchievement("Servizi per tutti!",
+                demandCreator.createDemandOfBuildings(bldTmp.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))),
+                AchievementType.BUILDINGS));
+
+        /*
+         * Creation of "Sano come un pesce" achievement
+         */
+        bldTmp.clear();
+        bldTmp.put(ConstructionType.OSPEDALE, Integer.valueOf(1));
+        achievements.add(achievementCreator.createAchievement("Sano come un pesce",
                 demandCreator.createDemandOfBuildings(bldTmp.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))),
                 AchievementType.BUILDINGS));
 

@@ -3,7 +3,7 @@ package model.achievements;
 import model.demand.Demand;
 
 /**
- *
+ * This class is used to implements a factory that allows the Achievements creation.
  */
 public class AchievementFactoryImpl implements AchievementFactory {
 
