@@ -10,9 +10,8 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.util.Pair;
 import model.achievements.Achievement;
 import model.achievements.AchievementCreatorUtils;
-import model.buildings.Building;
-import model.buildings.BuildingName;
-import model.buildings.Residential;
+import model.building.Building;
+import model.building.Construction;
 import model.buildingscounter.BuildingsCounter;
 import model.buildingscounter.BuildingsCounterImpl;
 import model.gamemap.GameMap;
@@ -71,32 +70,32 @@ public final class GameImpl implements Game {
     /**
      * The daily money income.
      */
-    private SimpleIntegerProperty moneyIncome;
+    private final SimpleIntegerProperty moneyIncome;
 
     /**
      * The daily money cost.
      */
-    private SimpleIntegerProperty moneyCost;
+    private final SimpleIntegerProperty moneyCost;
 
     /**
      * The daily water income.
      */
-    private SimpleIntegerProperty waterIncome;
+    private final SimpleIntegerProperty waterIncome;
 
     /**
      * The daily water cost.
      */
-    private SimpleIntegerProperty waterCost;
+    private final SimpleIntegerProperty waterCost;
 
     /**
      * The daily energy income.
      */
-    private SimpleIntegerProperty energyIncome;
+    private final SimpleIntegerProperty energyIncome;
 
     /**
      * The daily energy cost.
      */
-    private SimpleIntegerProperty energyCost;
+    private final SimpleIntegerProperty energyCost;
 
     /**
      * The duration of single day in milliseconds.
@@ -239,36 +238,62 @@ public final class GameImpl implements Game {
         return res;
     }
 
-    /*
-     * (non-Javadoc)
-     * @see model.game.Game#createBuilding(model.buildings.Building, javafx.util.Pair)
-     */
     @Override
-    public void createBuilding(final Building build, final Pair<Integer, Integer> position) {
-        /*ML: Must consult Andrea Scarpellini first.*/
-        //ML: "Must add changes to the daily incomes and costs"
-        this.money.decrease(build.getCost());
+    public void createBuilding(final Construction build, final Pair<Integer, Integer> position) {
+        //Must control the position on the Map
+
+        //Like:   this.map.checkIfPossible(ConstructionType ct, Pair<Integer, Integer> pos)
+
+
+
+        this.money.decrease(build.getType().getCost());
         this.map.addBuilding(build, position.getKey(), position.getValue());
-        this.counter.addBuilding(BuildingName.valueOf(build.getName()));
+        if (build.getType().getMoneyProduction() > 0) {
+            this.moneyIncome.add(build.getType().getMoneyProduction());
+        } else {
+            this.moneyCost.add(-build.getType().getMoneyProduction());
+        }
+        if (build.getType().getWaterInfluence() > 0) {
+            this.waterIncome.add(build.getType().getWaterInfluence());
+        } else {
+            this.waterCost.add(-build.getType().getWaterInfluence());
+        }
+        if (build.getType().getEnergyInfluence() > 0) {
+            this.energyIncome.add(build.getType().getEnergyInfluence());
+        } else {
+            this.energyCost.add(-build.getType().getEnergyInfluence());
+        }
+        this.population.add(build.getType().getPopulationHousingCapacity());
+        this.counter.addBuilding(build.getType());
         for (final Achievement a : this.achievements) {
             final boolean unlock = a.isUnlock();
             if (!unlock) {
                 a.update(this);
             }
         }
-        //ML: "Must add changes to the daily incomes and costs"
     }
 
-    /*
-     * (non-Javadoc)
-     * @see model.game.Game#demolishBuilding(model.buildings.Building)
-     */
     @Override
-    public void demolishBuilding(final Building build) {
+    public void demolishBuilding(final Construction build) {
         this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
-        this.money.add(build.getCost() / 2);
-        this.counter.removeBuilding(BuildingName.valueOf(build.getName()));
-        //ML: "Must add changes to the daily incomes and costs"
+        this.money.add(build.getType().getCost() / 2);
+        if (build.getType().getMoneyProduction() > 0) {
+            this.moneyIncome.add(-build.getType().getMoneyProduction());
+        } else {
+            this.moneyCost.add(build.getType().getMoneyProduction());
+        }
+        if (build.getType().getWaterInfluence() > 0) {
+            this.waterIncome.add(-build.getType().getWaterInfluence());
+        } else {
+            this.waterCost.add(build.getType().getWaterInfluence());
+        }
+        if (build.getType().getEnergyInfluence() > 0) {
+            this.energyIncome.add(-build.getType().getEnergyInfluence());
+        } else {
+            this.energyCost.add(build.getType().getEnergyInfluence());
+        }
+        this.population.add(-build.getType().getPopulationHousingCapacity());
+        this.counter.removeBuilding(build.getType());
     } 
 
     /*
@@ -276,7 +301,7 @@ public final class GameImpl implements Game {
      * @see model.game.Game#getBuildingWelfare(model.buildings.Residential)
      */
     @Override
-    public Welfare getBuildingWelfare(final Residential res) {
+    public Welfare getBuildingWelfare(final Building res) {
         /*Must consult Andrea Scarpellini and Enrico Collina first.*/
         //AS: "OK, I understood what I have to do but where I have to put the values?"
         /*ML: "it isn't decided yet"*/

@@ -4,6 +4,7 @@ import javafx.util.Pair;
 import java.util.Map;
 import java.util.LinkedHashMap;
 
+import model.building.Construction;
 import model.buildings.Building;
 
 /**
@@ -11,7 +12,7 @@ import model.buildings.Building;
  */
 public class GameMapImpl implements GameMap {
 
-    private final Map<Pair<Integer, Integer>, Building> planGame;       //The map of the game.
+    private final Map<Pair<Integer, Integer>, Construction> planGame;       //The map of the game.
     private static final int ONE_X_ONE_DIMENSION_XY = 1;        //Dimension building 1x1.
     private static final int THREE_X_THREE_DIMENSION_XY = 3;    //Dimension building 3x3.
     private static final int FIVE_X_FIVE_DIMENSION_XY = 5;      //Dimension building 5x5.
@@ -20,14 +21,14 @@ public class GameMapImpl implements GameMap {
      * Constructor for create GameMap.
      */
     public GameMapImpl() {
-        this.planGame = new LinkedHashMap<Pair<Integer, Integer>, Building>();
+        this.planGame = new LinkedHashMap<Pair<Integer, Integer>, Construction>();
     }
 
     /**
      * Getter for obtain the map of the game.
      * @return  the grid of the map.
      */
-    public Map<Pair<Integer, Integer>, Building> getGrid() {
+    public Map<Pair<Integer, Integer>, Construction> getGrid() {
         return this.planGame;
     }
 
@@ -42,7 +43,7 @@ public class GameMapImpl implements GameMap {
         Pair<Integer, Integer> coordinateB = new Pair<Integer, Integer>(0, 0);
         int coordinateY = 0;
         int coordinateX = 0;
-        for (final Map.Entry<Pair<Integer, Integer>, Building> entry: this.planGame.entrySet()) {
+        for (final Map.Entry<Pair<Integer, Integer>, Construction> entry: this.planGame.entrySet()) {
             if (entry.getValue() == edifice) {
                 if (edifice.getDimension() == ONE_X_ONE_DIMENSION_XY) {
                     coordinateB = entry.getKey();
@@ -72,7 +73,7 @@ public class GameMapImpl implements GameMap {
      * @param coordinateX       coordinate x of the grid.
      * 
      */
-    public void addBuilding(final Building edifice, final int coordinateY, final int coordinateX) {
+    public void addBuilding(final Construction edifice, final int coordinateY, final int coordinateX) {
 
         final boolean control = controlExistBuilding(edifice, coordinateY, coordinateX);
         if (control) {
@@ -136,7 +137,7 @@ public class GameMapImpl implements GameMap {
      * 
      * @return  the control of the exist building.
      */
-    private boolean controlExistBuilding(final Building edifice, final int coordinateY, final int coordinateX) {
+    private boolean controlExistBuilding(final Construction edifice, final int coordinateY, final int coordinateX) {
 
         boolean control = true;
         if (edifice.getDimension() == ONE_X_ONE_DIMENSION_XY

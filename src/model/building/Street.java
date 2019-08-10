@@ -1,4 +1,4 @@
-package model.buildings_ref;
+package model.building;
 
 import javafx.util.Pair;
 

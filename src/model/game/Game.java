@@ -3,8 +3,8 @@ import java.util.List;
 
 import javafx.util.Pair;
 import model.achievements.Achievement;
-import model.buildings.Building;
-import model.buildings.Residential;
+import model.building.Building;
+import model.building.Construction;
 import model.buildingscounter.BuildingsCounter;
 import model.gamemap.GameMap;
 import model.resources.Resource;
@@ -32,18 +32,18 @@ public interface Game {
     /**
      * This method creates a new Building on the Map.
      * @param build
-     *          The Building to be constructed.
+     *          The Construction to be placed on the Map.
      * @param position
      *          Where build is going to be constructed.
      */
-    void createBuilding(Building build, Pair<Integer, Integer> position);
+    void createBuilding(Construction build, Pair<Integer, Integer> position);
 
     /**
      * This method demolish an existing Building.
      * @param build
      *          The building to be demolished.
      */
-    void demolishBuilding(Building build);
+    void demolishBuilding(Construction build);
 
     /**
      * This method shown the Welfare status of a Residential Building.
@@ -52,7 +52,7 @@ public interface Game {
      * @return Welfare
      *          The current status of welfare of this residential building.
      */
-    Welfare getBuildingWelfare(Residential res);
+    Welfare getBuildingWelfare(Building res);
 
     /**
      * This method return the current status of the city Welfare.

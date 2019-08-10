@@ -1,4 +1,4 @@
-package model.buildings_ref;
+package model.building;
 
 import javafx.util.Pair;
 
@@ -28,5 +28,5 @@ public interface Construction {
      *          true: if the building is locked and unable to produce or consume resources.
      *          false: if the building is doing fine.
      */
-    boolean isLocked(); 
+    boolean isLocked();
 }
