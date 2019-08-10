@@ -5,7 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
 /**
- *
+ * Controller of the view PauseMenu.
  */
 public class PauseMenuController {
 

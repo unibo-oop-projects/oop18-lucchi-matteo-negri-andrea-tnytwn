@@ -1,9 +1,5 @@
 package controller.scenes;
 
-/**
- * Sample Skeleton for 'Menu.fxml' Controller Class
- */
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

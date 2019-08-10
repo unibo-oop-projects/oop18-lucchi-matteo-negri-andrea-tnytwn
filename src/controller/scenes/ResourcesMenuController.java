@@ -17,7 +17,7 @@ import model.game.GameImpl;
 import model.resources.Resource;
 
 /**
- *
+ * Controller of the view ResourcesMenuLauncher.
  */
 public class ResourcesMenuController implements Initializable {
 

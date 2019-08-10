@@ -1,9 +1,5 @@
 package controller.scenes;
 
-/**
- * Sample Skeleton for 'GameMap.fxml' Controller Class
- */
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Rectangle2D;
