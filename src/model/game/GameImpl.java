@@ -241,13 +241,9 @@ public final class GameImpl implements Game {
     @Override
     public void createBuilding(final Construction build, final Pair<Integer, Integer> position) {
         //Must control the position on the Map
-
         //Like:   this.map.checkIfPossible(ConstructionType ct, Pair<Integer, Integer> pos)
-
-
-
         this.money.decrease(build.getType().getCost());
-        this.map.addBuilding(build, position.getKey(), position.getValue());
+        this.map.addBuilding(build);
         if (build.getType().getMoneyProduction() > 0) {
             this.moneyIncome.add(build.getType().getMoneyProduction());
         } else {
@@ -275,7 +271,7 @@ public final class GameImpl implements Game {
 
     @Override
     public void demolishBuilding(final Construction build) {
-        this.map.deleteBuilding(build, this.map.getCoordinate(build).getKey(), this.map.getCoordinate(build).getKey());
+        this.map.deleteBuilding(build);
         this.money.add(build.getType().getCost() / 2);
         if (build.getType().getMoneyProduction() > 0) {
             this.moneyIncome.add(-build.getType().getMoneyProduction());
