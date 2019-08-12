@@ -20,9 +20,6 @@ public class MainMenuController {
     @FXML // fx:id="logo"
     private ImageView logo; // Value injected by FXMLLoader
 
-    @FXML // fx:id="option"
-    private Button options; // Value injected by FXMLLoader
-
     /**
      * 
      * @param event

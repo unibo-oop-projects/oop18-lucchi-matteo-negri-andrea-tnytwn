@@ -69,7 +69,7 @@ public enum ConstructionType {
     /**
      * A common road.
      */
-    STRADA("Strada", -10, 0, 0, 0, 0, null, null, "Una semplice strada che collega gli edifici della città", "/view/icons/image/HorizzontalStreet.png");
+    STRADA("Strada", -10, 0, 0, 0, 0, null, null, "Una semplice strada che collega gli edifici della città", "/view/icons/image/Street.png");
 
     /**
      * The formal name of the building.
