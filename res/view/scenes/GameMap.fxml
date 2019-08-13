@@ -55,7 +55,7 @@
    <left>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="lowResidential" mnemonicParsing="false">
+            <Button fx:id="lowResidential" mnemonicParsing="false" onAction="#buildLowResidential">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -64,7 +64,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="mediumResidential" mnemonicParsing="false">
+            <Button fx:id="mediumResidential" mnemonicParsing="false" onAction="#buildMediumResidential">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -73,7 +73,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="highResidential" mnemonicParsing="false">
+            <Button fx:id="highResidential" mnemonicParsing="false" onAction="#buildHighResidential">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -82,7 +82,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="shoppingCenter" mnemonicParsing="false">
+            <Button fx:id="shoppingCenter" mnemonicParsing="false" onAction="#buildShoppingCenter">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -91,7 +91,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="factory" mnemonicParsing="false">
+            <Button fx:id="factory" mnemonicParsing="false" onAction="#buildFactory">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -100,7 +100,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="powerPlant" mnemonicParsing="false">
+            <Button fx:id="powerPlant" mnemonicParsing="false" onAction="#buildPowerPlant">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -109,7 +109,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="windTurbine" mnemonicParsing="false">
+            <Button fx:id="windTurbine" mnemonicParsing="false" onAction="#buildWindTurbine">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -118,7 +118,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="waterTower" mnemonicParsing="false">
+            <Button fx:id="waterTower" mnemonicParsing="false" onAction="#buildWaterTower">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -127,7 +127,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="rubbishDump" mnemonicParsing="false">
+            <Button fx:id="rubbishDump" mnemonicParsing="false" onAction="#buildRubbishDump">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -136,7 +136,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="fireFighters" mnemonicParsing="false">
+            <Button fx:id="fireFighters" mnemonicParsing="false" onAction="#buildFireFighters">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -145,7 +145,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="policeStation" mnemonicParsing="false">
+            <Button fx:id="policeStation" mnemonicParsing="false" onAction="#buildPoliceStation">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -154,7 +154,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="hospital" mnemonicParsing="false">
+            <Button fx:id="hospital" mnemonicParsing="false" onAction="#buildHospital">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -163,7 +163,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="casino" mnemonicParsing="false">
+            <Button fx:id="casino" mnemonicParsing="false" onAction="#buildCasino">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -172,7 +172,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="stadium" mnemonicParsing="false">
+            <Button fx:id="stadium" mnemonicParsing="false" onAction="#buildStadium">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -181,7 +181,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="street" mnemonicParsing="false">
+            <Button fx:id="street" mnemonicParsing="false" onAction="#buildStreet">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -190,7 +190,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="park" mnemonicParsing="false">
+            <Button fx:id="park" mnemonicParsing="false" onAction="#buildPark">
                <graphic>
                   <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
                      <image>

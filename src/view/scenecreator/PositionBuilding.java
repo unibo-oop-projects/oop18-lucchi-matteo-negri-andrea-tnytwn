@@ -1,10 +1,15 @@
 package view.scenecreator;
 
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.control.Label;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import model.building.ConstructionType;
 import utility.SystemPropertiesHelper;
 
 /**
@@ -15,11 +20,15 @@ public class PositionBuilding {
     /**
      * 
      */
-    public PositionBuilding() {
+    public PositionBuilding(final ConstructionType type) {
         try {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/PositionBuilding.fxml"));
             root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
             root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            final Label labelType = (Label) ((HBox) ((VBox) root.getChildren().get(1)).getChildren().get(0)).getChildren().get(1);
+            labelType.setText(" " + type.getType());
+            final Label labelCost = (Label) ((HBox) ((VBox) root.getChildren().get(1)).getChildren().get(1)).getChildren().get(1);
+            labelCost.setText(" " + type.getCost().toString());
 //            final VBox buttons = (VBox) root.getChildren().get(0);
 //            buttons.setSpacing((double) SystemPropertiesHelper.DEFAULT_SPACING);
             final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION / 3, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 3);
