@@ -26,7 +26,6 @@ public class PauseMenuController {
      */
     @FXML
     public void resumeGame(final ActionEvent event) {
-        System.out.println(remainingTime);
         GameImpl.getGameImpl().resumeTime(remainingTime);
         ((Node) (event.getSource())).getScene().getWindow().hide();
     }
