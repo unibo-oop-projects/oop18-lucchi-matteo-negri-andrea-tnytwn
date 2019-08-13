@@ -4,16 +4,21 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 //import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
+import model.building.ConstructionType;
+import model.game.GameImpl;
 import utility.SystemPropertiesHelper;
 
 /**
  * This class creates the view of the Game Map.
  */
 public class GamePlan {
+
 
     /**
      * @param event
@@ -24,13 +29,20 @@ public class GamePlan {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/GameMap.fxml"));
             root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
             root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
-//            final GridPane gridMap = (GridPane) root.getChildren().get(0);
-//            gridMap.setPrefWidth((double) (SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION / 4) * 3);
-//            gridMap.setPrefHeight((double) (SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 4) * 3);
+            final VBox buildingsMenu = (VBox) root.getChildren().get(1);
+            Button btn = (Button) buildingsMenu.getChildren().get(0);
+            buildingsMenu.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            buildingsMenu.setPrefWidth((double) btn.getPrefWidth());
+            buildingsMenu.setSpacing((double) SystemPropertiesHelper.DEFAULT_SPACING / ConstructionType.values().length);
+            final VBox menu = (VBox) root.getChildren().get(2);
+            btn = (Button) menu.getChildren().get(0);
+            menu.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            menu.setPrefWidth((double) btn.getPrefWidth());
+            menu.setSpacing((double) SystemPropertiesHelper.DEFAULT_SPACING);
             final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             scene.setOnKeyReleased(e -> {
                 if (e.getCode() == KeyCode.ESCAPE) {
-                    new PauseMenu();
+                    new PauseMenu(GameImpl.getGameImpl().stopTime());
                 }
             });
             final Stage gamePlan = new Stage();
