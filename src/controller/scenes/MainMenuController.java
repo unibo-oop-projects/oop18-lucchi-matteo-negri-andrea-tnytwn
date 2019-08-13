@@ -21,7 +21,7 @@ public class MainMenuController {
     private ImageView logo; // Value injected by FXMLLoader
 
     /**
-     * 
+     * Close the application.
      * @param event
      *          the click of the mouse
      */
@@ -31,7 +31,7 @@ public class MainMenuController {
     }
 
     /**
-     * 
+     * Start the game.
      * @param event
      *          the click of the mouse
      */

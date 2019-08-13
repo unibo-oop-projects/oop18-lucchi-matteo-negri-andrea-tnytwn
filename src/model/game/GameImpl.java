@@ -187,7 +187,7 @@ public final class GameImpl implements Game {
     public long stopTime() {
         final long timeLeft = this.dailyTask.scheduledExecutionTime();
         this.time.cancel();
-        return timeLeft;
+        return DAY_DURATION - timeLeft;
     }
 
     @Override
