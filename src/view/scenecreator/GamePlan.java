@@ -5,8 +5,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollBar;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 //import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
@@ -29,17 +31,29 @@ public class GamePlan {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/GameMap.fxml"));
             root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
             root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
-            final VBox buildingsMenu = (VBox) root.getChildren().get(1);
-            Button btn = (Button) buildingsMenu.getChildren().get(0);
-            buildingsMenu.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
-            buildingsMenu.setPrefWidth((double) btn.getPrefWidth());
-            buildingsMenu.setSpacing((double) SystemPropertiesHelper.DEFAULT_SPACING / ConstructionType.values().length);
+            final GridPane buildingsMenu = (GridPane) root.getChildren().get(1);
+            final VBox buildings = (VBox) buildingsMenu.getChildren().get(0);
+            Button btn = (Button) buildings.getChildren().get(0);
+            buildingsMenu.getColumnConstraints().get(0).setPrefWidth(btn.getPrefWidth());
+            buildingsMenu.getColumnConstraints().get(0).setPercentWidth(90);
+            buildings.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            buildings.setPrefWidth((double) btn.getPrefWidth());
+            buildings.setSpacing((double) SystemPropertiesHelper.DEFAULT_SPACING / ConstructionType.values().length);
+            final ScrollBar scrollBar = (ScrollBar) buildingsMenu.getChildren().get(1);
+            scrollBar.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            buildingsMenu.getColumnConstraints().get(1).setPercentWidth(10);
             final VBox menu = (VBox) root.getChildren().get(2);
             btn = (Button) menu.getChildren().get(0);
             menu.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             menu.setPrefWidth((double) btn.getPrefWidth());
             menu.setSpacing((double) SystemPropertiesHelper.DEFAULT_SPACING);
             final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+            scrollBar.setMin(0);
+            scrollBar.setMax(100);
+            scrollBar.setVisibleAmount(scrollBar.getVisibleAmount() * 3);
+            scrollBar.valueProperty().addListener(e -> {
+                buildings.setTranslateY(-scrollBar.getValue());
+            });
             scene.setOnKeyReleased(e -> {
                 if (e.getCode() == KeyCode.ESCAPE) {
                     new PauseMenu(GameImpl.getGameImpl().stopTime());
