@@ -56,10 +56,7 @@ public class GameMapImpl implements GameMap {
      */
     @Override
     public boolean isBuilding(final Pair<Integer, Integer> position) {
-        if (this.planGame.containsKey(position)) {
-            return false;
-        }
-        return true;
+        return !this.planGame.containsKey(position);
     }
 
     /*
