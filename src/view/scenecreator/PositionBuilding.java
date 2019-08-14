@@ -1,6 +1,7 @@
 package view.scenecreator;
 
 
+import controller.scenes.PositionBuildingController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
@@ -24,7 +25,9 @@ public class PositionBuilding {
      */
     public PositionBuilding(final ConstructionType type) {
         try {
-            final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/PositionBuilding.fxml"));
+            final FXMLLoader newBuilding = new FXMLLoader(getClass().getResource("/view/scenes/PositionBuilding.fxml"));
+            newBuilding.setController(new PositionBuildingController(type));
+            final BorderPane root = (BorderPane) newBuilding.load();
             root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
             root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             final Label labelType = (Label) ((HBox) ((VBox) root.getChildren().get(1)).getChildren().get(0)).getChildren().get(1);
