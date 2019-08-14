@@ -100,7 +100,7 @@ public final class GameImpl implements Game {
     /**
      * The duration of single day in milliseconds.
      */
-    private static final int DAY_DURATION = 30000;
+    private static final int DAY_DURATION = 60000;
 
     /**
      * How many days have passed in the current Game.
@@ -175,6 +175,7 @@ public final class GameImpl implements Game {
                 this.currentGame.water.add(this.currentGame.waterIncome.get());
                 this.currentGame.energy.decrease(this.currentGame.energyCost.get());
                 this.currentGame.energy.add(this.currentGame.energyIncome.get());
+                GameImpl.getGameImpl().getResources().forEach(x -> System.out.println(x.getName() + x.getValue()));
             } catch (IllegalArgumentException e) {
                 //MOSTRARE SCHERMATA DI ERRORE? INIZIARE FALLIMENTO?
             } finally {
