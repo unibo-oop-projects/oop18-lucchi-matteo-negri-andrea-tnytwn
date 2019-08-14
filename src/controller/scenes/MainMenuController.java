@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
+import model.game.GameImpl;
 import view.scenecreator.GamePlan;
 
 /**
@@ -38,5 +39,6 @@ public class MainMenuController {
     @FXML
     public void startGame(final ActionEvent event) {
         new GamePlan(event);
+        GameImpl.getGameImpl();
     }
 }
