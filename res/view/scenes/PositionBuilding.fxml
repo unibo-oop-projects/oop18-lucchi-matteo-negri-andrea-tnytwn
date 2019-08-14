@@ -1,48 +1,118 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.text.*?>
 <?import javafx.scene.control.*?>
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.BorderPane?>
 
-<BorderPane prefHeight="200.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="200.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scenes.PositionBuildingController">
    <bottom>
       <HBox alignment="BOTTOM_RIGHT" prefHeight="46.0" prefWidth="300.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="confirm" mnemonicParsing="false" text="Conferma" />
-            <Button fx:id="cancel" mnemonicParsing="false" text="Annulla" />
+            <Button fx:id="confirm" mnemonicParsing="false" onAction="#confirmCreation" text="Conferma">
+               <font>
+                  <Font name="Playbill" size="30.0" />
+               </font>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding></Button>
+            <Button fx:id="cancel" mnemonicParsing="false" text="Annulla">
+               <font>
+                  <Font name="Playbill" size="30.0" />
+               </font>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding></Button>
          </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
       </HBox>
    </bottom>
-   <center>
+   <top>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
-            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+            <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Label text="Tipo:" />
-                  <Label fx:id="type" />
+                  <Label prefHeight="40.0" prefWidth="60.0" text="Tipo:">
+                     <font>
+                        <Font name="Playbill" size="30.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding></Label>
+                  <Label fx:id="type" minWidth="250.0">
+                     <font>
+                        <Font name="Playbill" size="30.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding></Label>
+               </children>
+            </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Label prefHeight="40.0" prefWidth="60.0" text="Costo:">
+                     <font>
+                        <Font name="Playbill" size="30.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding></Label>
+                  <Label fx:id="cost" minWidth="250.0">
+                     <font>
+                        <Font name="Playbill" size="30.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding></Label>
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Label text="Costo:" />
-                  <Label fx:id="cost" />
+                  <Label text="X:">
+                     <font>
+                        <Font name="Playbill" size="30.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding></Label>
+                  <TextField fx:id="row" minWidth="220.0" promptText="Numero riga... (1 - 15)">
+                     <font>
+                        <Font name="Playbill" size="30.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding></TextField>
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Label text="X:" />
-                  <TextField fx:id="row" />
-               </children>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
-               <children>
-                  <Label text="Y:" />
-                  <TextField fx:id="column" />
+                  <Label text="Y:">
+                     <font>
+                        <Font name="Playbill" size="30.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding></Label>
+                  <TextField fx:id="column" minWidth="220.0" promptText="Numero colonna... (1 - 20)">
+                     <font>
+                        <Font name="Playbill" size="30.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding></TextField>
                </children>
             </HBox>
          </children>
       </VBox>
-   </center>
+   </top>
 </BorderPane>

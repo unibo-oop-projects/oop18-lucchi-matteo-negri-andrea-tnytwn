@@ -19,6 +19,8 @@ public class PositionBuilding {
 
     /**
      * 
+     * @param type
+     *          type of construction.
      */
     public PositionBuilding(final ConstructionType type) {
         try {
