@@ -102,8 +102,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildLowResidential(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.APPARTAMENTO;
+    public void buildLowResidential(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.APPARTAMENTO;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -112,8 +112,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildMediumResidential(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.CONDOMINIO;
+    public void buildMediumResidential(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.CONDOMINIO;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -122,8 +122,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildHighResidential(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.GRATTACIELO;
+    public void buildHighResidential(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.GRATTACIELO;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -132,8 +132,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildShoppingCenter(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.COMMERCIALE;
+    public void buildShoppingCenter(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.COMMERCIALE;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -142,8 +142,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildFactory(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.FABBRICA;
+    public  void buildFactory(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.FABBRICA;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -152,8 +152,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildPowerPlant(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.TERMOELETTRICA;
+    public void buildPowerPlant(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.TERMOELETTRICA;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -162,8 +162,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildWindTurbine(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.TURBINA;
+    public void buildWindTurbine(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.TURBINA;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -172,8 +172,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildWaterTower(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.IDRICA;
+    public void buildWaterTower(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.IDRICA;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -182,8 +182,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildRubbishDump(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.DISCARICA;
+    public void buildRubbishDump(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.DISCARICA;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -192,8 +192,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildFireFighters(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.POMPIERI;
+    public void buildFireFighters(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.POMPIERI;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -202,8 +202,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildPoliceStation(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.POLIZIA;
+    public void buildPoliceStation(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.POLIZIA;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -212,8 +212,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildHospital(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.OSPEDALE;
+    public void buildHospital(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.OSPEDALE;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -222,8 +222,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildCasino(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.CASINO;
+    public void buildCasino(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.CASINO;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -232,8 +232,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildStadium(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.STADIO;
+    public void buildStadium(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.STADIO;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -242,8 +242,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildStreet(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.STRADA;
+    public void buildStreet(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.STRADA;
         new PositionBuilding(lowResidential);
     }
     /**
@@ -252,8 +252,8 @@ public class GamePlanController {
      *          the click of the mouse
      */
     @FXML
-    void buildPark(final ActionEvent event) {
-        ConstructionType lowResidential = ConstructionType.PARCO;
+    public void buildPark(final ActionEvent event) {
+        final ConstructionType lowResidential = ConstructionType.PARCO;
         new PositionBuilding(lowResidential);
     }
 }
