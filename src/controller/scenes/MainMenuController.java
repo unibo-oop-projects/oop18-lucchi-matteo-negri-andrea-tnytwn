@@ -4,6 +4,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
+/*import javafx.util.Pair;
+import model.building.Building;
+import model.building.ConstructionType;*/
 import model.game.GameImpl;
 import view.scenecreator.GamePlan;
 
@@ -38,7 +41,12 @@ public class MainMenuController {
      */
     @FXML
     public void startGame(final ActionEvent event) {
-        new GamePlan(event);
         GameImpl.getGameImpl();
+        new GamePlan(event);
+        /*GameImpl.getGameImpl().createBuilding(new Building(ConstructionType.APPARTAMENTO, new Pair<Integer, Integer>(1, 1)), new Pair<Integer, Integer>(1, 3));
+        GameImpl.getGameImpl().createBuilding(new Building(ConstructionType.TERMOELETTRICA, new Pair<Integer, Integer>(1, 1)), new Pair<Integer, Integer>(1, 1));
+        GameImpl.getGameImpl().createBuilding(new Building(ConstructionType.IDRICA, new Pair<Integer, Integer>(1, 1)), new Pair<Integer, Integer>(1, 2));
+        GameImpl.getGameImpl().createBuilding(new Building(ConstructionType.FABBRICA, new Pair<Integer, Integer>(1, 1)), new Pair<Integer, Integer>(1, 4));
+        */
     }
 }

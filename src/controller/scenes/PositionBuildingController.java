@@ -61,7 +61,7 @@ public class PositionBuildingController {
             final Pair<Integer, Integer> position = new Pair<>(Integer.parseInt(row.getText()) - 1, Integer.parseInt(column.getText()) - 1);
             final Construction building = new Building(this.typeBuilding, position);
             GameImpl.getGameImpl().createBuilding(building, position);
-            GamePlanController.updateGameMap(building);
+            //GamePlanController.updateGameMap(building);
             ((Node) (event.getSource())).getScene().getWindow().hide();
         } else {
             final Alert error = new Alert(AlertType.ERROR);
