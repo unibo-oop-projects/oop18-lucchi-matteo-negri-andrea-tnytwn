@@ -58,6 +58,10 @@ public final class GameImpl implements Game {
     private final Resource population;
 
     /**
+     * The current number of free workers in the city.
+     */
+    private final Resource freeWorkers;
+    /**
      * The Welfare indicator of the city.
      */
     private final Welfare cityWelfare;
@@ -141,6 +145,7 @@ public final class GameImpl implements Game {
         this.water = new ResourceImpl(ResourceType.WATER, START_WATER);
         this.energy = new ResourceImpl(ResourceType.ENERGY, START_ENERGY);
         this.population = new ResourceImpl(ResourceType.PEOPLE, 0);
+        this.freeWorkers = new ResourceImpl(ResourceType.PEOPLE, 0);
         this.map = new GameMapImpl();
         this.cityWelfare = new WelfareImpl();
         this.counter = new BuildingsCounterImpl();
@@ -254,43 +259,47 @@ public final class GameImpl implements Game {
 
     @Override
     public void createBuilding(final Construction build, final Pair<Integer, Integer> position) {
-        //Must control the position on the Map
-        //Like:   this.map.checkIfPossible(ConstructionType ct, Pair<Integer, Integer> pos)
         if (this.map.isBuilding(position)) {
-            this.money.decrease(build.getType().getCost());
-            this.map.addBuilding(build);
-            if (build.getType().getMoneyProduction() > 0) {
-                this.moneyIncome = new SimpleIntegerProperty(this.moneyIncome.get() + build.getType().getMoneyProduction().intValue());
-            } else {
-                this.moneyCost = new SimpleIntegerProperty(this.moneyIncome.get() - build.getType().getMoneyProduction().intValue());
-            }
-            if (build.getType().getWaterInfluence() > 0) {
-                this.waterIncome = new SimpleIntegerProperty(this.waterIncome.get() + build.getType().getWaterInfluence().intValue());
-            } else {
-                this.waterCost = new SimpleIntegerProperty(this.waterCost.get() - build.getType().getWaterInfluence().intValue());
-            }
-            if (build.getType().getEnergyInfluence() > 0) {
-                this.energyIncome = new SimpleIntegerProperty(this.energyIncome.get() + build.getType().getEnergyInfluence().intValue());
-            } else {
-                this.energyCost = new SimpleIntegerProperty(this.energyCost.get() - build.getType().getEnergyInfluence().intValue());
-            }
-            if (build.getType().getPopulationHousingCapacity() >= 0) {
-                this.population.add(build.getType().getPopulationHousingCapacity());
-            } else {
-                if (!this.population.canBeDecreased(build.getType().getPopulationHousingCapacity())) {
-                    //NOT ENOUGH WORKER EXCEPTION
-                    System.out.println("NOT ENOUGH WORKERS");
+            if (this.money.canBeDecreased(build.getType().getCost())) {
+                if (build.getType().getPopulationHousingCapacity() <= 0 && !this.freeWorkers.canBeDecreased(-build.getType().getPopulationHousingCapacity())) {
+                    System.out.println("NOT ENOUGH WORKERS ERROR MESSAGE");
+                } else {
+                    if (build.getType().getPopulationHousingCapacity() >= 0) {
+                        this.population.add(build.getType().getPopulationHousingCapacity());
+                        this.freeWorkers.add(build.getType().getPopulationHousingCapacity());
+                    } else {
+                        this.freeWorkers.decrease(-build.getType().getPopulationHousingCapacity());
+                    }
+                    this.money.decrease(build.getType().getCost());
+                    this.map.addBuilding(build);
+                    if (build.getType().getMoneyProduction() > 0) {
+                        this.moneyIncome = new SimpleIntegerProperty(this.moneyIncome.get() + build.getType().getMoneyProduction().intValue());
+                    } else {
+                        this.moneyCost = new SimpleIntegerProperty(this.moneyIncome.get() - build.getType().getMoneyProduction().intValue());
+                    }
+                    if (build.getType().getWaterInfluence() > 0) {
+                        this.waterIncome = new SimpleIntegerProperty(this.waterIncome.get() + build.getType().getWaterInfluence().intValue());
+                    } else {
+                        this.waterCost = new SimpleIntegerProperty(this.waterCost.get() - build.getType().getWaterInfluence().intValue());
+                    }
+                    if (build.getType().getEnergyInfluence() > 0) {
+                        this.energyIncome = new SimpleIntegerProperty(this.energyIncome.get() + build.getType().getEnergyInfluence().intValue());
+                    } else {
+                        this.energyCost = new SimpleIntegerProperty(this.energyCost.get() - build.getType().getEnergyInfluence().intValue());
+                    }
+                    this.counter.addBuilding(build.getType());
+                    for (final Achievement a : this.achievements) {
+                        final boolean unlock = a.isUnlock();
+                        if (!unlock) {
+                            a.update(this);
+                        }
+                    }
                 }
-            }
-            this.counter.addBuilding(build.getType());
-            for (final Achievement a : this.achievements) {
-                final boolean unlock = a.isUnlock();
-                if (!unlock) {
-                    a.update(this);
-                }
+            } else {
+                System.out.println("NOT ENOUGH MONEY ERROR MESSAGE");
             }
         } else {
-            System.out.println("Non costruibile");
+            System.out.println("SPACE NOT FREE ERROR MESSAGE");
         }
     }
 
@@ -399,5 +408,12 @@ public final class GameImpl implements Game {
     @Override
     public List<Achievement> getAchievements() {
         return Collections.unmodifiableList(this.achievements);
+    }
+
+    /**
+     * @return the Resource freeWorkers, that indicates the number of free workers of the city.
+     */
+    public Resource getFreeWorkers() {
+        return this.freeWorkers;
     }
 }
