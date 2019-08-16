@@ -17,7 +17,7 @@ public enum ConstructionType {
     /**
      * A large residential zone.
      */
-    GRATTACIELO("Grattacielo", 1800, 90, -90, -45, 100, null, null, "Un grattacielo di grandi dimensioni", "/view/icons/image/Skyscraper"),
+    GRATTACIELO("Grattacielo", 1800, 90, -90, -45, 100, null, null, "Un grattacielo di grandi dimensioni", "/view/icons/image/Skyscraper.png"),
     /**
      * An industrial zone that offers a job to the population and produces money.
      */

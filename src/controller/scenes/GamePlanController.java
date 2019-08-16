@@ -113,7 +113,8 @@ public class GamePlanController {
      */
     private void setNewImage(final Construction building) {
         final ImageView tmp = new ImageView(new Image(building.getType().getSpritePath()));
-        final Tooltip t = new Tooltip(building.getType().getType() + "\n" + building.getType().getDescription()
+        final Tooltip t = new Tooltip("Riga: " + (building.getPosition().getKey() + 1) + " Colonna: " + (building.getPosition().getValue() + 1)
+                + "\n" + building.getType().getType() + "\n" + building.getType().getDescription()
                 + "\nDenaro: " + building.getType().getMoneyProduction() + "\nEnergia: " +  building.getType().getEnergyInfluence()
                 + "\nAcqua: " + building.getType().getWaterInfluence());
         Tooltip.install(tmp, t);
