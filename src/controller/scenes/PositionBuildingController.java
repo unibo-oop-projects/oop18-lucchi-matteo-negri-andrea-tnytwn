@@ -6,14 +6,11 @@ import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.util.Pair;
-import model.building.Building;
-import model.building.Construction;
-import model.building.ConstructionType;
-import model.game.GameImpl;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import utility.GamePropertiesHelper;
+import utility.PositionControllerHelper;
 
 /**
  * 
@@ -38,17 +35,6 @@ public class PositionBuildingController {
     @FXML // fx:id="type"
     private Label type; // Value injected by FXMLLoader
 
-    private final ConstructionType typeBuilding;
-
-    /**
-     * Constructor of the class.
-     * @param type
-     *          the building to be built
-     */
-    public PositionBuildingController(final ConstructionType type) {
-        this.typeBuilding = type;
-    }
-
     /**
      * 
      * @param event
@@ -59,9 +45,7 @@ public class PositionBuildingController {
         if (isNumber(row.getText(), GamePropertiesHelper.ROW_NUMBER)
                 && isNumber(column.getText(), GamePropertiesHelper.COLUMN_NUMBER)) {
             final Pair<Integer, Integer> position = new Pair<>(Integer.parseInt(row.getText()) - 1, Integer.parseInt(column.getText()) - 1);
-            final Construction building = new Building(this.typeBuilding, position);
-            GameImpl.getGameImpl().createBuilding(building, position);
-            GamePlanController.updateGameMap(building);
+            PositionControllerHelper.setPosition(position);
             ((Node) (event.getSource())).getScene().getWindow().hide();
         } else {
             final Alert error = new Alert(AlertType.ERROR);
@@ -80,6 +64,7 @@ public class PositionBuildingController {
      */
     @FXML
     public void closeWindow(final ActionEvent event) {
+        PositionControllerHelper.setDefault();
         ((Node) (event.getSource())).getScene().getWindow().hide();
     }
 

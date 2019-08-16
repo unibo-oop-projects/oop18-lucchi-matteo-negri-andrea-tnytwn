@@ -3,9 +3,19 @@ package controller.scenes;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
+import javafx.util.Pair;
+import model.building.Building;
+import model.building.Construction;
 import model.building.ConstructionType;
+import model.game.GameImpl;
+import utility.GamePropertiesHelper;
+import utility.PositionControllerHelper;
+import utility.SystemPropertiesHelper;
 import view.scenecreator.PositionBuilding;
 import view.scenecreator.ResourcesMenuLauncher;
 
@@ -71,8 +81,8 @@ public class GamePlanController {
     @FXML // fx:id="hospital"
     private Button hospital; // Value injected by FXMLLoader
 
-    @FXML // fx:id="map"
-    private GridPane map; // Value injected by FXMLLoader
+    @FXML // fx:id="gameMap"
+    private GridPane gameMap; // Value injected by FXMLLoader
 
     @FXML // fx:id="park"
     private Button park; // Value injected by FXMLLoader
@@ -96,6 +106,35 @@ public class GamePlanController {
     public void openResourcesMenu(final ActionEvent event) {
         new ResourcesMenuLauncher(new Stage());
     }
+
+    /**
+     * 
+     * @param building
+     */
+    private void setNewImage(final Construction building) {
+        final ImageView tmp = new ImageView(new Image(building.getType().getSpritePath()));
+        final Tooltip t = new Tooltip(building.getType().getType() + "\n" + building.getType().getDescription()
+                + "\nDenaro: " + building.getType().getMoneyProduction() + "\nEnergia: " +  building.getType().getEnergyInfluence()
+                + "\nAcqua: " + building.getType().getWaterInfluence());
+        Tooltip.install(tmp, t);
+        tmp.setFitHeight(SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / GamePropertiesHelper.ROW_NUMBER);
+        tmp.setFitWidth(gameMap.getWidth() / GamePropertiesHelper.COLUMN_NUMBER);
+        gameMap.add(tmp, building.getPosition().getValue(), building.getPosition().getKey());
+    }
+
+    /**
+     * 
+     * @param building
+     */
+    private void building(final ConstructionType building) {
+        if (PositionControllerHelper.isValidPosition()) {
+            final Pair<Integer, Integer> position = PositionControllerHelper.getPosition();
+            final Construction edifice = new Building(building, position);
+            GameImpl.getGameImpl().createBuilding(edifice, position);
+            setNewImage(edifice);
+        }
+    }
+
     /**
      * Build low residential.
      * @param event
@@ -103,9 +142,11 @@ public class GamePlanController {
      */
     @FXML
     public void buildLowResidential(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.APPARTAMENTO;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.APPARTAMENTO;
+        new PositionBuilding(building);
+        building(building);
     }
+
     /**
      * Build medium residential.
      * @param event
@@ -113,8 +154,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildMediumResidential(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.CONDOMINIO;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.CONDOMINIO;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build high residential.
@@ -123,8 +165,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildHighResidential(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.GRATTACIELO;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.GRATTACIELO;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build shopping center.
@@ -133,8 +176,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildShoppingCenter(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.COMMERCIALE;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.COMMERCIALE;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build factory.
@@ -143,8 +187,9 @@ public class GamePlanController {
      */
     @FXML
     public  void buildFactory(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.FABBRICA;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.FABBRICA;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build power plant.
@@ -153,8 +198,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildPowerPlant(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.TERMOELETTRICA;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.TERMOELETTRICA;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build wind turbine.
@@ -163,8 +209,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildWindTurbine(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.TURBINA;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.TURBINA;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build water tower.
@@ -173,8 +220,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildWaterTower(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.IDRICA;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.IDRICA;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build rubbish dump.
@@ -183,8 +231,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildRubbishDump(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.DISCARICA;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.DISCARICA;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build fire fighters.
@@ -193,8 +242,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildFireFighters(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.POMPIERI;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.POMPIERI;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build police station.
@@ -203,8 +253,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildPoliceStation(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.POLIZIA;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.POLIZIA;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build hospital.
@@ -213,8 +264,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildHospital(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.OSPEDALE;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.OSPEDALE;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build casino.
@@ -223,8 +275,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildCasino(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.CASINO;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.CASINO;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build stadium.
@@ -233,8 +286,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildStadium(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.STADIO;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.STADIO;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build street.
@@ -243,8 +297,9 @@ public class GamePlanController {
      */
     @FXML
     public void buildStreet(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.STRADA;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.STRADA;
+        new PositionBuilding(building);
+        building(building);
     }
     /**
      * Build park.
@@ -253,7 +308,8 @@ public class GamePlanController {
      */
     @FXML
     public void buildPark(final ActionEvent event) {
-        final ConstructionType lowResidential = ConstructionType.PARCO;
-        new PositionBuilding(lowResidential);
+        final ConstructionType building = ConstructionType.PARCO;
+        new PositionBuilding(building);
+        building(building);
     }
 }
