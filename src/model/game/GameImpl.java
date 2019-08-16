@@ -7,6 +7,8 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.util.Pair;
 import model.achievements.Achievement;
 import model.achievements.AchievementCreatorUtils;
@@ -263,6 +265,7 @@ public final class GameImpl implements Game {
             if (this.money.canBeDecreased(build.getType().getCost())) {
                 if (build.getType().getPopulationHousingCapacity() <= 0 && !this.freeWorkers.canBeDecreased(-build.getType().getPopulationHousingCapacity())) {
                     System.out.println("NOT ENOUGH WORKERS ERROR MESSAGE");
+                    //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
                 } else {
                     if (build.getType().getPopulationHousingCapacity() >= 0) {
                         this.population.add(build.getType().getPopulationHousingCapacity());
@@ -289,17 +292,25 @@ public final class GameImpl implements Game {
                     }
                     this.counter.addBuilding(build.getType());
                     for (final Achievement a : this.achievements) {
-                        final boolean unlock = a.isUnlock();
-                        if (!unlock) {
+                        if (!a.isUnlock()) {
                             a.update(this);
+                            if (a.isUnlock()) {
+                                final Alert infoMBOX = new Alert(AlertType.INFORMATION);
+                                infoMBOX.setTitle("ACHIEVEMENT SBLOCCATO!");
+                                infoMBOX.setHeaderText("Nuovo Achievement!");
+                                infoMBOX.setContentText("Hai sbloccato: \n" + a.getName() + "!");
+                                infoMBOX.show();
+                            }
                         }
                     }
                 }
             } else {
                 System.out.println("NOT ENOUGH MONEY ERROR MESSAGE");
+              //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
             }
         } else {
             System.out.println("SPACE NOT FREE ERROR MESSAGE");
+          //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
         }
     }
 
