@@ -256,37 +256,41 @@ public final class GameImpl implements Game {
     public void createBuilding(final Construction build, final Pair<Integer, Integer> position) {
         //Must control the position on the Map
         //Like:   this.map.checkIfPossible(ConstructionType ct, Pair<Integer, Integer> pos)
-        this.money.decrease(build.getType().getCost());
-        this.map.addBuilding(build);
-        if (build.getType().getMoneyProduction() > 0) {
-            this.moneyIncome = new SimpleIntegerProperty(this.moneyIncome.get() + build.getType().getMoneyProduction().intValue());
-        } else {
-            this.moneyCost = new SimpleIntegerProperty(this.moneyIncome.get() - build.getType().getMoneyProduction().intValue());
-        }
-        if (build.getType().getWaterInfluence() > 0) {
-            this.waterIncome = new SimpleIntegerProperty(this.waterIncome.get() + build.getType().getWaterInfluence().intValue());
-        } else {
-            this.waterCost = new SimpleIntegerProperty(this.waterCost.get() - build.getType().getWaterInfluence().intValue());
-        }
-        if (build.getType().getEnergyInfluence() > 0) {
-            this.energyIncome = new SimpleIntegerProperty(this.energyIncome.get() + build.getType().getEnergyInfluence().intValue());
-        } else {
-            this.energyCost = new SimpleIntegerProperty(this.energyCost.get() - build.getType().getEnergyInfluence().intValue());
-        }
-        if (build.getType().getPopulationHousingCapacity() >= 0) {
-            this.population.add(build.getType().getPopulationHousingCapacity());
-        } else {
-            if (!this.population.canBeDecreased(build.getType().getPopulationHousingCapacity())) {
-                //NOT ENOUGH WORKER EXCEPTION
-                System.out.println("NOT ENOUGH WORKERS");
+        if (this.map.isBuilding(position)) {
+            this.money.decrease(build.getType().getCost());
+            this.map.addBuilding(build);
+            if (build.getType().getMoneyProduction() > 0) {
+                this.moneyIncome = new SimpleIntegerProperty(this.moneyIncome.get() + build.getType().getMoneyProduction().intValue());
+            } else {
+                this.moneyCost = new SimpleIntegerProperty(this.moneyIncome.get() - build.getType().getMoneyProduction().intValue());
             }
-        }
-        this.counter.addBuilding(build.getType());
-        for (final Achievement a : this.achievements) {
-            final boolean unlock = a.isUnlock();
-            if (!unlock) {
-                a.update(this);
+            if (build.getType().getWaterInfluence() > 0) {
+                this.waterIncome = new SimpleIntegerProperty(this.waterIncome.get() + build.getType().getWaterInfluence().intValue());
+            } else {
+                this.waterCost = new SimpleIntegerProperty(this.waterCost.get() - build.getType().getWaterInfluence().intValue());
             }
+            if (build.getType().getEnergyInfluence() > 0) {
+                this.energyIncome = new SimpleIntegerProperty(this.energyIncome.get() + build.getType().getEnergyInfluence().intValue());
+            } else {
+                this.energyCost = new SimpleIntegerProperty(this.energyCost.get() - build.getType().getEnergyInfluence().intValue());
+            }
+            if (build.getType().getPopulationHousingCapacity() >= 0) {
+                this.population.add(build.getType().getPopulationHousingCapacity());
+            } else {
+                if (!this.population.canBeDecreased(build.getType().getPopulationHousingCapacity())) {
+                    //NOT ENOUGH WORKER EXCEPTION
+                    System.out.println("NOT ENOUGH WORKERS");
+                }
+            }
+            this.counter.addBuilding(build.getType());
+            for (final Achievement a : this.achievements) {
+                final boolean unlock = a.isUnlock();
+                if (!unlock) {
+                    a.update(this);
+                }
+            }
+        } else {
+            System.out.println("Non costruibile");
         }
     }
 

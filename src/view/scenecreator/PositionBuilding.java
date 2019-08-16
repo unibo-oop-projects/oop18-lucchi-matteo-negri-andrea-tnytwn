@@ -9,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.building.ConstructionType;
+import model.game.GameImpl;
 import utility.PositionControllerHelper;
 import utility.SystemPropertiesHelper;
 
@@ -25,13 +26,16 @@ public class PositionBuilding {
     public PositionBuilding(final ConstructionType type) {
         try {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/PositionBuilding.fxml"));
-            root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
-            root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
+//            root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
+//            root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             final Label labelType = (Label) ((HBox) ((VBox) root.getChildren().get(1)).getChildren().get(0)).getChildren().get(1);
-            labelType.setText(" " + type.getType());
             final Label labelCost = (Label) ((HBox) ((VBox) root.getChildren().get(1)).getChildren().get(1)).getChildren().get(1);
-            labelCost.setText(" " + type.getCost().toString());
-            final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION / 3, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 3);
+            final Label labelInfo = (Label) root.getChildren().get(2);
+            labelType.setText(" " + type.getType());
+            labelCost.setText(" " + type.getCost().toString() + " (" + GameImpl.getGameImpl().getResources().get(0).getValue() + ")");
+            labelInfo.setText("Produzione giornaliera: " + type.getMoneyProduction().toString() + " - Consumo energetico: " + type.getEnergyInfluence().toString()
+                    + "\nConsumo idrico: " + type.getWaterInfluence().toString() + " - Popolazione: " + type.getPopulationHousingCapacity().toString());
+            final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION / 3, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 2);
             final Stage stage = new Stage();
             stage.setScene(scene);
             stage.setResizable(false);

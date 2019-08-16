@@ -35,6 +35,9 @@ public class PositionBuildingController {
     @FXML // fx:id="type"
     private Label type; // Value injected by FXMLLoader
 
+    @FXML // fx:id="info"
+    private Label info; // Value injected by FXMLLoader
+
     /**
      * 
      * @param event

@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.BorderPane?>
 
-<BorderPane prefHeight="200.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scenes.PositionBuildingController">
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scenes.PositionBuildingController">
    <bottom>
       <HBox alignment="BOTTOM_RIGHT" prefHeight="46.0" prefWidth="300.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
@@ -115,4 +115,11 @@
          </children>
       </VBox>
    </top>
+   <center>
+      <Label fx:id="info" minHeight="50.0" BorderPane.alignment="CENTER_LEFT">
+         <font>
+            <Font name="Playbill" size="25.0" />
+         </font>
+      </Label>
+   </center>
 </BorderPane>
