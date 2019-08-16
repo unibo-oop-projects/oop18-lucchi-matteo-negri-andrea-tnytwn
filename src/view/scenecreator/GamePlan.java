@@ -65,6 +65,10 @@ public class GamePlan {
             gamePlan.setResizable(false);
             gamePlan.show();
             ((Node) (event.getSource())).getScene().getWindow().hide();
+            gamePlan.setOnCloseRequest(e -> { 
+                GameImpl.getGameImpl().getTime().cancel();
+                System.out.println("Chiusura");
+            });
         } catch (Exception e) {
                 e.printStackTrace();
         }

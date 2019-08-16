@@ -70,38 +70,49 @@ public final class GameImpl implements Game {
     /**
      * The daily money income.
      */
-    private final SimpleIntegerProperty moneyIncome;
+    private SimpleIntegerProperty moneyIncome;
 
     /**
      * The daily money cost.
      */
-    private final SimpleIntegerProperty moneyCost;
+    private SimpleIntegerProperty moneyCost;
 
     /**
      * The daily water income.
      */
-    private final SimpleIntegerProperty waterIncome;
+    private SimpleIntegerProperty waterIncome;
 
     /**
      * The daily water cost.
      */
-    private final SimpleIntegerProperty waterCost;
+    private SimpleIntegerProperty waterCost;
 
     /**
      * The daily energy income.
      */
-    private final SimpleIntegerProperty energyIncome;
+    private SimpleIntegerProperty energyIncome;
 
     /**
      * The daily energy cost.
      */
-    private final SimpleIntegerProperty energyCost;
+    private SimpleIntegerProperty energyCost;
 
     /**
      * The duration of single day in milliseconds.
      */
     private static final int DAY_DURATION = 60000;
-
+    /**
+     * The initial value of the money Resource.
+     */
+    private static final int START_MONEY = 4000;
+    /**
+     * The initial value of the water Resource.
+     */
+    private static final int START_WATER = 100;
+    /**
+     * The initial value of the energy Resource.
+     */
+    private static  final int START_ENERGY = 100;
     /**
      * How many days have passed in the current Game.
      */
@@ -126,9 +137,9 @@ public final class GameImpl implements Game {
     private GameImpl() {
         /* Maybe we should add String description on the ResourceType enum*/
         /*ML: "There is one already"*/
-        this.money = new ResourceImpl(ResourceType.MONEY, 0);
-        this.water = new ResourceImpl(ResourceType.WATER, 0);
-        this.energy = new ResourceImpl(ResourceType.ENERGY, 0);
+        this.money = new ResourceImpl(ResourceType.MONEY, START_MONEY);
+        this.water = new ResourceImpl(ResourceType.WATER, START_WATER);
+        this.energy = new ResourceImpl(ResourceType.ENERGY, START_ENERGY);
         this.population = new ResourceImpl(ResourceType.PEOPLE, 0);
         this.map = new GameMapImpl();
         this.cityWelfare = new WelfareImpl();
@@ -141,7 +152,7 @@ public final class GameImpl implements Game {
         this.energyIncome = new SimpleIntegerProperty(0);
         this.energyCost = new SimpleIntegerProperty(0);
         this.days = 0;
-        time = new Timer();
+        this.time = new Timer();
         this.dailyTask = new DaysTimerTask(this);
         this.time.scheduleAtFixedRate(this.dailyTask, 0, DAY_DURATION);
     }
@@ -175,8 +186,10 @@ public final class GameImpl implements Game {
                 this.currentGame.water.add(this.currentGame.waterIncome.get());
                 this.currentGame.energy.decrease(this.currentGame.energyCost.get());
                 this.currentGame.energy.add(this.currentGame.energyIncome.get());
-                GameImpl.getGameImpl().getResources().forEach(x -> System.out.println(x.getName() + x.getValue()));
+                System.out.println(this.currentGame.getGameDays());
+                this.currentGame.getResources().forEach(x -> System.out.println(x.getName() + x.getValue()));
             } catch (IllegalArgumentException e) {
+                System.out.println("NOT ENOUGH RESOURCES");
                 //MOSTRARE SCHERMATA DI ERRORE? INIZIARE FALLIMENTO?
             } finally {
                 this.currentGame.days++;
@@ -246,21 +259,28 @@ public final class GameImpl implements Game {
         this.money.decrease(build.getType().getCost());
         this.map.addBuilding(build);
         if (build.getType().getMoneyProduction() > 0) {
-            this.moneyIncome.add(build.getType().getMoneyProduction());
+            this.moneyIncome = new SimpleIntegerProperty(this.moneyIncome.get() + build.getType().getMoneyProduction().intValue());
         } else {
-            this.moneyCost.add(-build.getType().getMoneyProduction());
+            this.moneyCost = new SimpleIntegerProperty(this.moneyIncome.get() - build.getType().getMoneyProduction().intValue());
         }
         if (build.getType().getWaterInfluence() > 0) {
-            this.waterIncome.add(build.getType().getWaterInfluence());
+            this.waterIncome = new SimpleIntegerProperty(this.waterIncome.get() + build.getType().getWaterInfluence().intValue());
         } else {
-            this.waterCost.add(-build.getType().getWaterInfluence());
+            this.waterCost = new SimpleIntegerProperty(this.waterCost.get() - build.getType().getWaterInfluence().intValue());
         }
         if (build.getType().getEnergyInfluence() > 0) {
-            this.energyIncome.add(build.getType().getEnergyInfluence());
+            this.energyIncome = new SimpleIntegerProperty(this.energyIncome.get() + build.getType().getEnergyInfluence().intValue());
         } else {
-            this.energyCost.add(-build.getType().getEnergyInfluence());
+            this.energyCost = new SimpleIntegerProperty(this.energyCost.get() - build.getType().getEnergyInfluence().intValue());
         }
-        this.population.add(build.getType().getPopulationHousingCapacity());
+        if (build.getType().getPopulationHousingCapacity() >= 0) {
+            this.population.add(build.getType().getPopulationHousingCapacity());
+        } else {
+            if (!this.population.canBeDecreased(build.getType().getPopulationHousingCapacity())) {
+                //NOT ENOUGH WORKER EXCEPTION
+                System.out.println("NOT ENOUGH WORKERS");
+            }
+        }
         this.counter.addBuilding(build.getType());
         for (final Achievement a : this.achievements) {
             final boolean unlock = a.isUnlock();
