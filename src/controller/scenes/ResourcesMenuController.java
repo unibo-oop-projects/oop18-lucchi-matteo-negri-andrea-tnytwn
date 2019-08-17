@@ -2,6 +2,8 @@ package controller.scenes;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+//import java.util.Timer;
+//import java.util.TimerTask;
 
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -19,7 +21,7 @@ import model.resources.Resource;
 /**
  * Controller of the view ResourcesMenuLauncher.
  */
-public class ResourcesMenuController implements Initializable {
+public final class ResourcesMenuController implements Initializable {
 
     @FXML private TableView<DisposableResource> resourcesMenuBigTable;
     @FXML private TableView<DisposableResource> resourcesMenuSmallTable;
@@ -31,8 +33,17 @@ public class ResourcesMenuController implements Initializable {
     @FXML private TableColumn<DisposableResource, Integer> resourcesMenuBigTableDailyTotalColumn;
     @FXML private Label resourcesMenuPopulation;
     @FXML private Label resourcesMenuWelfare;
+    @FXML private Label resourcesMenuFreeWorkers;
+    @FXML private Label resourcesMenuDay;
 
+    /**
+     * An observable list to fill the table.
+     */
     private final ObservableList<DisposableResource> currentResources = FXCollections.observableArrayList();
+    /**
+     * A timer used to refresh the menu.
+     */
+    //public static final Timer RESOURCEMENUREFRESHTIMER = new Timer();
 
 /**
  * A class used for displaying all the informations about a resource.
@@ -101,7 +112,7 @@ public class ResourcesMenuController implements Initializable {
     }
 
     @Override
-    public final void initialize(final URL location, final ResourceBundle resources) {
+    public void initialize(final URL location, final ResourceBundle resources) {
         GameImpl.getGameImpl().getResources().forEach(x -> this.currentResources.add(new DisposableResource(x, GameImpl.getGameImpl().getDailyIncomes().get(GameImpl.getGameImpl().getResources().indexOf(x)), GameImpl.getGameImpl().getDailyCosts().get(GameImpl.getGameImpl().getResources().indexOf(x)))));
         //this.resourcesMenuBigTableIconColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, String>("icon"));
         this.resourcesMenuBigTableTypeColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, String>("name"));
@@ -112,6 +123,13 @@ public class ResourcesMenuController implements Initializable {
         this.resourcesMenuBigTable.setItems(this.currentResources);
 
         this.resourcesMenuPopulation.setText(String.valueOf(GameImpl.getGameImpl().getCityPopulation().getValue()));
+        this.resourcesMenuFreeWorkers.setText(String.valueOf(GameImpl.getGameImpl().getFreeWorkers().getValue()));
+        this.resourcesMenuDay.setText(String.valueOf(GameImpl.getGameImpl().getGameDays()));
         this.resourcesMenuWelfare.setText(GameImpl.getGameImpl().getCityWelfare().getStatus().name());
+        /*RESOURCEMENUREFRESHTIMER.scheduleAtFixedRate(new TimerTask() {
+            public void run() {
+                // Here comes your void to refresh the whole application.
+            }
+        }, 1000, 1000);*/
     }
 }

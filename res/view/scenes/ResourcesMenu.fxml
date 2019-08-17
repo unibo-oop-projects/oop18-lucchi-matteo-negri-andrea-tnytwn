@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="resourcesMenuAnchorPane" prefHeight="380.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scenes.ResourcesMenuController">
+<AnchorPane fx:id="resourcesMenuAnchorPane" prefHeight="380.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.scenes.ResourcesMenuController">
    <children>
       <SplitPane fx:id="resourcesMenuSplitPane" dividerPositions="0.20105820105820105" orientation="VERTICAL" prefHeight="500.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <items>
@@ -54,12 +54,32 @@
                               </Label>
                               <ImageView fx:id="resourcesMenuPopulationIcon" fitHeight="40.0" fitWidth="40.0" layoutX="14.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" />
                               <ImageView fx:id="resourcesMenuWelfareIcon" fitHeight="40.0" fitWidth="40.0" layoutX="14.0" layoutY="63.0" pickOnBounds="true" preserveRatio="true" />
-                              <Label fx:id="resourcesMenuWelfareTitle" layoutX="62.0" layoutY="73.0" prefHeight="20.0" prefWidth="80.0" text="welfare">
+                              <Label fx:id="resourcesMenuWelfareTitle" layoutX="54.0" layoutY="132.0" prefHeight="20.0" prefWidth="80.0" text="welfare">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="resourcesMenuWelfare" layoutX="142.0" layoutY="73.0" prefHeight="20.0" prefWidth="80.0">
+                              <Label fx:id="resourcesMenuWelfare" layoutX="142.0" layoutY="132.0" prefHeight="20.0" prefWidth="80.0">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="resourcesMenuFreeWorkersTitle" layoutX="62.0" layoutY="53.0" prefHeight="20.0" prefWidth="80.0" text="free workers">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="resourcesMenuFreeWorkers" layoutX="142.0" layoutY="53.0" prefHeight="20.0" prefWidth="80.0">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="resourcesMenuDayTitle" layoutX="363.0" layoutY="21.0" prefHeight="20.0" prefWidth="27.0" text="day">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="resourcesMenuDay" layoutX="390.0" layoutY="21.0" prefHeight="20.0" prefWidth="40.0">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>

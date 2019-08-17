@@ -1,10 +1,12 @@
 package view.scenecreator;
 
+//import controller.scenes.ResourcesMenuController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+//import model.game.GameImpl;
 
 /**
  * This class creates the view of the Resources Menu.
@@ -24,6 +26,9 @@ public class ResourcesMenuLauncher {
             stage.setResizable(false);
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
+            /*stage.setOnCloseRequest(e -> { 
+                ResourcesMenuController.RESOURCEMENUREFRESHTIMER.cancel();
+            });*/
         } catch (Exception e) {
                 e.printStackTrace();
         }

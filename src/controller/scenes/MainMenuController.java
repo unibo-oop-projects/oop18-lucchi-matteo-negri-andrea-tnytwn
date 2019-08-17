@@ -43,10 +43,5 @@ public class MainMenuController {
     public void startGame(final ActionEvent event) {
         GameImpl.getGameImpl();
         new GamePlan(event);
-        /*GameImpl.getGameImpl().createBuilding(new Building(ConstructionType.APPARTAMENTO, new Pair<Integer, Integer>(1, 1)), new Pair<Integer, Integer>(1, 3));
-        GameImpl.getGameImpl().createBuilding(new Building(ConstructionType.TERMOELETTRICA, new Pair<Integer, Integer>(1, 1)), new Pair<Integer, Integer>(1, 1));
-        GameImpl.getGameImpl().createBuilding(new Building(ConstructionType.IDRICA, new Pair<Integer, Integer>(1, 1)), new Pair<Integer, Integer>(1, 2));
-        GameImpl.getGameImpl().createBuilding(new Building(ConstructionType.FABBRICA, new Pair<Integer, Integer>(1, 1)), new Pair<Integer, Integer>(1, 4));
-        */
     }
 }
