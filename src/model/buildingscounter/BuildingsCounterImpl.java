@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.TreeMap;
 
-import model.building.ConstructionType;
+import model.construction.ConstructionType;
 
 /**
  * This class implements a counter that maintain the number of every type of building.

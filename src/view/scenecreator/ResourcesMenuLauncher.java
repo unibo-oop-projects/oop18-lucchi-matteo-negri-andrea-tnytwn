@@ -1,6 +1,6 @@
 package view.scenecreator;
 
-//import controller.scenes.ResourcesMenuController;
+import controller.scenes.ResourcesMenuController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
@@ -19,16 +19,18 @@ public class ResourcesMenuLauncher {
      */
     public ResourcesMenuLauncher(final Stage stage) {
         try {
-            final AnchorPane root = (AnchorPane) FXMLLoader.load(getClass().getResource("/view/scenes/ResourcesMenu.fxml"));
+            final FXMLLoader loader =  new FXMLLoader(getClass().getResource("/view/scenes/ResourcesMenu.fxml"));
+            final ResourcesMenuController controller = new ResourcesMenuController();
+            loader.setController(controller);
+            final AnchorPane root = (AnchorPane) loader.load();
             final Scene scene = new Scene(root, 600, 380);
-//            scene.getStylesheets().add(getClass().getResource("/view/style/style.css").toExternalForm());
             stage.setScene(scene);
             stage.setResizable(false);
             stage.initModality(Modality.APPLICATION_MODAL);
-            stage.showAndWait();
-            /*stage.setOnCloseRequest(e -> { 
-                ResourcesMenuController.RESOURCEMENUREFRESHTIMER.cancel();
-            });*/
+            stage.show();
+            stage.setOnCloseRequest(e -> { 
+                controller.stopRefreshTimer();
+            });
         } catch (Exception e) {
                 e.printStackTrace();
         }

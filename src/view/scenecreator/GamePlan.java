@@ -12,7 +12,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 //import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-import model.building.ConstructionType;
+import model.construction.ConstructionType;
 import model.game.GameImpl;
 import utility.SystemPropertiesHelper;
 
@@ -65,9 +65,8 @@ public class GamePlan {
             gamePlan.setResizable(false);
             gamePlan.show();
             ((Node) (event.getSource())).getScene().getWindow().hide();
-            gamePlan.setOnCloseRequest(e -> { 
+            gamePlan.setOnCloseRequest(e -> {
                 GameImpl.getGameImpl().getTime().cancel();
-                System.out.println("Chiusura");
             });
         } catch (Exception e) {
                 e.printStackTrace();

@@ -10,13 +10,14 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.util.Pair;
 import model.achievements.Achievement;
 import model.achievements.AchievementCreatorUtils;
-import model.building.Building;
-import model.building.Construction;
 import model.buildingscounter.BuildingsCounter;
 import model.buildingscounter.BuildingsCounterImpl;
+import model.construction.Building;
+import model.construction.Construction;
 import model.gamemap.GameMap;
 import model.gamemap.GameMapImpl;
 import model.messages.AchievementsUnlock;
+import model.messages.FewWorkersError;
 import model.messages.NotEnoughMoneyError;
 import model.messages.NotEnoughWorkersError;
 import model.messages.SpaceNotFreeError;
@@ -204,12 +205,9 @@ public final class GameImpl implements Game {
                 this.currentGame.water.add(this.currentGame.waterIncome.get());
                 this.currentGame.energy.decrease(this.currentGame.energyCost.get());
                 this.currentGame.energy.add(this.currentGame.energyIncome.get());
-                System.out.println(this.currentGame.getGameDays());
-                this.currentGame.getResources().forEach(x -> System.out.println(x.getName() + x.getValue()));
+                this.currentGame.days++;
             } catch (IllegalArgumentException e) {
                 e.printStackTrace();
-            } finally {
-                this.currentGame.days++;
             }
         }
     }
@@ -338,25 +336,52 @@ public final class GameImpl implements Game {
      */
     @Override
     public void demolishBuilding(final Construction build) {
-        this.map.deleteBuilding(build);
-        this.money.add(build.getType().getCost() / 2);
-        if (build.getType().getMoneyProduction() > 0) {
-            this.moneyIncome.add(-build.getType().getMoneyProduction());
-        } else {
-            this.moneyCost.add(build.getType().getMoneyProduction());
+        if (build.getType().getPopulationHousingCapacity() >= 0
+                && this.freeWorkers.canBeDecreased(build.getType().getPopulationHousingCapacity())) {
+            this.population.decrease(build.getType().getPopulationHousingCapacity());
+            this.freeWorkers.decrease(build.getType().getPopulationHousingCapacity());
+            this.money.add(build.getType().getCost() / 2);
+            if (build.getType().getMoneyProduction() > 0) {
+                this.moneyIncome.add(-build.getType().getMoneyProduction());
+            } else {
+                this.moneyCost.add(build.getType().getMoneyProduction());
+            }
+            if (build.getType().getWaterInfluence() > 0) {
+                this.waterIncome.add(-build.getType().getWaterInfluence());
+            } else {
+                this.waterCost.add(build.getType().getWaterInfluence());
+            }
+            if (build.getType().getEnergyInfluence() > 0) {
+                this.energyIncome.add(-build.getType().getEnergyInfluence());
+            } else {
+                this.energyCost.add(build.getType().getEnergyInfluence());
+            }
+            this.map.deleteBuilding(build);
+            this.counter.removeBuilding(build.getType());
+        } else if (build.getType().getPopulationHousingCapacity() > 0
+                && !this.freeWorkers.canBeDecreased(build.getType().getPopulationHousingCapacity())) {
+            new FewWorkersError();
+        } else if (build.getType().getPopulationHousingCapacity() < 0) {
+            this.freeWorkers.add(-build.getType().getPopulationHousingCapacity());
+            this.money.add(build.getType().getCost() / 2);
+            if (build.getType().getMoneyProduction() > 0) {
+                this.moneyIncome.add(-build.getType().getMoneyProduction());
+            } else {
+                this.moneyCost.add(build.getType().getMoneyProduction());
+            }
+            if (build.getType().getWaterInfluence() > 0) {
+                this.waterIncome.add(-build.getType().getWaterInfluence());
+            } else {
+                this.waterCost.add(build.getType().getWaterInfluence());
+            }
+            if (build.getType().getEnergyInfluence() > 0) {
+                this.energyIncome.add(-build.getType().getEnergyInfluence());
+            } else {
+                this.energyCost.add(build.getType().getEnergyInfluence());
+            }
+            this.map.deleteBuilding(build);
+            this.counter.removeBuilding(build.getType());
         }
-        if (build.getType().getWaterInfluence() > 0) {
-            this.waterIncome.add(-build.getType().getWaterInfluence());
-        } else {
-            this.waterCost.add(build.getType().getWaterInfluence());
-        }
-        if (build.getType().getEnergyInfluence() > 0) {
-            this.energyIncome.add(-build.getType().getEnergyInfluence());
-        } else {
-            this.energyCost.add(build.getType().getEnergyInfluence());
-        }
-        this.population.add(-build.getType().getPopulationHousingCapacity());
-        this.counter.removeBuilding(build.getType());
     } 
 
     /*

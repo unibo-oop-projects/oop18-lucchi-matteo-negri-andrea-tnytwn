@@ -1,11 +1,11 @@
 package model.gamemap;
 
 import javafx.util.Pair;
+import model.construction.Construction;
+
 import java.util.Map;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-
-import model.building.Construction;
 
 /**
  * This class is used to create and handle the GameMap.

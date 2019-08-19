@@ -2,7 +2,7 @@ package model.gamemap;
 
 import java.util.Map;
 import javafx.util.Pair;
-import model.building.Construction;
+import model.construction.Construction;
 
 /**
  * Interface of the Game Map.

@@ -6,8 +6,8 @@ import static org.junit.Assert.fail;
 import org.junit.Test;
 
 import javafx.util.Pair;
-import model.building.Building;
-import model.building.ConstructionType;
+import model.construction.Building;
+import model.construction.ConstructionType;
 import model.game.GameImpl;
 
 /**

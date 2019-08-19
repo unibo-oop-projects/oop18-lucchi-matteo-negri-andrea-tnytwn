@@ -73,10 +73,10 @@ public class ResourceImpl implements Resource {
          return this.value;
      }
 
-     /**
-     * @Override
-     * @return the string with all the informations
-     */
+     /*
+      * 
+      */
+     @Override
      public String toString() {
          return this.type.getName() + "/n" + this.type.getDescription() + "/n" + "Current Value: " + this.value; 
      }

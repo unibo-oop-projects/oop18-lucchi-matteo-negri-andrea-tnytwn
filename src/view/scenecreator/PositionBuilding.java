@@ -8,7 +8,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import model.building.ConstructionType;
+import model.construction.ConstructionType;
 import model.game.GameImpl;
 import utility.PositionControllerHelper;
 import utility.SystemPropertiesHelper;

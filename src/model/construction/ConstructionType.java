@@ -1,4 +1,4 @@
-package model.building;
+package model.construction;
 
 import javafx.util.Pair;
 

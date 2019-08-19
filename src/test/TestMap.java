@@ -6,9 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
 
 import javafx.util.Pair;
-import model.building.Building;
-import model.building.Construction;
-import model.building.ConstructionType;
+import model.construction.Building;
+import model.construction.Construction;
+import model.construction.ConstructionType;
 import model.gamemap.GameMap;
 import model.gamemap.GameMapImpl;
 

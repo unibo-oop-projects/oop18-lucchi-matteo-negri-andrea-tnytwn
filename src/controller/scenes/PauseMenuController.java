@@ -4,14 +4,14 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
-import model.game.GameImpl;
+//import model.game.GameImpl;
 
 /**
  * Controller of the view PauseMenu.
  */
 public class PauseMenuController {
 
-    private static long remainingTime;
+//    private static long remainingTime;
 
     @FXML // fx:id="resume"
     private Button resume; // Value injected by FXMLLoader
@@ -26,7 +26,7 @@ public class PauseMenuController {
      */
     @FXML
     public void resumeGame(final ActionEvent event) {
-        GameImpl.getGameImpl().resumeTime(remainingTime);
+//        GameImpl.getGameImpl().resumeTime(remainingTime);
         ((Node) (event.getSource())).getScene().getWindow().hide();
     }
 
@@ -46,7 +46,7 @@ public class PauseMenuController {
      *          time left to end the Game Day.
      */
     public static void setRemainingTime(final long time) {
-        remainingTime = time;
+//        remainingTime = time;
     }
 }
 

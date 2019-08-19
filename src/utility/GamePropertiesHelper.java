@@ -1,6 +1,6 @@
 package utility;
 
-import model.building.ConstructionType;
+import model.construction.ConstructionType;
 
 /**
  * Class used to get some information about the game system.

@@ -3,9 +3,9 @@ import java.util.List;
 
 import javafx.util.Pair;
 import model.achievements.Achievement;
-import model.building.Building;
-import model.building.Construction;
 import model.buildingscounter.BuildingsCounter;
+import model.construction.Building;
+import model.construction.Construction;
 import model.gamemap.GameMap;
 import model.resources.Resource;
 import model.welfare.Welfare;

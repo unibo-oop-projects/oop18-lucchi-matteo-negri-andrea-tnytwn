@@ -3,8 +3,8 @@ package model.achievements;
 import java.util.List;
 import java.util.Map;
 
-import model.building.ConstructionType;
 import model.buildingscounter.BuildingsCounter;
+import model.construction.ConstructionType;
 import model.demand.Demand;
 import model.game.Game;
 import model.observer.Observer;

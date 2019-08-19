@@ -4,10 +4,10 @@ package test;
 import static org.junit.Assert.assertTrue;
 import org.junit.jupiter.api.Test;
 import javafx.util.Pair;
-import model.building.ConstructionType;
+import model.construction.Building;
+import model.construction.ConstructionType;
 import model.game.Game;
 import model.game.GameImpl;
-import model.building.Building;
 
 /*
  * ONLY in case test, we assume that:

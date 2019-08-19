@@ -2,8 +2,8 @@ package controller.scenes;
 
 import java.net.URL;
 import java.util.ResourceBundle;
-//import java.util.Timer;
-//import java.util.TimerTask;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -21,7 +21,7 @@ import model.resources.Resource;
 /**
  * Controller of the view ResourcesMenuLauncher.
  */
-public final class ResourcesMenuController implements Initializable {
+public class ResourcesMenuController implements Initializable {
 
     @FXML private TableView<DisposableResource> resourcesMenuBigTable;
     @FXML private TableView<DisposableResource> resourcesMenuSmallTable;
@@ -43,7 +43,48 @@ public final class ResourcesMenuController implements Initializable {
     /**
      * A timer used to refresh the menu.
      */
-    //public static final Timer RESOURCEMENUREFRESHTIMER = new Timer();
+    private final Timer resourceMenuRefreshTimer = new Timer();
+    /**
+     * 
+     */
+    private static final int REFRESHLAG = 2000;
+
+    /**
+     *
+     */
+    private class ResourceRefreshTask extends TimerTask {
+        /**
+         * 
+         */
+        private final ResourcesMenuController rmc;
+
+        /**
+         * 
+         * @param rmc
+         */
+        ResourceRefreshTask(final ResourcesMenuController rmc) {
+            this.rmc = rmc;
+        }
+
+        @Override
+        public void run() {
+            this.rmc.resourcesMenuPopulation.setText(GameImpl.getGameImpl().getCityPopulation().getValue().toString());
+            this.rmc.resourcesMenuFreeWorkers.setText(GameImpl.getGameImpl().getFreeWorkers().getValue().toString());
+//            this.rmc.resourcesMenuDay.setText(GameImpl.getGameImpl().getGameDays().toString());
+            this.rmc.resourcesMenuBigTable.getItems().clear();
+            GameImpl.getGameImpl().getResources().forEach(x -> this.rmc.currentResources.add(new DisposableResource(x, GameImpl.getGameImpl().getDailyIncomes().get(GameImpl.getGameImpl().getResources().indexOf(x)), GameImpl.getGameImpl().getDailyCosts().get(GameImpl.getGameImpl().getResources().indexOf(x)))));
+//            this.resourcesMenuBigTableIconColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, String>("icon"));
+            this.rmc.resourcesMenuBigTableTypeColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, String>("name"));
+            this.rmc.resourcesMenuBigTableCurrentColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("value"));
+            this.rmc.resourcesMenuBigTableDailyIncomeColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("inc"));
+            this.rmc.resourcesMenuBigTableDailyCostColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("cos"));
+            this.rmc.resourcesMenuBigTableDailyTotalColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("tot"));
+            this.rmc.resourcesMenuBigTable.setItems(this.rmc.currentResources);
+
+            this.rmc.resourcesMenuWelfare.setText(GameImpl.getGameImpl().getCityWelfare().getStatus().name()); // Here comes your void to refresh the whole application.
+        }
+
+    }
 
 /**
  * A class used for displaying all the informations about a resource.
@@ -112,24 +153,14 @@ public final class ResourcesMenuController implements Initializable {
     }
 
     @Override
-    public void initialize(final URL location, final ResourceBundle resources) {
-        GameImpl.getGameImpl().getResources().forEach(x -> this.currentResources.add(new DisposableResource(x, GameImpl.getGameImpl().getDailyIncomes().get(GameImpl.getGameImpl().getResources().indexOf(x)), GameImpl.getGameImpl().getDailyCosts().get(GameImpl.getGameImpl().getResources().indexOf(x)))));
-        //this.resourcesMenuBigTableIconColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, String>("icon"));
-        this.resourcesMenuBigTableTypeColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, String>("name"));
-        this.resourcesMenuBigTableCurrentColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("value"));
-        this.resourcesMenuBigTableDailyIncomeColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("inc"));
-        this.resourcesMenuBigTableDailyCostColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("cos"));
-        this.resourcesMenuBigTableDailyTotalColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("tot"));
-        this.resourcesMenuBigTable.setItems(this.currentResources);
+    public final void initialize(final URL location, final ResourceBundle resources) {
+        resourceMenuRefreshTimer.scheduleAtFixedRate(new ResourceRefreshTask(this), 0, REFRESHLAG);
+    }
 
-        this.resourcesMenuPopulation.setText(String.valueOf(GameImpl.getGameImpl().getCityPopulation().getValue()));
-        this.resourcesMenuFreeWorkers.setText(String.valueOf(GameImpl.getGameImpl().getFreeWorkers().getValue()));
-        this.resourcesMenuDay.setText(String.valueOf(GameImpl.getGameImpl().getGameDays()));
-        this.resourcesMenuWelfare.setText(GameImpl.getGameImpl().getCityWelfare().getStatus().name());
-        /*RESOURCEMENUREFRESHTIMER.scheduleAtFixedRate(new TimerTask() {
-            public void run() {
-                // Here comes your void to refresh the whole application.
-            }
-        }, 1000, 1000);*/
+    /**
+     * 
+     */
+    public void stopRefreshTimer() {
+        resourceMenuRefreshTimer.cancel();
     }
 }

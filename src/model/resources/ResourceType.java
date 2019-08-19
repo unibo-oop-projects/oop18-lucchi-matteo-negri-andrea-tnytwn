@@ -15,7 +15,7 @@ public enum ResourceType {
     /**
      * MONEY display the money used in different situations.
      */
-    MONEY("Money", "The currency of TinyTown!", false),
+    MONEY("Money", "The currency of TinyTown!", true),
     /**
      * PEOPLE display the number of the people in different situations.
      */

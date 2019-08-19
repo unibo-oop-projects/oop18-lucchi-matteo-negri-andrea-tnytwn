@@ -1,6 +1,6 @@
 package model.buildingscounter;
 
-import model.building.ConstructionType;
+import model.construction.ConstructionType;
 
 /**
  * This interface is used to maintain the number of buildings of each type.

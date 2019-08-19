@@ -2,7 +2,7 @@ package model.demand;
 
 import java.util.Map;
 
-import model.building.ConstructionType;
+import model.construction.ConstructionType;
 import model.resources.ResourceType;
 
 /**
