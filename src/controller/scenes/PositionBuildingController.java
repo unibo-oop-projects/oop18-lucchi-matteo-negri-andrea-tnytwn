@@ -13,7 +13,7 @@ import utility.GamePropertiesHelper;
 import utility.PositionControllerHelper;
 
 /**
- * 
+ * Controller of the view PositionBuilding.
  */
 public class PositionBuildingController {
 
@@ -39,7 +39,7 @@ public class PositionBuildingController {
     private Label info; // Value injected by FXMLLoader
 
     /**
-     * 
+     * Set the position where the new building will be built.
      * @param event
      *          the click of the mouse
      */
@@ -61,7 +61,7 @@ public class PositionBuildingController {
     }
 
     /**
-     * 
+     * Close the window.
      * @param event
      *          the click of the mouse
      */

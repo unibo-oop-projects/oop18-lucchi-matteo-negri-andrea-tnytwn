@@ -41,7 +41,7 @@ public class PauseMenuController {
     }
 
     /**
-     * 
+     * Set the remaining time to the end of the Game Day.
      * @param time
      *          time left to end the Game Day.
      */

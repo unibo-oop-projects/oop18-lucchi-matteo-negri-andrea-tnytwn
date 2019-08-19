@@ -7,8 +7,6 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import javafx.beans.property.SimpleIntegerProperty;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.util.Pair;
 import model.achievements.Achievement;
 import model.achievements.AchievementCreatorUtils;
@@ -18,6 +16,10 @@ import model.buildingscounter.BuildingsCounter;
 import model.buildingscounter.BuildingsCounterImpl;
 import model.gamemap.GameMap;
 import model.gamemap.GameMapImpl;
+import model.messages.AchievementsUnlock;
+import model.messages.NotEnoughMoneyError;
+import model.messages.NotEnoughWorkersError;
+import model.messages.SpaceNotFreeError;
 import model.resources.ResourceImpl;
 import model.resources.Resource;
 import model.resources.ResourceType;
@@ -29,6 +31,7 @@ import model.welfare.WelfareImpl;
  * The Singleton template is used.
  */
 public final class GameImpl implements Game {
+
     /**
      * The only instance of Singleton GameImpl.
      */
@@ -63,6 +66,7 @@ public final class GameImpl implements Game {
      * The current number of free workers in the city.
      */
     private final Resource freeWorkers;
+
     /**
      * The Welfare indicator of the city.
      */
@@ -107,26 +111,32 @@ public final class GameImpl implements Game {
      * The duration of single day in milliseconds.
      */
     private static final int DAY_DURATION = 60000;
+
     /**
      * The initial value of the money Resource.
      */
     private static final int START_MONEY = 4000;
+
     /**
      * The initial value of the water Resource.
      */
     private static final int START_WATER = 100;
+
     /**
      * The initial value of the energy Resource.
      */
     private static  final int START_ENERGY = 100;
+
     /**
      * How many days have passed in the current Game.
      */
     private Integer days;
+
     /**
      * The counter is used to maintain the number of every type of building.
      */
     private final BuildingsCounter counter;
+
     /**
      * The daily operations to be done.
      */
@@ -141,8 +151,6 @@ public final class GameImpl implements Game {
      * The constructor used just at first use.
      */
     private GameImpl() {
-        /* Maybe we should add String description on the ResourceType enum*/
-        /*ML: "There is one already"*/
         this.money = new ResourceImpl(ResourceType.MONEY, START_MONEY);
         this.water = new ResourceImpl(ResourceType.WATER, START_WATER);
         this.energy = new ResourceImpl(ResourceType.ENERGY, START_ENERGY);
@@ -168,10 +176,12 @@ public final class GameImpl implements Game {
      * This class is used for the Daily Tasks of the Game.
      */
     public class DaysTimerTask extends TimerTask {
+
         /**
          * A reference to the current Game.
          */
         private final GameImpl currentGame;
+
         /**
          * Default constructor.
          * @param cGame
@@ -181,6 +191,7 @@ public final class GameImpl implements Game {
             super();
             this.currentGame = cGame;
         }
+
         /**
          * This method manages all the events that occur in one day of the Game.
          */
@@ -196,14 +207,17 @@ public final class GameImpl implements Game {
                 System.out.println(this.currentGame.getGameDays());
                 this.currentGame.getResources().forEach(x -> System.out.println(x.getName() + x.getValue()));
             } catch (IllegalArgumentException e) {
-                System.out.println("NOT ENOUGH RESOURCES");
-                //MOSTRARE SCHERMATA DI ERRORE? INIZIARE FALLIMENTO?
+                e.printStackTrace();
             } finally {
                 this.currentGame.days++;
             }
         }
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#stopTime()
+     */
     @Override
     public long stopTime() {
         final long timeLeft = this.dailyTask.scheduledExecutionTime();
@@ -211,6 +225,10 @@ public final class GameImpl implements Game {
         return DAY_DURATION - timeLeft;
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#resumeTime(long)
+     */
     @Override
     public void resumeTime(final long timeLeft) {
         this.time.scheduleAtFixedRate(this.dailyTask, timeLeft, DAY_DURATION);
@@ -259,13 +277,17 @@ public final class GameImpl implements Game {
         return res;
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#createBuilding(model.building.Construction, javafx.util.Pair)
+     */
     @Override
-    public void createBuilding(final Construction build, final Pair<Integer, Integer> position) {
+    public boolean createBuilding(final Construction build, final Pair<Integer, Integer> position) {
         if (this.map.isBuilding(position)) {
             if (this.money.canBeDecreased(build.getType().getCost())) {
-                if (build.getType().getPopulationHousingCapacity() <= 0 && !this.freeWorkers.canBeDecreased(-build.getType().getPopulationHousingCapacity())) {
-                    System.out.println("NOT ENOUGH WORKERS ERROR MESSAGE");
-                    //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+                if (build.getType().getPopulationHousingCapacity() <= 0
+                        && !this.freeWorkers.canBeDecreased(-build.getType().getPopulationHousingCapacity())) {
+                    new NotEnoughWorkersError(build.getType().getPopulationHousingCapacity(), this.getFreeWorkers().getValue());
                 } else {
                     if (build.getType().getPopulationHousingCapacity() >= 0) {
                         this.population.add(build.getType().getPopulationHousingCapacity());
@@ -295,25 +317,25 @@ public final class GameImpl implements Game {
                         if (!a.isUnlock()) {
                             a.update(this);
                             if (a.isUnlock()) {
-                                final Alert infoMBOX = new Alert(AlertType.INFORMATION);
-                                infoMBOX.setTitle("ACHIEVEMENT SBLOCCATO!");
-                                infoMBOX.setHeaderText("Nuovo Achievement!");
-                                infoMBOX.setContentText("Hai sbloccato: \n" + a.getName() + "!");
-                                infoMBOX.show();
+                                new AchievementsUnlock(a.getName());
                             }
                         }
                     }
+                    return true;
                 }
             } else {
-                System.out.println("NOT ENOUGH MONEY ERROR MESSAGE");
-              //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+                new NotEnoughMoneyError(build.getType().getCost(), this.getResources().get(0).getValue());
             }
         } else {
-            System.out.println("SPACE NOT FREE ERROR MESSAGE");
-          //XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+            new SpaceNotFreeError();
         }
+        return false;
     }
 
+    /*
+     * (non-Javadoc)
+     * @see model.game.Game#demolishBuilding(model.building.Construction)
+     */
     @Override
     public void demolishBuilding(final Construction build) {
         this.map.deleteBuilding(build);
@@ -343,9 +365,7 @@ public final class GameImpl implements Game {
      */
     @Override
     public Welfare getBuildingWelfare(final Building res) {
-        /*Must consult Andrea Scarpellini and Enrico Collina first.*/
-        //AS: "OK, I understood what I have to do but where I have to put the values?"
-        /*ML: "it isn't decided yet"*/
+        //NOT IMPLEMENTED
         return null;
     }
 
@@ -355,7 +375,7 @@ public final class GameImpl implements Game {
      */
     @Override
     public Welfare getCityWelfare() {
-        /*Must consult Enrico Collina.*/
+      //NOT IMPLEMENTED
         return this.cityWelfare;
     }
 

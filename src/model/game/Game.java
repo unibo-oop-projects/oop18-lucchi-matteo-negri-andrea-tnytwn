@@ -35,8 +35,11 @@ public interface Game {
      *          The Construction to be placed on the Map.
      * @param position
      *          Where build is going to be constructed.
+     * @return
+     *          true:   if building can be built
+     *          false:  if building can't be built
      */
-    void createBuilding(Construction build, Pair<Integer, Integer> position);
+    boolean createBuilding(Construction build, Pair<Integer, Integer> position);
 
     /**
      * This method demolish an existing Building.

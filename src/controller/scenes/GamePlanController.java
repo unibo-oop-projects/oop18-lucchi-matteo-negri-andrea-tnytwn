@@ -16,11 +16,12 @@ import model.game.GameImpl;
 import utility.GamePropertiesHelper;
 import utility.PositionControllerHelper;
 import utility.SystemPropertiesHelper;
+//import view.scenecreator.AchievementsList;
 import view.scenecreator.PositionBuilding;
 import view.scenecreator.ResourcesMenuLauncher;
 
 /**
-*
+* Controller of the viewGamePlan.
 */
 public class GamePlanController {
 
@@ -108,8 +109,19 @@ public class GamePlanController {
     }
 
     /**
-     * 
+     * Open the list of Achievements.
+     * @param event
+     *          the click of the mouse
+     */
+    @FXML
+    public void openAchievements(final ActionEvent event) {
+//        new AchievementsList();
+    }
+
+    /**
+     * Add the sprite of the new building to the gridPane.
      * @param building
+     *          the new building to add to the gridPane
      */
     private void setNewImage(final Construction building) {
         final ImageView tmp = new ImageView(new Image(building.getType().getSpritePath()));
@@ -124,15 +136,17 @@ public class GamePlanController {
     }
 
     /**
-     * 
+     * Try to build the new building.
      * @param building
+     *          the new building to be built
      */
     private void building(final ConstructionType building) {
         if (PositionControllerHelper.isValidPosition()) {
             final Pair<Integer, Integer> position = PositionControllerHelper.getPosition();
-            final Construction edifice = new Building(building, position);
-            GameImpl.getGameImpl().createBuilding(edifice, position);
-            setNewImage(edifice);
+                final Construction edifice = new Building(building, position);
+                if (GameImpl.getGameImpl().createBuilding(edifice, position)) {
+                    setNewImage(edifice);
+                }
         }
     }
 
