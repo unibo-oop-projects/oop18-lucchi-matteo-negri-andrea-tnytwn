@@ -58,6 +58,24 @@ public final class AchievementCreatorUtils {
                 demandCreator.createDemandOfBuildings(bldTmp.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))),
                 AchievementType.BUILDINGS));
 
+        /*
+         * Creation of "Città sicura" achievement
+         */
+        bldTmp.clear();
+        bldTmp.put(ConstructionType.POLIZIA, Integer.valueOf(1));
+        achievements.add(achievementCreator.createAchievement("Città sicura",
+                demandCreator.createDemandOfBuildings(bldTmp.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))),
+                AchievementType.BUILDINGS));
+
+        /*
+         * Creation of "Benvenuti a Las Vegas!" achievement
+         */
+        bldTmp.clear();
+        bldTmp.put(ConstructionType.CASINO, Integer.valueOf(3));
+        achievements.add(achievementCreator.createAchievement("Benvenuti a Las Vegas!",
+                demandCreator.createDemandOfBuildings(bldTmp.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))),
+                AchievementType.BUILDINGS));
+
         return achievements;
     }
 }
