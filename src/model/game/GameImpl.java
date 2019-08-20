@@ -192,7 +192,8 @@ public final class GameImpl implements Game {
                 this.currentGame.energy.add(this.currentGame.energyIncome.get());
                 this.currentGame.days++;
             } catch (IllegalArgumentException e) {
-                e.printStackTrace();
+                this.currentGame.time.cancel();
+                //GAME LOST MESSAGE
             }
         }
     }
