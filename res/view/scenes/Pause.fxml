@@ -12,12 +12,12 @@
          <children>
             <Button fx:id="resume" mnemonicParsing="false" onAction="#resumeGame" text="Riprendi">
                <font>
-                  <Font name="Playbill" size="50.0" />
+                  <Font size="20.0" />
                </font>
             </Button>
             <Button fx:id="exit" mnemonicParsing="false" onAction="#closeApplication" text="Esci">
                <font>
-                  <Font name="Playbill" size="50.0" />
+                  <Font size="20.0" />
                </font>
             </Button>
          </children>

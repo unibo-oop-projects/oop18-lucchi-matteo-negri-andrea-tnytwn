@@ -20,11 +20,11 @@
          <children>
             <Button fx:id="play" mnemonicParsing="false" onAction="#startGame" text="Gioca">
                <font>
-                  <Font name="Playbill" size="50.0" />
+                  <Font size="20.0" />
                </font></Button>
             <Button fx:id="exit" mnemonicParsing="false" onAction="#closeApplication" text="Esci">
                <font>
-                  <Font name="Playbill" size="50.0" />
+                  <Font size="20.0" />
                </font></Button>
          </children>
       </VBox>

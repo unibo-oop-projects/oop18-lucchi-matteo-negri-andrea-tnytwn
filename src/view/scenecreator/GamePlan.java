@@ -48,11 +48,12 @@ public class GamePlan {
             menu.setPrefWidth((double) btn.getPrefWidth());
             menu.setSpacing((double) SystemPropertiesHelper.DEFAULT_SPACING);
             final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
-            scrollBar.setMin(0);
+            scrollBar.setMin(10);
             scrollBar.setMax(100);
+            scrollBar.setValue(scrollBar.getMax() / 2);
             scrollBar.setVisibleAmount(scrollBar.getVisibleAmount() * 3);
             scrollBar.valueProperty().addListener(e -> {
-                buildings.setTranslateY(-scrollBar.getValue());
+                buildings.setTranslateY(scrollBar.getValue());
             });
             scene.setOnKeyReleased(e -> {
                 if (e.getCode() == KeyCode.ESCAPE) {

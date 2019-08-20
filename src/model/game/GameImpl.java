@@ -286,7 +286,7 @@ public final class GameImpl implements Game {
                     }
                     this.money.decrease(build.getType().getCost());
                     this.map.addBuilding(build);
-                    if (build.getType().getMoneyProduction() > 0) {
+                    if (build.getType().getMoneyProduction() >= 0) {
                         this.moneyIncome = new SimpleIntegerProperty(this.moneyIncome.get() + build.getType().getMoneyProduction().intValue());
                     } else {
                         this.moneyCost = new SimpleIntegerProperty(this.moneyIncome.get() - build.getType().getMoneyProduction().intValue());

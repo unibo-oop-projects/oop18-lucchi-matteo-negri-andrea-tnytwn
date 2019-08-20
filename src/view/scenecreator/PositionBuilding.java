@@ -26,8 +26,6 @@ public class PositionBuilding {
     public PositionBuilding(final ConstructionType type) {
         try {
             final BorderPane root = (BorderPane) FXMLLoader.load(getClass().getResource("/view/scenes/PositionBuilding.fxml"));
-//            root.setPrefWidth((double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION);
-//            root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             final Label labelType = (Label) ((HBox) ((VBox) root.getChildren().get(1)).getChildren().get(0)).getChildren().get(1);
             final Label labelCost = (Label) ((HBox) ((VBox) root.getChildren().get(1)).getChildren().get(1)).getChildren().get(1);
             final Label labelInfo = (Label) root.getChildren().get(2);
@@ -44,7 +42,6 @@ public class PositionBuilding {
             });
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
-//            PauseMenuController.setRemainingTime(time);
         } catch (Exception e) {
             e.printStackTrace();
         }

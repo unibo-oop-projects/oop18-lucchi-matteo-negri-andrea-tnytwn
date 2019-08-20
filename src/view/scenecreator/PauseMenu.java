@@ -26,7 +26,7 @@ public class PauseMenu {
             root.setPrefHeight((double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION);
             final VBox buttons = (VBox) root.getChildren().get(0);
             buttons.setSpacing((double) SystemPropertiesHelper.DEFAULT_SPACING);
-            final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION / 3, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 3);
+            final Scene scene = new Scene(root, (double) SystemPropertiesHelper.PREFERRED_WIDTH_RESOLUTION / 4, (double) SystemPropertiesHelper.PREFERRED_HEIGHT_RESOLUTION / 4);
             final Stage stage = new Stage();
             stage.setScene(scene);
             stage.setResizable(false);
