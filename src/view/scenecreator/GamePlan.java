@@ -49,7 +49,8 @@ public class GamePlan {
             scrollBar.setMin(10);
             scrollBar.setMax(100);
             scrollBar.setValue(scrollBar.getMax() / 2);
-            scrollBar.setVisibleAmount(scrollBar.getVisibleAmount() * 3);
+            buildings.setTranslateY(scrollBar.getValue() / 2);
+            scrollBar.setVisibleAmount(scrollBar.getVisibleAmount() * 2);
             scrollBar.valueProperty().addListener(e -> {
                 buildings.setTranslateY(scrollBar.getValue());
             });
