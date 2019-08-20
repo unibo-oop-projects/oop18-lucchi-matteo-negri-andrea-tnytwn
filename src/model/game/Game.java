@@ -4,11 +4,9 @@ import java.util.List;
 import javafx.util.Pair;
 import model.achievements.Achievement;
 import model.buildingscounter.BuildingsCounter;
-import model.construction.Building;
 import model.construction.Construction;
 import model.gamemap.GameMap;
 import model.resources.Resource;
-import model.welfare.Welfare;
 
 /**
  * This interface models the main actor of the game.
@@ -47,22 +45,6 @@ public interface Game {
      *          The building to be demolished.
      */
     void demolishBuilding(Construction build);
-
-    /**
-     * This method shown the Welfare status of a Residential Building.
-     * @param res
-     *          The Residential building.
-     * @return Welfare
-     *          The current status of welfare of this residential building.
-     */
-    Welfare getBuildingWelfare(Building res);
-
-    /**
-     * This method return the current status of the city Welfare.
-     * @return Welfare
-     *          The city current Welfare.
-     */
-    Welfare getCityWelfare();
 
     /**
      * This method returns the daily incomes of all type of resources.

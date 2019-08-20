@@ -12,7 +12,6 @@ import model.achievements.Achievement;
 import model.achievements.AchievementCreatorUtils;
 import model.buildingscounter.BuildingsCounter;
 import model.buildingscounter.BuildingsCounterImpl;
-import model.construction.Building;
 import model.construction.Construction;
 import model.gamemap.GameMap;
 import model.gamemap.GameMapImpl;
@@ -24,8 +23,6 @@ import model.messages.SpaceNotFreeError;
 import model.resources.ResourceImpl;
 import model.resources.Resource;
 import model.resources.ResourceType;
-import model.welfare.Welfare;
-import model.welfare.WelfareImpl;
 
 /**
  * This class implements the interface Game.
@@ -67,11 +64,6 @@ public final class GameImpl implements Game {
      * The current number of free workers in the city.
      */
     private final Resource freeWorkers;
-
-    /**
-     * The Welfare indicator of the city.
-     */
-    private final Welfare cityWelfare;
 
     /**
      * The time passed since the beginning of the game.
@@ -158,7 +150,6 @@ public final class GameImpl implements Game {
         this.population = new ResourceImpl(ResourceType.PEOPLE, 0);
         this.freeWorkers = new ResourceImpl(ResourceType.PEOPLE, 0);
         this.map = new GameMapImpl();
-        this.cityWelfare = new WelfareImpl();
         this.counter = new BuildingsCounterImpl();
         this.achievements = AchievementCreatorUtils.createListOfAchievements();
         this.moneyIncome = new SimpleIntegerProperty(0);
@@ -382,26 +373,6 @@ public final class GameImpl implements Game {
             this.map.deleteBuilding(build);
             this.counter.removeBuilding(build.getType());
         }
-    } 
-
-    /*
-     * (non-Javadoc)
-     * @see model.game.Game#getBuildingWelfare(model.buildings.Residential)
-     */
-    @Override
-    public Welfare getBuildingWelfare(final Building res) {
-        //NOT IMPLEMENTED
-        return null;
-    }
-
-    /*
-     * (non-Javadoc)
-     * @see model.game.Game#getCityWelfare()
-     */
-    @Override
-    public Welfare getCityWelfare() {
-      //NOT IMPLEMENTED
-        return this.cityWelfare;
     }
 
     /*

@@ -80,8 +80,6 @@ public class ResourcesMenuController implements Initializable {
             this.rmc.resourcesMenuBigTableDailyCostColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("cos"));
             this.rmc.resourcesMenuBigTableDailyTotalColumn.setCellValueFactory(new PropertyValueFactory<DisposableResource, Integer>("tot"));
             this.rmc.resourcesMenuBigTable.setItems(this.rmc.currentResources);
-
-            this.rmc.resourcesMenuWelfare.setText(GameImpl.getGameImpl().getCityWelfare().getStatus().name()); // Here comes your void to refresh the whole application.
         }
 
     }

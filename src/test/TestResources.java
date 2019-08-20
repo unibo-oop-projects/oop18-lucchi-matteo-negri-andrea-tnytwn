@@ -4,11 +4,6 @@ import model.resources.Resource;
 import model.resources.ResourceImpl;
 import model.resources.ResourceType;
 
-import model.welfare.Welfare;
-import model.welfare.WelfareImpl;
-import model.welfare.WelfareParameter;
-import model.welfare.WelfareStatus;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -123,39 +118,5 @@ public class TestResources {
        res.add(10);
        assertEquals(res.getValue().intValue(), 10);
        res.decrease(100);
-    }
-
-    /**
-     * Test the livable condition.
-     */
-    @Test public void testLivableWelfareConditionOK() {
-        try {
-                final Welfare res = new WelfareImpl();
-                assertFalse(res.livable());
-                res.setParameter(WelfareParameter.WATER_COVERAGE, true);
-                res.setParameter(WelfareParameter.POLLUTION, false);
-                res.setParameter(WelfareParameter.ELECTRIC_COVERAGE, true);
-                assertTrue(res.livable());
-                res.setParameter(WelfareParameter.WATER_COVERAGE, false);
-                assertFalse(res.livable());
-        } catch (Exception e) {
-            fail(e.getMessage());
-        }
-    }
-    /**
-     * Test the status of welfare.
-     */
-    @Test public void testStatusWelfareConditionOK() {
-        try {
-                final Welfare res = new WelfareImpl();
-                assertFalse(res.livable());
-                res.setParameter(WelfareParameter.WATER_COVERAGE, true);
-                res.setParameter(WelfareParameter.POLLUTION, false);
-                res.setParameter(WelfareParameter.ELECTRIC_COVERAGE, true);
-                assertTrue(res.livable());
-                assertEquals(WelfareStatus.SUFFICIENT, res.getStatus());
-        } catch (Exception e) {
-            fail(e.getMessage());
-        }
     }
 }
