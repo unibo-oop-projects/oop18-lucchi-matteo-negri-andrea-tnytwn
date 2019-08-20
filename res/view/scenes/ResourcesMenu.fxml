@@ -9,9 +9,9 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="resourcesMenuAnchorPane" prefHeight="380.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="resourcesMenuAnchorPane" prefHeight="267.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <SplitPane fx:id="resourcesMenuSplitPane" dividerPositions="0.20105820105820105" orientation="VERTICAL" prefHeight="500.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <SplitPane fx:id="resourcesMenuSplitPane" dividerPositions="0.20481927710843373" orientation="VERTICAL" prefHeight="500.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <items>
           <AnchorPane fx:id="resourcesMenuTitlePane" minHeight="0.0" minWidth="0.0" prefHeight="82.0" prefWidth="598.0">
                <children>
@@ -22,13 +22,13 @@
       			  </ImageView>
                </children>
             </AnchorPane>
-          <AnchorPane fx:id="resourcesMenuBodyPane" minHeight="0.0" minWidth="0.0" prefHeight="245.0" prefWidth="598.0">
+          <AnchorPane fx:id="resourcesMenuBodyPane" minHeight="0.0" minWidth="0.0" prefHeight="208.0" prefWidth="598.0">
                <children>
-                  <SplitPane fx:id="resourcesMenuSplitBodyPane" dividerPositions="0.43097643097643096" orientation="VERTICAL" prefHeight="262.0" prefWidth="598.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                  <SplitPane fx:id="resourcesMenuSplitBodyPane" dividerPositions="0.5242718446601942" orientation="VERTICAL" prefHeight="208.0" prefWidth="598.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                     <items>
-                      <AnchorPane fx:id="resourcesMenuBodyPaneTop" minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                      <AnchorPane fx:id="resourcesMenuBodyPaneTop" minHeight="0.0" minWidth="0.0" prefHeight="78.0" prefWidth="596.0">
                            <children>
-                              <TableView fx:id="resourcesMenuBigTable" prefHeight="127.0" prefWidth="596.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                              <TableView fx:id="resourcesMenuBigTable" prefHeight="130.0" prefWidth="596.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                 <columns>
                                     <TableColumn fx:id="resourcesMenuBigTableIconColumn" prefWidth="42.0" />
                                     <TableColumn fx:id="resourcesMenuBigTableTypeColumn" prefWidth="94.0" text="Tipo" />
@@ -40,21 +40,14 @@
                               </TableView>
                            </children>
                         </AnchorPane>
-                      <AnchorPane fx:id="resourcesMenuBodyPaneBottom" minHeight="0.0" minWidth="0.0" prefHeight="187.0" prefWidth="596.0">
+                      <AnchorPane fx:id="resourcesMenuBodyPaneBottom" minHeight="0.0" minWidth="0.0" prefHeight="104.0" prefWidth="596.0">
                            <children>
-                              <Label fx:id="resourcesMenuPopulationTitle" layoutX="62.0" layoutY="21.0" prefHeight="20.0" prefWidth="80.0" text="Popolazione">
+                              <Label fx:id="resourcesMenuPopulationTitle" layoutX="62.0" layoutY="11.0" prefHeight="20.0" prefWidth="80.0" text="Popolazione">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="resourcesMenuPopulation" layoutX="142.0" layoutY="21.0" prefHeight="20.0" prefWidth="80.0">
-                                 <font>
-                                    <Font name="System Bold" size="12.0" />
-                                 </font>
-                              </Label>
-                              <ImageView fx:id="resourcesMenuPopulationIcon" fitHeight="40.0" fitWidth="40.0" layoutX="14.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" />
-                              <ImageView fx:id="resourcesMenuWelfareIcon" fitHeight="40.0" fitWidth="40.0" layoutX="14.0" layoutY="63.0" pickOnBounds="true" preserveRatio="true" />
-                              <Label fx:id="resourcesMenuWelfareTitle" layoutX="62.0" layoutY="132.0" prefHeight="20.0" prefWidth="80.0" text="Welfare">
+                              <Label fx:id="resourcesMenuPopulation" layoutX="142.0" layoutY="11.0" prefHeight="20.0" prefWidth="80.0">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>
@@ -64,12 +57,12 @@
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="resourcesMenuFreeWorkersTitle" layoutX="62.0" layoutY="53.0" prefHeight="20.0" prefWidth="137.0" text="Lavoratori disocuppati">
+                              <Label fx:id="resourcesMenuFreeWorkersTitle" layoutX="62.0" layoutY="48.0" prefHeight="20.0" prefWidth="137.0" text="Lavoratori disocuppati">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="resourcesMenuFreeWorkers" layoutX="199.0" layoutY="53.0" prefHeight="20.0" prefWidth="80.0">
+                              <Label fx:id="resourcesMenuFreeWorkers" layoutX="199.0" layoutY="48.0" prefHeight="20.0" prefWidth="80.0">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>

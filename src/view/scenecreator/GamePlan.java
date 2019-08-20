@@ -6,11 +6,9 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollBar;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-//import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import model.construction.ConstructionType;
 import model.game.GameImpl;
@@ -54,11 +52,6 @@ public class GamePlan {
             scrollBar.setVisibleAmount(scrollBar.getVisibleAmount() * 3);
             scrollBar.valueProperty().addListener(e -> {
                 buildings.setTranslateY(scrollBar.getValue());
-            });
-            scene.setOnKeyReleased(e -> {
-                if (e.getCode() == KeyCode.ESCAPE) {
-                    new PauseMenu(GameImpl.getGameImpl().stopTime());
-                }
             });
             final Stage gamePlan = new Stage();
             gamePlan.setTitle("Tiny Town");

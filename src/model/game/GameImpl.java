@@ -131,11 +131,6 @@ public final class GameImpl implements Game {
     private final BuildingsCounter counter;
 
     /**
-     * The daily operations to be done.
-     */
-    private final DaysTimerTask dailyTask;
-
-    /**
      * The list of achievements.
      */
     private final List<Achievement> achievements;
@@ -160,8 +155,7 @@ public final class GameImpl implements Game {
         this.energyCost = new SimpleIntegerProperty(0);
         this.days = 0;
         this.time = new Timer();
-        this.dailyTask = new DaysTimerTask(this);
-        this.time.scheduleAtFixedRate(this.dailyTask, 0, DAY_DURATION);
+        this.time.scheduleAtFixedRate(new DaysTimerTask(this), 0, DAY_DURATION);
     }
 
     /**
@@ -203,28 +197,8 @@ public final class GameImpl implements Game {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * @see model.game.Game#stopTime()
-     */
-    @Override
-    public long stopTime() {
-        final long timeLeft = this.dailyTask.scheduledExecutionTime();
-        this.time.cancel();
-        return DAY_DURATION - timeLeft;
-    }
-
-    /*
-     * (non-Javadoc)
-     * @see model.game.Game#resumeTime(long)
-     */
-    @Override
-    public void resumeTime(final long timeLeft) {
-        this.time.scheduleAtFixedRate(this.dailyTask, timeLeft, DAY_DURATION);
-    }
-
     /**
-     * @return the time
+     * @return the timer used for the daily updates to the Resources.
      */
     public Timer getTime() {
         return this.time;
@@ -274,7 +248,7 @@ public final class GameImpl implements Game {
     public boolean createBuilding(final Construction build, final Pair<Integer, Integer> position) {
         if (this.map.isBuilding(position)) {
             if (this.money.canBeDecreased(build.getType().getCost())) {
-                if (build.getType().getPopulationHousingCapacity() <= 0
+                if (build.getType().getPopulationHousingCapacity() < 0
                         && !this.freeWorkers.canBeDecreased(-build.getType().getPopulationHousingCapacity())) {
                     new NotEnoughWorkersError(build.getType().getPopulationHousingCapacity(), this.getFreeWorkers().getValue());
                 } else {

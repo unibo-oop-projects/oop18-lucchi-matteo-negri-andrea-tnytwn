@@ -92,6 +92,6 @@ public class ResourceImpl implements Resource {
      *          If there aren't enough resources.
      */
     public boolean canBeDecreased(final int quantity) {
-        return !(this.type.isBottom() && this.value < quantity);
+        return !(this.type.isBottom() && this.value <= quantity);
     }
 }

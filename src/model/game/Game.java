@@ -73,19 +73,6 @@ public interface Game {
      *          how many days have passed in the Game.
      */
     Integer getGameDays();
-
-    /**
-     * This method stops time.
-     * @return Integer
-     *          The time left of the current day.
-     */
-    long stopTime();
-    /**
-     * This method resumes the Game time from when it stopped.
-     * @param timeLeft
-     *          The time left for the current day.
-     */
-    void resumeTime(long timeLeft);
     /**
      * 
      * @return
