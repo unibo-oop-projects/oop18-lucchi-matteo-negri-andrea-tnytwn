@@ -193,7 +193,7 @@ public final class GameImpl implements Game {
                 this.currentGame.days++;
             } catch (IllegalArgumentException e) {
                 this.currentGame.time.cancel();
-                //GAME LOST MESSAGE
+                Runtime.getRuntime().exit(0);
             }
         }
     }
