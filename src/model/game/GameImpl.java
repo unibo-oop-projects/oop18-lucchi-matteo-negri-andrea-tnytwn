@@ -103,22 +103,22 @@ public final class GameImpl implements Game {
     /**
      * The duration of single day in milliseconds.
      */
-    private static final int DAY_DURATION = 60000;
+    public static final int DAY_DURATION = 60000;
 
     /**
      * The initial value of the money Resource.
      */
-    private static final int START_MONEY = 4000;
+    public static final int START_MONEY = 4000;
 
     /**
      * The initial value of the water Resource.
      */
-    private static final int START_WATER = 100;
+    public static final int START_WATER = 100;
 
     /**
      * The initial value of the energy Resource.
      */
-    private static  final int START_ENERGY = 100;
+    public static  final int START_ENERGY = 100;
 
     /**
      * How many days have passed in the current Game.

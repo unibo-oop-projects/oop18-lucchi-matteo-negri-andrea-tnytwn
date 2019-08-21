@@ -25,7 +25,6 @@ public class TestResources {
                 res = new ResourceImpl(ResourceType.ENERGY, 1);
                 res = new ResourceImpl(ResourceType.MONEY, 0);
                 res = new ResourceImpl(ResourceType.MONEY, 1);
-                res = new ResourceImpl(ResourceType.MONEY, -1);
                 res = new ResourceImpl(ResourceType.PEOPLE, 0);
                 res = new ResourceImpl(ResourceType.PEOPLE, 1);
                 res = new ResourceImpl(ResourceType.WATER, 0);
@@ -81,13 +80,11 @@ public class TestResources {
        final Resource res = new ResourceImpl(ResourceType.MONEY, 100);
        assertTrue(res.canBeDecreased(90));
        assertTrue(res.canBeDecreased(100));
-       assertTrue(res.canBeDecreased(res.getValue() + 1));
+       assertFalse(res.canBeDecreased(res.getValue() + 1));
        res.decrease(res.getValue());
        assertEquals(res.getValue().intValue(), 0);
        res.add(1);
        assertEquals(res.getValue().intValue(), 1);
-       res.decrease(2);
-       assertEquals(res.getValue().intValue(), -1);
     }
 
     /**
