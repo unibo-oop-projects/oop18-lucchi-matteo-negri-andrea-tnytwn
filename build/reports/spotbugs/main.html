@@ -1,0 +1,630 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>SpotBugs Report</title>
+<style type="text/css">
+		.tablerow0 {
+			background: #EEEEEE;
+		}
+
+		.tablerow1 {
+			background: white;
+		}
+
+		.detailrow0 {
+			background: #EEEEEE;
+		}
+
+		.detailrow1 {
+			background: white;
+		}
+
+		.tableheader {
+			background: #b9b9fe;
+			font-size: larger;
+		}
+
+		.tablerow0:hover, .tablerow1:hover {
+			background: #aaffaa;
+		}
+
+		.priority-1 {
+		    color: red;
+		    font-weight: bold;
+		}
+		.priority-2 {
+		    color: orange;
+		    font-weight: bold;
+		}
+		.priority-3 {
+		    color: green;
+		    font-weight: bold;
+		}
+		.priority-4 {
+		    color: blue;
+		    font-weight: bold;
+		}
+		</style>
+<script type="text/javascript">
+			function toggleRow(elid) {
+				if (document.getElementById) {
+					element = document.getElementById(elid);
+					if (element) {
+						if (element.style.display == 'none') {
+							element.style.display = 'block';
+							//window.status = 'Toggle on!';
+						} else {
+							element.style.display = 'none';
+							//window.status = 'Toggle off!';
+						}
+					}
+				}
+			}
+		</script>
+</head>
+<body>
+<h1>
+<a href="https://spotbugs.github.io/">SpotBugs</a> Report</h1>
+<h2>Project Information</h2>
+<p>Project: 
+		</p>
+<p>SpotBugs version: 3.1.10</p>
+<p>Code analyzed:</p>
+<ul>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/view/scenecreator/PauseMenu.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/view/scenecreator/ResourcesMenuLauncher.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/view/scenecreator/PositionBuilding.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/view/scenecreator/MainMenu.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/view/scenecreator/GamePlan.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/controller/scenes/MainMenuController.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/controller/scenes/GamePlanController.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/controller/scenes/PositionBuildingController.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/controller/scenes/ResourcesMenuController$DisposableResource.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/controller/scenes/ResourcesMenuController$ResourceRefreshTask.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/controller/scenes/ResourcesMenuController.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/controller/scenes/PauseMenuController.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/utility/SystemPropertiesHelper.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/utility/PositionControllerHelper.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/utility/GamePropertiesHelper.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/tinytown/TinyTown.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/construction/Building.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/construction/Construction.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/construction/Street.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/construction/ConstructionType.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/buildingscounter/BuildingsCounterImpl.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/buildingscounter/BuildingsCounter.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/messages/NotEnoughMoneyError.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/messages/SpaceNotFreeError.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/messages/FewWorkersError.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/messages/NotEnoughWorkersError.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/messages/AchievementsUnlock.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/messages/GameLost.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/resources/ResourceType.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/resources/ResourceImpl.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/resources/Resource.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/gamemap/GameMap.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/gamemap/GameMapImpl.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/game/Game.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/game/GameImpl$DaysTimerTask.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/game/GameImpl.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/demand/DemandImpl.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/demand/Demand.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/demand/DemandFactoryImpl.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/demand/DemandFactory.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/observer/Observer.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/achievements/AchievementFactoryImpl.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/achievements/AchievementImpl$1.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/achievements/AchievementType.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/achievements/AchievementCreatorUtils.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/achievements/AchievementFactory.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/achievements/AchievementImpl.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/model/achievements/Achievement.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/test/TestAchievements.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/test/TestMap.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/test/TestGame.class</li>
+<li>/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/build/classes/java/main/test/TestResources.class</li>
+</ul>
+<p>
+<br/>
+<br/>
+</p>
+<h2>Metrics</h2>
+<p>1223 lines of code analyzed,
+	in 52 classes, 
+	in 14 packages.</p>
+<table width="500" cellpadding="5" cellspacing="2">
+<tr class="tableheader">
+<th align="left">Metric</th>
+<th align="right">Total</th>
+<th align="right">Density*</th>
+</tr>
+<tr class="tablerow0">
+<td>High Priority Warnings</td>
+<td align="right"/>
+<td align="right">0.00</td>
+</tr>
+<tr class="tablerow1">
+<td>Medium Priority Warnings</td>
+<td align="right">8</td>
+<td align="right">6.54</td>
+</tr>
+<tr class="tablerow1">
+<td>Low Priority Warnings</td>
+<td align="right">12</td>
+<td align="right">9.81</td>
+</tr>
+<tr class="$totalClass">
+<td>
+<b>Total Warnings</b>
+</td>
+<td align="right">
+<b>20</b>
+</td>
+<td align="right">
+<b>16.35</b>
+</td>
+</tr>
+</table>
+<p>
+<i>(* Defects per Thousand lines of non-commenting source statements)</i>
+</p>
+<p>
+<br/>
+<br/>
+</p>
+<h2>Contents</h2>
+<ul>
+<li>
+<a href="#Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+</li>
+<li>
+<a href="#Warnings_PERFORMANCE">Performance Warnings</a>
+</li>
+<li>
+<a href="#Warnings_STYLE">Dodgy code Warnings</a>
+</li>
+<li>
+<a href="#Details">Details</a>
+</li>
+</ul>
+<h1>Summary</h1>
+<table width="500" cellpadding="5" cellspacing="2">
+<tr class="tableheader">
+<th align="left">Warning Type</th>
+<th align="right">Number</th>
+</tr>
+<tr class="tablerow0">
+<td>
+<a href="#Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+</td>
+<td align="right">5</td>
+</tr>
+<tr class="tablerow1">
+<td>
+<a href="#Warnings_PERFORMANCE">Performance Warnings</a>
+</td>
+<td align="right">2</td>
+</tr>
+<tr class="tablerow0">
+<td>
+<a href="#Warnings_STYLE">Dodgy code Warnings</a>
+</td>
+<td align="right">13</td>
+</tr>
+<tr class="tablerow1">
+<td>
+<b>Total</b>
+</td>
+<td align="right">
+<b>20</b>
+</td>
+</tr>
+</table>
+<h1>Warnings</h1>
+<p>Click on a warning row to see full context information.</p>
+<h2>
+<a name="Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+</h2>
+<table class="warningtable" width="100%" cellspacing="0">
+<tr class="tableheader">
+<th align="left">Code</th>
+<th align="left">Warning</th>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N66765');">
+<td>
+<span class="priority-3">UI</span>
+</td>
+<td>Usage of GetResource in new view.scenecreator.GamePlan(ActionEvent) may be unsafe if class is extended</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N66765" style="display: none;">
+<a href="#UI_INHERITANCE_UNSAFE_GETRESOURCE">Bug type UI_INHERITANCE_UNSAFE_GETRESOURCE (click for details)</a>
+<br/>In class view.scenecreator.GamePlan<br/>In method new view.scenecreator.GamePlan(ActionEvent)<br/>At GamePlan.java:[line 29]</p>
+</td>
+</tr>
+<tr class="tablerow0" onclick="toggleRow('N66821');">
+<td>
+<span class="priority-3">UI</span>
+</td>
+<td>Usage of GetResource in new view.scenecreator.MainMenu(Stage) may be unsafe if class is extended</td>
+</tr>
+<tr class="detailrow0">
+<td/>
+<td>
+<p id="N66821" style="display: none;">
+<a href="#UI_INHERITANCE_UNSAFE_GETRESOURCE">Bug type UI_INHERITANCE_UNSAFE_GETRESOURCE (click for details)</a>
+<br/>In class view.scenecreator.MainMenu<br/>In method new view.scenecreator.MainMenu(Stage)<br/>At MainMenu.java:[line 21]</p>
+</td>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N66877');">
+<td>
+<span class="priority-3">UI</span>
+</td>
+<td>Usage of GetResource in new view.scenecreator.PauseMenu(long) may be unsafe if class is extended</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N66877" style="display: none;">
+<a href="#UI_INHERITANCE_UNSAFE_GETRESOURCE">Bug type UI_INHERITANCE_UNSAFE_GETRESOURCE (click for details)</a>
+<br/>In class view.scenecreator.PauseMenu<br/>In method new view.scenecreator.PauseMenu(long)<br/>At PauseMenu.java:[line 24]</p>
+</td>
+</tr>
+<tr class="tablerow0" onclick="toggleRow('N66990');">
+<td>
+<span class="priority-3">UI</span>
+</td>
+<td>Usage of GetResource in new view.scenecreator.PositionBuilding(ConstructionType) may be unsafe if class is extended</td>
+</tr>
+<tr class="detailrow0">
+<td/>
+<td>
+<p id="N66990" style="display: none;">
+<a href="#UI_INHERITANCE_UNSAFE_GETRESOURCE">Bug type UI_INHERITANCE_UNSAFE_GETRESOURCE (click for details)</a>
+<br/>In class view.scenecreator.PositionBuilding<br/>In method new view.scenecreator.PositionBuilding(ConstructionType)<br/>At PositionBuilding.java:[line 28]</p>
+</td>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N67046');">
+<td>
+<span class="priority-3">UI</span>
+</td>
+<td>Usage of GetResource in new view.scenecreator.ResourcesMenuLauncher(Stage) may be unsafe if class is extended</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N67046" style="display: none;">
+<a href="#UI_INHERITANCE_UNSAFE_GETRESOURCE">Bug type UI_INHERITANCE_UNSAFE_GETRESOURCE (click for details)</a>
+<br/>In class view.scenecreator.ResourcesMenuLauncher<br/>In method new view.scenecreator.ResourcesMenuLauncher(Stage)<br/>At ResourcesMenuLauncher.java:[line 22]</p>
+</td>
+</tr>
+</table>
+<h2>
+<a name="Warnings_PERFORMANCE">Performance Warnings</a>
+</h2>
+<table class="warningtable" width="100%" cellspacing="0">
+<tr class="tableheader">
+<th align="left">Code</th>
+<th align="left">Warning</th>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N65821');">
+<td>
+<span class="priority-2">SIC</span>
+</td>
+<td>Should controller.scenes.ResourcesMenuController$DisposableResource be a _static_ inner class?</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N65821" style="display: none;">
+<a href="#SIC_INNER_SHOULD_BE_STATIC">Bug type SIC_INNER_SHOULD_BE_STATIC (click for details)</a>
+<br/>In class controller.scenes.ResourcesMenuController$DisposableResource<br/>At ResourcesMenuController.java:[lines 107-149]</p>
+</td>
+</tr>
+<tr class="tablerow0" onclick="toggleRow('N65931');">
+<td>
+<span class="priority-2">SIC</span>
+</td>
+<td>Should model.game.GameImpl$DaysTimerTask be a _static_ inner class?</td>
+</tr>
+<tr class="detailrow0">
+<td/>
+<td>
+<p id="N65931" style="display: none;">
+<a href="#SIC_INNER_SHOULD_BE_STATIC">Bug type SIC_INNER_SHOULD_BE_STATIC (click for details)</a>
+<br/>In class model.game.GameImpl$DaysTimerTask<br/>At GameImpl.java:[lines 176-198]</p>
+</td>
+</tr>
+</table>
+<h2>
+<a name="Warnings_STYLE">Dodgy code Warnings</a>
+</h2>
+<table class="warningtable" width="100%" cellspacing="0">
+<tr class="tableheader">
+<th align="left">Code</th>
+<th align="left">Warning</th>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N65858');">
+<td>
+<span class="priority-2">DLS</span>
+</td>
+<td>Dead store to $L3 in model.game.GameImpl$DaysTimerTask.run()</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N65858" style="display: none;">
+<a href="#DLS_DEAD_LOCAL_STORE">Bug type DLS_DEAD_LOCAL_STORE (click for details)</a>
+<br/>In class model.game.GameImpl$DaysTimerTask<br/>In method model.game.GameImpl$DaysTimerTask.run()<br/>Local variable stored in JVM register 3<br/>At GameImpl.java:[line 193]</p>
+</td>
+</tr>
+<tr class="tablerow0" onclick="toggleRow('N66025');">
+<td>
+<span class="priority-2">DLS</span>
+</td>
+<td>Dead store to res in test.TestResources.testEnergyCreationNO()</td>
+</tr>
+<tr class="detailrow0">
+<td/>
+<td>
+<p id="N66025" style="display: none;">
+<a href="#DLS_DEAD_LOCAL_STORE">Bug type DLS_DEAD_LOCAL_STORE (click for details)</a>
+<br/>In class test.TestResources<br/>In method test.TestResources.testEnergyCreationNO()<br/>Local variable named res<br/>At TestResources.java:[line 41]</p>
+</td>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N66101');">
+<td>
+<span class="priority-2">DLS</span>
+</td>
+<td>Dead store to res in test.TestResources.testPeopleCreationNO()</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N66101" style="display: none;">
+<a href="#DLS_DEAD_LOCAL_STORE">Bug type DLS_DEAD_LOCAL_STORE (click for details)</a>
+<br/>In class test.TestResources<br/>In method test.TestResources.testPeopleCreationNO()<br/>Local variable named res<br/>At TestResources.java:[line 49]</p>
+</td>
+</tr>
+<tr class="tablerow0" onclick="toggleRow('N66177');">
+<td>
+<span class="priority-2">DLS</span>
+</td>
+<td>Dead store to res in test.TestResources.testResourceCreationOK()</td>
+</tr>
+<tr class="detailrow0">
+<td/>
+<td>
+<p id="N66177" style="display: none;">
+<a href="#DLS_DEAD_LOCAL_STORE">Bug type DLS_DEAD_LOCAL_STORE (click for details)</a>
+<br/>In class test.TestResources<br/>In method test.TestResources.testResourceCreationOK()<br/>Local variable named res<br/>At TestResources.java:[line 31]</p>
+</td>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N66256');">
+<td>
+<span class="priority-2">DLS</span>
+</td>
+<td>Dead store to res in test.TestResources.testWaterCreationNO()</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N66256" style="display: none;">
+<a href="#DLS_DEAD_LOCAL_STORE">Bug type DLS_DEAD_LOCAL_STORE (click for details)</a>
+<br/>In class test.TestResources<br/>In method test.TestResources.testWaterCreationNO()<br/>Local variable named res<br/>At TestResources.java:[line 57]</p>
+</td>
+</tr>
+<tr class="tablerow0" onclick="toggleRow('N66332');">
+<td>
+<span class="priority-3">DLS</span>
+</td>
+<td>Dead store to res in test.TestResources.testResourceCreationOK()</td>
+</tr>
+<tr class="detailrow0">
+<td/>
+<td>
+<p id="N66332" style="display: none;">
+<a href="#DLS_DEAD_LOCAL_STORE">Bug type DLS_DEAD_LOCAL_STORE (click for details)</a>
+<br/>In class test.TestResources<br/>In method test.TestResources.testResourceCreationOK()<br/>Local variable named res<br/>At TestResources.java:[line 24]<br/>Another occurrence at TestResources.java:[line 25]<br/>Another occurrence at TestResources.java:[line 26]<br/>Another occurrence at TestResources.java:[line 27]<br/>Another occurrence at TestResources.java:[line 28]<br/>Another occurrence at TestResources.java:[line 29]<br/>Another occurrence at TestResources.java:[line 30]</p>
+</td>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N66480');">
+<td>
+<span class="priority-3">DLS</span>
+</td>
+<td>Dead store of null to res in test.TestResources.testEnergyCreationNO()</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N66480" style="display: none;">
+<a href="#DLS_DEAD_LOCAL_STORE_OF_NULL">Bug type DLS_DEAD_LOCAL_STORE_OF_NULL (click for details)</a>
+<br/>In class test.TestResources<br/>In method test.TestResources.testEnergyCreationNO()<br/>Local variable named res<br/>At TestResources.java:[line 42]</p>
+</td>
+</tr>
+<tr class="tablerow0" onclick="toggleRow('N66556');">
+<td>
+<span class="priority-3">DLS</span>
+</td>
+<td>Dead store of null to res in test.TestResources.testPeopleCreationNO()</td>
+</tr>
+<tr class="detailrow0">
+<td/>
+<td>
+<p id="N66556" style="display: none;">
+<a href="#DLS_DEAD_LOCAL_STORE_OF_NULL">Bug type DLS_DEAD_LOCAL_STORE_OF_NULL (click for details)</a>
+<br/>In class test.TestResources<br/>In method test.TestResources.testPeopleCreationNO()<br/>Local variable named res<br/>At TestResources.java:[line 50]</p>
+</td>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N66632');">
+<td>
+<span class="priority-3">DLS</span>
+</td>
+<td>Dead store of null to res in test.TestResources.testWaterCreationNO()</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N66632" style="display: none;">
+<a href="#DLS_DEAD_LOCAL_STORE_OF_NULL">Bug type DLS_DEAD_LOCAL_STORE_OF_NULL (click for details)</a>
+<br/>In class test.TestResources<br/>In method test.TestResources.testWaterCreationNO()<br/>Local variable named res<br/>At TestResources.java:[line 58]</p>
+</td>
+</tr>
+<tr class="tablerow0" onclick="toggleRow('N65764');">
+<td>
+<span class="priority-2">ICAST</span>
+</td>
+<td>Integral division result cast to double or float in controller.scenes.GamePlanController.setNewImage(Construction)</td>
+</tr>
+<tr class="detailrow0">
+<td/>
+<td>
+<p id="N65764" style="display: none;">
+<a href="#ICAST_IDIV_CAST_TO_DOUBLE">Bug type ICAST_IDIV_CAST_TO_DOUBLE (click for details)</a>
+<br/>In class controller.scenes.GamePlanController<br/>In method controller.scenes.GamePlanController.setNewImage(Construction)<br/>At GamePlanController.java:[line 133]</p>
+</td>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N65968');">
+<td>
+<span class="priority-3">REC</span>
+</td>
+<td>Exception is caught when Exception is not thrown in test.TestGame.testGameIncomes()</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N65968" style="display: none;">
+<a href="#REC_CATCH_EXCEPTION">Bug type REC_CATCH_EXCEPTION (click for details)</a>
+<br/>In class test.TestGame<br/>In method test.TestGame.testGameIncomes()<br/>At TestGame.java:[line 35]</p>
+</td>
+</tr>
+<tr class="tablerow0" onclick="toggleRow('N66708');">
+<td>
+<span class="priority-3">REC</span>
+</td>
+<td>Exception is caught when Exception is not thrown in new view.scenecreator.GamePlan(ActionEvent)</td>
+</tr>
+<tr class="detailrow0">
+<td/>
+<td>
+<p id="N66708" style="display: none;">
+<a href="#REC_CATCH_EXCEPTION">Bug type REC_CATCH_EXCEPTION (click for details)</a>
+<br/>In class view.scenecreator.GamePlan<br/>In method new view.scenecreator.GamePlan(ActionEvent)<br/>At GamePlan.java:[line 66]</p>
+</td>
+</tr>
+<tr class="tablerow1" onclick="toggleRow('N66933');">
+<td>
+<span class="priority-3">REC</span>
+</td>
+<td>Exception is caught when Exception is not thrown in new view.scenecreator.PositionBuilding(ConstructionType)</td>
+</tr>
+<tr class="detailrow1">
+<td/>
+<td>
+<p id="N66933" style="display: none;">
+<a href="#REC_CATCH_EXCEPTION">Bug type REC_CATCH_EXCEPTION (click for details)</a>
+<br/>In class view.scenecreator.PositionBuilding<br/>In method new view.scenecreator.PositionBuilding(ConstructionType)<br/>At PositionBuilding.java:[line 45]</p>
+</td>
+</tr>
+</table>
+<h1>
+<a name="Details">Details</a>
+</h1>
+<h2>
+<a name="DLS_DEAD_LOCAL_STORE_OF_NULL">DLS_DEAD_LOCAL_STORE_OF_NULL: Dead store of null to local variable</a>
+</h2>
+
+<p>The code stores null into a local variable, and the stored value is not
+read. This store may have been introduced to assist the garbage collector, but
+as of Java SE 6.0, this is no longer needed or useful.
+</p>
+
+    
+<h2>
+<a name="DLS_DEAD_LOCAL_STORE">DLS_DEAD_LOCAL_STORE: Dead store to local variable</a>
+</h2>
+
+<p>
+This instruction assigns a value to a local variable,
+but the value is not read or used in any subsequent instruction.
+Often, this indicates an error, because the value computed is never
+used.
+</p>
+<p>
+Note that Sun's javac compiler often generates dead stores for
+final local variables.  Because SpotBugs is a bytecode-based tool,
+there is no easy way to eliminate these false positives.
+</p>
+
+    
+<h2>
+<a name="ICAST_IDIV_CAST_TO_DOUBLE">ICAST_IDIV_CAST_TO_DOUBLE: Integral division result cast to double or float</a>
+</h2>
+
+<p>
+This code casts the result of an integral division (e.g., int or long division)
+operation to double or
+float.
+Doing division on integers truncates the result
+to the integer value closest to zero.  The fact that the result
+was cast to double suggests that this precision should have been retained.
+What was probably meant was to cast one or both of the operands to
+double <em>before</em> performing the division.  Here is an example:
+</p>
+<pre><code>int x = 2;
+int y = 5;
+// Wrong: yields result 0.0
+double value1 = x / y;
+
+// Right: yields result 0.4
+double value2 = x / (double) y;
+</code></pre>
+
+    
+<h2>
+<a name="REC_CATCH_EXCEPTION">REC_CATCH_EXCEPTION: Exception is caught when Exception is not thrown</a>
+</h2>
+  
+  <p>
+  This method uses a try-catch block that catches Exception objects, but Exception is not
+  thrown within the try block, and RuntimeException is not explicitly caught.  It is a common bug pattern to
+  say try { ... } catch (Exception e) { something } as a shorthand for catching a number of types of exception
+  each of whose catch blocks is identical, but this construct also accidentally catches RuntimeException as well,
+  masking potential bugs.
+  </p>
+  <p>A better approach is to either explicitly catch the specific exceptions that are thrown,
+  or to explicitly catch RuntimeException exception, rethrow it, and then catch all non-Runtime Exceptions, as shown below:</p>
+<pre><code>try {
+    ...
+} catch (RuntimeException e) {
+    throw e;
+} catch (Exception e) {
+    ... deal with all non-runtime exceptions ...
+}
+</code></pre>
+  
+     
+<h2>
+<a name="SIC_INNER_SHOULD_BE_STATIC">SIC_INNER_SHOULD_BE_STATIC: Should be a static inner class</a>
+</h2>
+
+  <p> This class is an inner class, but does not use its embedded reference
+  to the object which created it.&nbsp; This reference makes the instances
+  of the class larger, and may keep the reference to the creator object
+  alive longer than necessary.&nbsp; If possible, the class should be
+   made static.
+</p>
+
+    
+<h2>
+<a name="UI_INHERITANCE_UNSAFE_GETRESOURCE">UI_INHERITANCE_UNSAFE_GETRESOURCE: Usage of GetResource may be unsafe if class is extended</a>
+</h2>
+
+<p>Calling <code>this.getClass().getResource(...)</code> could give
+results other than expected if this class is extended by a class in
+another package.</p>
+
+    </body>
+</html>

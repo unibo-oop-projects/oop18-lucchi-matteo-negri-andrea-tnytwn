@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 http://pmd.sourceforge.net/report_2_0_0.xsd"
+    version="6.8.0" timestamp="2019-10-01T10:46:58.097">
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/controller/scenes/ResourcesMenuController.java">
+<violation beginline="65" endline="67" begincolumn="9" endcolumn="9" rule="CommentDefaultAccessModifier" ruleset="Code Style" package="controller.scenes" class="ResourcesMenuController$ResourceRefreshTask" method="ResourceRefreshTask" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_codestyle.html#commentdefaultaccessmodifier" priority="3">
+To avoid mistakes add a comment at the beginning of the null constructor if you want a default access modifier
+</violation>
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/game/GameImpl.java">
+<violation beginline="176" endline="179" begincolumn="9" endcolumn="9" rule="CommentDefaultAccessModifier" ruleset="Code Style" package="model.game" class="GameImpl$DaysTimerTask" method="DaysTimerTask" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_codestyle.html#commentdefaultaccessmodifier" priority="3">
+To avoid mistakes add a comment at the beginning of the null constructor if you want a default access modifier
+</violation>
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/resources/ResourceImpl.java">
+<violation beginline="37" endline="39" begincolumn="13" endcolumn="6" rule="MissingOverride" ruleset="Best Practices" package="model.resources" class="ResourceImpl" method="add" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'add(int)' is missing an @Override annotation.
+</violation>
+<violation beginline="47" endline="53" begincolumn="13" endcolumn="6" rule="MissingOverride" ruleset="Best Practices" package="model.resources" class="ResourceImpl" method="decrease" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'decrease(int)' is missing an @Override annotation.
+</violation>
+<violation beginline="58" endline="60" begincolumn="13" endcolumn="6" rule="MissingOverride" ruleset="Best Practices" package="model.resources" class="ResourceImpl" method="getName" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'getName()' is missing an @Override annotation.
+</violation>
+<violation beginline="65" endline="67" begincolumn="13" endcolumn="6" rule="MissingOverride" ruleset="Best Practices" package="model.resources" class="ResourceImpl" method="getDescription" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'getDescription()' is missing an @Override annotation.
+</violation>
+<violation beginline="72" endline="74" begincolumn="13" endcolumn="6" rule="MissingOverride" ruleset="Best Practices" package="model.resources" class="ResourceImpl" method="getValue" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'getValue()' is missing an @Override annotation.
+</violation>
+<violation beginline="94" endline="96" begincolumn="12" endcolumn="5" rule="MissingOverride" ruleset="Best Practices" package="model.resources" class="ResourceImpl" method="canBeDecreased" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'canBeDecreased(int)' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestGame.java">
+<violation beginline="30" endline="30" begincolumn="95" endcolumn="121" rule="UselessParentheses" ruleset="Code Style" package="test" class="TestGame" method="testGameIncomes" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses.
+</violation>
+<violation beginline="31" endline="31" begincolumn="95" endcolumn="121" rule="UselessParentheses" ruleset="Code Style" package="test" class="TestGame" method="testGameIncomes" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses.
+</violation>
+<violation beginline="32" endline="32" begincolumn="95" endcolumn="122" rule="UselessParentheses" ruleset="Code Style" package="test" class="TestGame" method="testGameIncomes" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses.
+</violation>
+<violation beginline="34" endline="34" begincolumn="95" endcolumn="165" rule="UselessParentheses" ruleset="Code Style" package="test" class="TestGame" method="testGameIncomes" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses.
+</violation>
+<violation beginline="34" endline="34" begincolumn="96" endcolumn="122" rule="UselessParentheses" ruleset="Code Style" package="test" class="TestGame" method="testGameIncomes" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses.
+</violation>
+<violation beginline="35" endline="35" begincolumn="18" endcolumn="26" rule="AvoidCatchingGenericException" ruleset="Design" package="test" class="TestGame" method="testGameIncomes" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java">
+<violation beginline="32" endline="32" begincolumn="18" endcolumn="26" rule="AvoidCatchingGenericException" ruleset="Design" package="test" class="TestResources" method="testResourceCreationOK" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/GamePlan.java">
+<violation beginline="66" endline="66" begincolumn="18" endcolumn="26" rule="AvoidCatchingGenericException" ruleset="Design" package="view.scenecreator" class="GamePlan" method="GamePlan" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="67" endline="67" begincolumn="17" endcolumn="35" rule="AvoidPrintStackTrace" ruleset="Best Practices" package="view.scenecreator" class="GamePlan" method="GamePlan" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#avoidprintstacktrace" priority="3">
+Avoid printStackTrace(); use a logger call instead.
+</violation>
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/MainMenu.java">
+<violation beginline="31" endline="31" begincolumn="18" endcolumn="26" rule="AvoidCatchingGenericException" ruleset="Design" package="view.scenecreator" class="MainMenu" method="MainMenu" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="32" endline="32" begincolumn="17" endcolumn="35" rule="AvoidPrintStackTrace" ruleset="Best Practices" package="view.scenecreator" class="MainMenu" method="MainMenu" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#avoidprintstacktrace" priority="3">
+Avoid printStackTrace(); use a logger call instead.
+</violation>
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/PauseMenu.java">
+<violation beginline="36" endline="36" begincolumn="18" endcolumn="26" rule="AvoidCatchingGenericException" ruleset="Design" package="view.scenecreator" class="PauseMenu" method="PauseMenu" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="37" endline="37" begincolumn="13" endcolumn="31" rule="AvoidPrintStackTrace" ruleset="Best Practices" package="view.scenecreator" class="PauseMenu" method="PauseMenu" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#avoidprintstacktrace" priority="3">
+Avoid printStackTrace(); use a logger call instead.
+</violation>
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/PositionBuilding.java">
+<violation beginline="45" endline="45" begincolumn="18" endcolumn="26" rule="AvoidCatchingGenericException" ruleset="Design" package="view.scenecreator" class="PositionBuilding" method="PositionBuilding" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="46" endline="46" begincolumn="13" endcolumn="31" rule="AvoidPrintStackTrace" ruleset="Best Practices" package="view.scenecreator" class="PositionBuilding" method="PositionBuilding" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#avoidprintstacktrace" priority="3">
+Avoid printStackTrace(); use a logger call instead.
+</violation>
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/ResourcesMenuLauncher.java">
+<violation beginline="34" endline="34" begincolumn="18" endcolumn="26" rule="AvoidCatchingGenericException" ruleset="Design" package="view.scenecreator" class="ResourcesMenuLauncher" method="ResourcesMenuLauncher" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="35" endline="35" begincolumn="17" endcolumn="35" rule="AvoidPrintStackTrace" ruleset="Best Practices" package="view.scenecreator" class="ResourcesMenuLauncher" method="ResourcesMenuLauncher" externalInfoUrl="https://pmd.github.io/pmd-6.8.0/pmd_rules_java_bestpractices.html#avoidprintstacktrace" priority="3">
+Avoid printStackTrace(); use a logger call instead.
+</violation>
+</file>
+</pmd>

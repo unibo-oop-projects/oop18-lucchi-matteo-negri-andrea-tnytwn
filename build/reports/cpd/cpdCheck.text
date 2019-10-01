@@ -1,0 +1,114 @@
+Found a 20 line (205 tokens) duplication in the following files: 
+Starting at line 308 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/game/GameImpl.java
+Starting at line 331 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/game/GameImpl.java
+
+            this.freeWorkers.decrease(build.getType().getPopulationHousingCapacity());
+            this.money.add(build.getType().getCost() / 2);
+            if (build.getType().getMoneyProduction() > 0) {
+                this.moneyIncome.add(-build.getType().getMoneyProduction());
+            } else {
+                this.moneyCost.add(build.getType().getMoneyProduction());
+            }
+            if (build.getType().getWaterInfluence() > 0) {
+                this.waterIncome.add(-build.getType().getWaterInfluence());
+            } else {
+                this.waterCost.add(build.getType().getWaterInfluence());
+            }
+            if (build.getType().getEnergyInfluence() > 0) {
+                this.energyIncome.add(-build.getType().getEnergyInfluence());
+            } else {
+                this.energyCost.add(build.getType().getEnergyInfluence());
+            }
+            this.map.deleteBuilding(build);
+            this.counter.removeBuilding(build.getType());
+        } else if (build.getType().getPopulationHousingCapacity() > 0
+=====================================================================
+Found a 11 line (100 tokens) duplication in the following files: 
+Starting at line 64 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+Starting at line 108 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+
+    @Test(expected = IllegalArgumentException.class) public void testEnergyOperations() {
+       final Resource res = new ResourceImpl(ResourceType.ENERGY, 100);
+       assertTrue(res.canBeDecreased(90));
+       assertTrue(res.canBeDecreased(100));
+       assertFalse(res.canBeDecreased(res.getValue() + 1));
+       res.decrease(res.getValue());
+       assertEquals(res.getValue().intValue(), 0);
+       res.add(10);
+       assertEquals(res.getValue().intValue(), 10);
+       res.decrease(100);
+    }
+=====================================================================
+Found a 15 line (89 tokens) duplication in the following files: 
+Starting at line 65 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+Starting at line 94 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+
+       final Resource res = new ResourceImpl(ResourceType.ENERGY, 100);
+       assertTrue(res.canBeDecreased(90));
+       assertTrue(res.canBeDecreased(100));
+       assertFalse(res.canBeDecreased(res.getValue() + 1));
+       res.decrease(res.getValue());
+       assertEquals(res.getValue().intValue(), 0);
+       res.add(10);
+       assertEquals(res.getValue().intValue(), 10);
+       res.decrease(100);
+    }
+
+    /**
+     * Test the Operations on a Money Resource.
+     */
+    @Test public void testMoneyOperations() {
+=====================================================================
+Found a 10 line (87 tokens) duplication in the following files: 
+Starting at line 94 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+Starting at line 109 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+
+       final Resource res = new ResourceImpl(ResourceType.PEOPLE, 100);
+       assertTrue(res.canBeDecreased(90));
+       assertTrue(res.canBeDecreased(100));
+       assertFalse(res.canBeDecreased(res.getValue() + 1));
+       res.decrease(res.getValue());
+       assertEquals(res.getValue().intValue(), 0);
+       res.add(10);
+       assertEquals(res.getValue().intValue(), 10);
+       res.decrease(100);
+    }
+=====================================================================
+Found a 7 line (64 tokens) duplication in the following files: 
+Starting at line 65 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+Starting at line 80 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+Starting at line 94 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+Starting at line 109 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java
+
+       final Resource res = new ResourceImpl(ResourceType.ENERGY, 100);
+       assertTrue(res.canBeDecreased(90));
+       assertTrue(res.canBeDecreased(100));
+       assertFalse(res.canBeDecreased(res.getValue() + 1));
+       res.decrease(res.getValue());
+       assertEquals(res.getValue().intValue(), 0);
+       res.add(10);
+=====================================================================
+Found a 5 line (53 tokens) duplication in the following files: 
+Starting at line 36 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestAchievements.java
+Starting at line 47 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestAchievements.java
+
+        if (game.getMap().isBuilding(hospitalPosition)) {
+            game.getMap().addBuilding(new Building(ConstructionType.OSPEDALE, hospitalPosition));
+            game.getBuildingsCounter().addBuilding(ConstructionType.OSPEDALE);
+        }
+        game.getAchievements().get(1).update(game);
+=====================================================================
+Found a 9 line (52 tokens) duplication in the following files: 
+Starting at line 48 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/achievements/AchievementCreatorUtils.java
+Starting at line 57 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/achievements/AchievementCreatorUtils.java
+Starting at line 66 of /datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/achievements/AchievementCreatorUtils.java
+
+        achievements.add(achievementCreator.createAchievement("Servizi per tutti!",
+                demandCreator.createDemandOfBuildings(bldTmp.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))),
+                AchievementType.BUILDINGS));
+
+        /*
+         * Creation of "Sano come un pesce" achievement
+         */
+        bldTmp.clear();
+        bldTmp.put(ConstructionType.OSPEDALE, Integer.valueOf(1));

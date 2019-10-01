@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="8.17">
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/controller/scenes/GamePlanController.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/controller/scenes/MainMenuController.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/controller/scenes/PauseMenuController.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/controller/scenes/PositionBuildingController.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/controller/scenes/ResourcesMenuController.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/achievements/Achievement.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/achievements/AchievementCreatorUtils.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/achievements/AchievementFactory.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/achievements/AchievementFactoryImpl.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/achievements/AchievementImpl.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/achievements/AchievementType.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/buildingscounter/BuildingsCounter.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/buildingscounter/BuildingsCounterImpl.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/construction/Building.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/construction/Construction.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/construction/ConstructionType.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/construction/Street.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/demand/Demand.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/demand/DemandFactory.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/demand/DemandFactoryImpl.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/demand/DemandImpl.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/game/Game.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/game/GameImpl.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/gamemap/GameMap.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/gamemap/GameMapImpl.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/messages/AchievementsUnlock.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/messages/FewWorkersError.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/messages/GameLost.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/messages/NotEnoughMoneyError.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/messages/NotEnoughWorkersError.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/messages/SpaceNotFreeError.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/observer/Observer.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/resources/Resource.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/resources/ResourceImpl.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/model/resources/ResourceType.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestAchievements.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestGame.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestMap.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/test/TestResources.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/tinytown/TinyTown.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/utility/GamePropertiesHelper.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/utility/PositionControllerHelper.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/utility/SystemPropertiesHelper.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/GamePlan.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/MainMenu.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/PauseMenu.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/PositionBuilding.java">
+</file>
+<file name="/datadisk/danysk/Downloads/progetti/oop18-lucchi-matteo-negri-andrea-tnytwn/src/view/scenecreator/ResourcesMenuLauncher.java">
+</file>
+</checkstyle>

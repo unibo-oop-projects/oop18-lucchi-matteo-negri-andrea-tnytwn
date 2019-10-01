@@ -2,3 +2,5 @@
 /doc/
 pmd.xml
 style.xml
+.gradle/
+*.class
